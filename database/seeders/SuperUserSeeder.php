@@ -22,7 +22,6 @@ class SuperUserSeeder extends Seeder
 
         $permission = [
             'admin-user',
-            'admin-keuangan',
         ];
 
         $newUser = User::create($data);

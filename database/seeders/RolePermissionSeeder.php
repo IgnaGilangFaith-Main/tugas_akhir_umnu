@@ -16,11 +16,9 @@ class RolePermissionSeeder extends Seeder
         Role::create(['name' => 'admin']);
 
         Permission::create(['name' => 'admin-user']);
-        Permission::create(['name' => 'admin-keuangan']);
 
         $roleAdmin = Role::findByName('admin');
 
         $roleAdmin->givePermissionTo('admin-user');
-        $roleAdmin->givePermissionTo('admin-keuangan');
     }
 }
