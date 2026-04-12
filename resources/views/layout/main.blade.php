@@ -11,7 +11,74 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        .registration-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(2, 8, 23, 0.08);
+            background: #fff;
+        }
+
+        .registration-header {
+            background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px 20px;
+        }
+
+        .registration-header h3 {
+            margin: 0;
+            font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+            font-weight: 800;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        .registration-body {
+            padding: 20px;
+        }
+
+        .registration-form .form-label {
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .registration-form .form-control,
+        .registration-form .form-select {
+            border-color: #d6dee8;
+            border-radius: 10px;
+            min-height: 42px;
+        }
+
+        .registration-form .form-control:focus,
+        .registration-form .form-select:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.18);
+        }
+
+        .registration-section-title {
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .registration-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .registration-actions .btn {
+            border-radius: 10px;
+            font-weight: 700;
+            padding: 8px 16px;
+        }
+    </style>
     @stack('css')
 </head>
 
@@ -21,7 +88,7 @@
         <nav class="navbar navbar-dark navbar-expand-lg bg-dark sticky-top">
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
-                    <a href="/" data-aos="fade" class="">
+                    <a href="/" class="">
                         <img src="{{ asset('asset/img/elmuna2.png') }}" alt="Logo" width="40%">
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -59,13 +126,9 @@
         </footer>
     </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.0/dist/jquery.slim.min.js"></script>
     <script src="{{ url('/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script>
-        AOS.init();
-    </script>
     @stack('js')
 </body>
 

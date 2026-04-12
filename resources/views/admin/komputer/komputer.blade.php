@@ -1,54 +1,65 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Data Komputer')
 @section('content')
-    <center>
-        <h1>DATA PESERTA KURSUS KOMPUTER</h1>
-    </center>
-    <div class="my-3">
-        <a href="{{ url('/data_komputer/terhapus') }}" class="btn btn-secondary">Restore Data</a>
+    <section class="page-hero text-center">
+        <h1>Data Peserta Kursus Komputer</h1>
+    </section>
+
+    <div class="mb-3">
+        <a href="{{ url('/data_komputer/terhapus') }}" class="btn btn-secondary btn-restore">
+            <i class='bx bx-history me-1'></i> Restore Data
+        </a>
     </div>
-    <hr>
-    <div class="col-12 col-sm-8 col-md-4">
-        <label for="" class="mb-2">Cari Data</label>
-        <form action="{{ url('/data_komputer') }}" method="get">
-            <div class="input-group">
-                <input type="text" class="form-control ml-2" name="cari" placeholder="Kata Kunci" required>
-                <button type="submit" class="btn btn-primary"><i class='bx bx-search-alt-2'></i> Cari</button>
-                <a href="{{ url('/data_komputer') }}" class="btn btn-danger">Batal</a>
-            </div>
-        </form>
+
+    <div class="action-grid">
+        <div class="action-card">
+            <div class="action-title"><i class='bx bx-search-alt-2'></i> Cari Data</div>
+            <form action="{{ url('/data_komputer') }}" method="get">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="cari" placeholder="Kata Kunci" required>
+                    <button type="submit" class="btn btn-primary">
+                        <i class='bx bx-search me-1'></i>Cari
+                    </button>
+                    <a href="{{ url('/data_komputer') }}" class="btn btn-danger">Batal</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="action-card">
+            <div class="action-title"><i class='bx bx-filter-alt'></i> Filter Tanggal</div>
+            <form action="{{ url('/data_komputer/filter') }}" method="get">
+                <div class="input-group">
+                    <span class="input-group-text">Dari</span>
+                    <input type="date" class="form-control" name="tgl_awal" required>
+                    <span class="input-group-text">Sampai</span>
+                    <input type="date" name="tgl_akhir" class="form-control" required>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="action-card">
+            <div class="action-title"><i class='bx bxs-download'></i> Export Excel</div>
+            <form action="{{ url('/data_komputer/export') }}" method="post">
+                @csrf
+                <div class="input-group">
+                    <span class="input-group-text">Dari</span>
+                    <input type="date" class="form-control" name="tgl_awal" required>
+                    <span class="input-group-text">Sampai</span>
+                    <input type="date" name="tgl_akhir" class="form-control" required>
+                    <button type="submit" class="btn btn-success">Export</button>
+                </div>
+            </form>
+        </div>
     </div>
-    <hr>
-    <div class="col-md-6">
-        <label class="mb-2">Filter Tanggal Mendaftar</label>
-        <form action="{{ url('/data_komputer/filter') }}" method="get">
-            <div class="input-group">
-                <span class="input-group-text">Dari Tanggal : </span>
-                <input type="date" class="form-control" name="tgl_awal" required>
-                <span class="input-group-text">Sampai Tanggal : </span>
-                <input type="date" name="tgl_akhir" class="form-control" required>
-                <button type="submit" class="btn btn-primary">Filter</button>
-                <a href="{{ url('/data_komputer') }}" class="btn btn-danger">Batal</a>
-            </div>
-        </form>
-    </div>
-    <hr>
-    <div class="col-md-6">
-        <label class="mb-2">Export Data ke Excel</label>
-        <form action="{{ url('/data_komputer/export') }}" method="post">
-            @csrf
-            <div class="input-group">
-                <span class="input-group-text">Dari Tanggal : </span>
-                <input type="date" class="form-control" name="tgl_awal" required>
-                <span class="input-group-text">Sampai Tanggal : </span>
-                <input type="date" name="tgl_akhir" class="form-control" required>
-                <button type="submit" class="btn btn-success">Export</button>
-            </div>
-        </form>
-    </div>
-    <hr>
-    <div class="table-responsive">
-        <table class="table table-striped table-bordered table-hover">
+
+    <div class="table-shell table-responsive">
+        <div class="p-2 bg-light border-bottom">
+            <button type="button" class="btn btn-outline-secondary btn-sm js-toggle-detail-cols">
+                <i class='bx bx-columns me-1'></i>Tampilkan Detail Kolom
+            </button>
+        </div>
+        <table class="table table-hover align-middle">
             <thead>
                 <tr class="text-center">
                     <th>No</th>
@@ -98,14 +109,14 @@
                             <td>{{ $datum->email }}</td>
                             <td>{{ $datum->created_at->isoFormat('D MMMM Y') }}</td>
                             <td>
-                                @if ($datum->tgl_mulai == !null)
+                                @if ($datum->tgl_mulai)
                                     {{ $datum->tgl_mulai->isoFormat('D MMMM Y') }}
                                 @else
                                     -
                                 @endif
                             </td>
                             <td>
-                                @if ($datum->tgl_selesai == !null)
+                                @if ($datum->tgl_selesai)
                                     {{ $datum->tgl_selesai->isoFormat('D MMMM Y') }}
                                 @else
                                     -
@@ -115,28 +126,28 @@
                                 @php
                                     $paketan = json_decode($datum->paket);
                                 @endphp
-                                @foreach ($paketan as $paket)
-                                    {{ $paket }},
-                                @endforeach
+                                @forelse ($paketan ?? [] as $paket)
+                                    <span class="badge-pill">{{ $paket }}</span>
+                                @empty
+                                    <span class="badge-pill badge-muted">-</span>
+                                @endforelse
                             </td>
                             <td>
-                                <center>
-                                    <a href="{{ url('/edit_komputer/' . $datum->id) }}" class="btn btn-warning">Edit</a>
-                                    <a href="{{ url('/hapus_komputer/' . $datum->id) }}"
-                                        class="btn btn-danger my-2">Hapus</a>
+                                <div class="action-buttons">
+                                    <a href="{{ url('/edit_komputer/' . $datum->id) }}" class="btn btn-edit">Edit</a>
+                                    <a href="{{ url('/hapus_komputer/' . $datum->id) }}" class="btn btn-delete">Hapus</a>
                                     <a href="{{ url('/sertifikat/tambah/komputer/' . $datum->id) }}"
-                                        class="btn btn-primary">Buat
-                                        Sertifikat</a>
-                                </center>
+                                        class="btn btn-certificate">Buat Sertifikat</a>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
                 @else
                     <tr>
                         <td colspan="22">
-                            <center>
+                            <div class="empty-state">
                                 <h3>Data Kosong</h3>
-                            </center>
+                            </div>
                         </td>
                     </tr>
                 @endif

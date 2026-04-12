@@ -7,18 +7,14 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
-    <div class="card">
-        <div class="card-header">
-            <center>
+    <div class="card registration-card">
+        <div class="card-header registration-header">
                 <h3>Form Pendaftaran Kursus Video Editing & Fotografi</h3>
-            </center>
         </div>
-        <div class="card-body">
-            <form action="{{ url('/tambah-video_editing_fotografi') }}" method="post">
+        <div class="card-body registration-body">
+            <form class="registration-form" action="{{ url('/tambah-video_editing_fotografi') }}" method="post">
                 @csrf
-                <center>
-                    <h5>Identitas Peserta</h5>
-                </center>
+                <h5 class="registration-section-title">Identitas Peserta</h5>
 
                 <div class="mb-3">
                     <label for="nik" class="form-label">NIK</label>
@@ -209,12 +205,10 @@
                     @enderror
                 </div>
 
-                <div class="my-2">
-                    <center>
-                        <a href="{{ url('/') }}" class="btn btn-secondary">Kembali</a>
+                <div class="my-2 registration-actions">
+                    <a href="{{ url('/') }}" class="btn btn-secondary">Kembali</a>
                         <button type="reset" class="btn btn-danger mx-2">Batal</button>
                         <button type="submit" class="btn btn-success">Kirim</button>
-                    </center>
                 </div>
             </form>
         </div>

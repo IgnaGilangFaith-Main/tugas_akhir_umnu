@@ -15,6 +15,193 @@
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid #e3e8ef;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+            padding: 22px 24px;
+            margin-bottom: 22px;
+        }
+
+        .page-hero h1 {
+            margin: 0;
+            font-size: clamp(1.35rem, 2.4vw, 2rem);
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .page-hero p {
+            margin: 8px 0 0;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .action-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(2, 8, 23, 0.05);
+            padding: 16px;
+        }
+
+        .action-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            color: #0f172a;
+            text-transform: uppercase;
+        }
+
+        .action-title i {
+            color: #0f766e;
+        }
+
+        .input-group .form-control,
+        .input-group .form-select,
+        .input-group .input-group-text {
+            border-color: #dbe2ea;
+            border-radius: 10px;
+        }
+
+        .input-group .btn {
+            border-radius: 10px;
+            font-weight: 700;
+            border: 0;
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+
+        .input-group .btn-primary,
+        .btn-certificate,
+        .btn-restore {
+            background: linear-gradient(135deg, #0f766e 0%, #155e75 100%);
+            color: #fff;
+        }
+
+        .input-group .btn-success {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #fff;
+        }
+
+        .input-group .btn-danger,
+        .btn-delete,
+        .btn-permanent {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: #fff;
+        }
+
+        .table-shell {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            overflow: auto;
+            max-height: 72vh;
+            box-shadow: 0 12px 28px rgba(2, 8, 23, 0.06);
+        }
+
+        .table-shell.table-responsive {
+            overflow: auto;
+        }
+
+        .table-shell .table {
+            margin-bottom: 0;
+            min-width: max-content;
+        }
+
+        .table-shell thead th {
+            background: #f5f8fc;
+            color: #0f172a;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            font-weight: 800;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .table-shell tbody td {
+            vertical-align: middle;
+            color: #334155;
+        }
+
+        .table-shell tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #eef6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 2px 4px 2px 0;
+        }
+
+        .badge-muted {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .action-buttons .btn {
+            border-radius: 10px;
+            font-weight: 700;
+            border: 0;
+            padding: 7px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #fff;
+        }
+
+        .empty-state {
+            padding: 44px 18px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        .pagination {
+            margin: 0;
+            padding: 18px 16px 20px;
+            justify-content: center;
+        }
+
+        @media (max-width: 992px) {
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
     @stack('css')
     <script src="{{ asset('js/scripts.js') }}"></script>
 </head>
@@ -133,6 +320,84 @@
     <script src="{{ url('/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var autoHiddenHeaders = new Set([
+                'nik',
+                'nisn',
+                'agama',
+                'status',
+                'nama ibu',
+                'nama ayah',
+                'tanggal mulai kursus',
+                'tanggal selesai kursus',
+                'paket',
+                'email'
+            ]);
+
+            function setDetailColumnVisibility(table, hiddenIndexes, isShown) {
+                var displayValue = isShown ? '' : 'none';
+
+                var headerCells = table.querySelectorAll('thead th');
+                hiddenIndexes.forEach(function(idx) {
+                    if (headerCells[idx]) {
+                        headerCells[idx].style.display = displayValue;
+                    }
+                });
+
+                table.querySelectorAll('tbody tr').forEach(function(row) {
+                    var cells = row.querySelectorAll('td');
+                    hiddenIndexes.forEach(function(idx) {
+                        if (cells[idx]) {
+                            cells[idx].style.display = displayValue;
+                        }
+                    });
+                });
+            }
+
+            document.querySelectorAll('.table-shell table').forEach(function(table) {
+                var headerCells = Array.from(table.querySelectorAll('thead th'));
+                var hiddenIndexes = [];
+
+                headerCells.forEach(function(th, index) {
+                    var label = (th.textContent || '').trim().toLowerCase().replace(/\s+/g, ' ');
+                    if (autoHiddenHeaders.has(label) || th.classList.contains('col-detail')) {
+                        hiddenIndexes.push(index);
+                    }
+                });
+
+                if (hiddenIndexes.length === 0) {
+                    return;
+                }
+
+                table.dataset.detailIndexes = JSON.stringify(hiddenIndexes);
+                table.dataset.detailShown = 'false';
+                setDetailColumnVisibility(table, hiddenIndexes, false);
+            });
+
+            document.querySelectorAll('.js-toggle-detail-cols').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    var shell = button.closest('.table-shell');
+                    if (!shell) {
+                        return;
+                    }
+
+                    var table = shell.querySelector('table');
+                    if (!table || !table.dataset.detailIndexes) {
+                        return;
+                    }
+
+                    var hiddenIndexes = JSON.parse(table.dataset.detailIndexes);
+                    var isShown = table.dataset.detailShown !== 'true';
+                    table.dataset.detailShown = isShown ? 'true' : 'false';
+                    setDetailColumnVisibility(table, hiddenIndexes, isShown);
+
+                    var label = isShown ? 'Sembunyikan Detail Kolom' : 'Tampilkan Detail Kolom';
+                    button.innerHTML = "<i class='bx bx-columns me-1'></i>" + label;
+                });
+            });
+        });
+    </script>
     @stack('js')
 </body>
 

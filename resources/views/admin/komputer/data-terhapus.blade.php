@@ -1,16 +1,25 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Data Komputer')
 @section('content')
-    <center>
+    <section class="page-hero text-center">
         <h1>Data Peserta Kursus Komputer Yang Dihapus</h1>
-    </center>
-    <div class="my-3">
-        <a href="{{ url('/data_komputer') }}" class="btn btn-secondary">Kembali</a>
+    </section>
+
+    <div class="mb-3">
+        <a href="{{ url('/data_komputer') }}" class="btn btn-secondary btn-restore">
+            <i class='bx bx-arrow-back me-1'></i> Kembali
+        </a>
     </div>
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover">
+
+    <div class="table-shell table-responsive">
+        <div class="p-2 bg-light border-bottom">
+            <button type="button" class="btn btn-outline-secondary btn-sm js-toggle-detail-cols">
+                <i class='bx bx-columns me-1'></i>Tampilkan Detail Kolom
+            </button>
+        </div>
+        <table class="table table-hover align-middle">
             <thead>
-                <tr class="align-middle">
+                <tr class="align-middle text-center">
                     <th>No</th>
                     <th>NIK</th>
                     <th>NISN</th>
