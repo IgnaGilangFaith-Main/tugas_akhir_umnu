@@ -179,6 +179,96 @@
             color: #fff;
         }
 
+        .admin-form-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(2, 8, 23, 0.08);
+            background: #fff;
+        }
+
+        .admin-form-header {
+            background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px 20px;
+        }
+
+        .admin-form-header h3 {
+            margin: 0;
+            font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+            font-weight: 800;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        .admin-form-body {
+            padding: 20px;
+        }
+
+        .admin-edit-form .form-label {
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .admin-edit-form .form-control,
+        .admin-edit-form .form-select {
+            border-color: #d6dee8;
+            border-radius: 10px;
+            min-height: 42px;
+        }
+
+        .admin-edit-form .form-control:focus,
+        .admin-edit-form .form-select:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.18);
+        }
+
+        .admin-form-section-title {
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .admin-form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .admin-form-actions .btn {
+            border-radius: 10px;
+            font-weight: 700;
+            padding: 8px 16px;
+        }
+
+        .detail-table {
+            min-width: 680px;
+        }
+
+        .detail-table th,
+        .detail-table td {
+            border-color: #e2e8f0;
+            vertical-align: middle;
+            padding: 10px 14px;
+        }
+
+        .detail-table th {
+            width: 32%;
+            min-width: 180px;
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .detail-table td {
+            color: #334155;
+        }
+
         .empty-state {
             padding: 44px 18px;
             text-align: center;

@@ -1,115 +1,113 @@
 @extends('layout.admin')
-@section('title', 'Elmuna - Hapus Bahasa Inggris')
+@section('title', 'Elmuna - Hapus Permanen Bahasa Inggris')
 @section('content')
-    <center>
-        <h2>Hapus Data Peserta Bahasa Inggris</h2>
-    </center>
-    <div class="my-3">
-        <center>
-            <h3>Apakah anda yakin ingin menghapus data dibawah ini?</h3>
-            <div class="alert alert-danger" role="alert">
-                <h3><i class='bx bx-error'></i> Data yang dihapus tidak dapat dikembalikan!</h3>
-            </div>
-            <h4><b>Identitas Peserta</b></h4>
-            <h4>
-                <table class="table">
-                    <tr>
-                        <td>NIK</td>
-                        <td>:</td>
-                        <td>{{ $data->nik }}</td>
-                    </tr>
-                    <tr>
-                        <td>NISN</td>
-                        <td>:</td>
-                        <td>{{ $data->nisn }}</td>
-                    </tr>
-                    <tr>
-                        <td>Nama Lengkap</td>
-                        <td>:</td>
-                        <td>{{ $data->nama }}</td>
-                    </tr>
-                    <tr>
-                        <td>Tempat Lahir</td>
-                        <td>:</td>
-                        <td>{{ $data->tempat_lahir }}</td>
-                    </tr>
-                    <tr>
-                        <td>Tanggal Lahir</td>
-                        <td>:</td>
-                        <td>{{ $data->tanggal_lahir->isoFormat('D MMMM Y') }}</td>
-                    </tr>
-                    <tr>
-                        <td>Jenis Kelamin</td>
-                        <td>:</td>
-                        <td>{{ $data->jk }}</td>
-                    </tr>
-                    <tr>
-                        <td>Alamat</td>
-                        <td>:</td>
-                        <td>{{ $data->alamat }}</td>
-                    </tr>
-                    <tr>
-                        <td>Kecamatan</td>
-                        <td>:</td>
-                        <td>{{ $data->kecamatan }}</td>
-                    </tr>
-                    <tr>
-                        <td>Kabupaten</td>
-                        <td>:</td>
-                        <td>{{ $data->kabupaten }}</td>
-                    </tr>
-                    <tr>
-                        <td>Agama</td>
-                        <td>:</td>
-                        <td>{{ $data->agama }}</td>
-                    </tr>
-                    <tr>
-                        <td>Status Pekerjaan</td>
-                        <td>:</td>
-                        <td>{{ $data->status }}</td>
-                    </tr>
-                    <tr>
-                        <td>Nama Ibu</td>
-                        <td>:</td>
-                        <td>{{ $data->nama_ibu }}</td>
-                    </tr>
-                    <tr>
-                        <td>Nama Ayah</td>
-                        <td>:</td>
-                        <td>{{ $data->nama_ayah }}</td>
-                    </tr>
-                    <tr>
-                        <td>No. WA</td>
-                        <td>:</td>
-                        <td>{{ $data->telepon }}</td>
-                    </tr>
-                    <tr>
-                        <td>Email</td>
-                        <td>:</td>
-                        <td>{{ $data->email }}</td>
-                    </tr>
-                    <tr>
-                        <td>Paket</td>
-                        <td>:</td>
-                        <td>
-                            @php
-                                $paketan = json_decode($data->paket);
-                            @endphp
-                            @foreach ($paketan as $paket)
-                                {{ $paket }},
-                            @endforeach
-                        </td>
-                    </tr>
-                </table>
-                <div class="mt-3">
-                    <form action="{{ url('/force-delete-bahasa_inggris/' . $data->id) }}" method="POST">
-                        @method('DELETE')
-                        @csrf
-                        <a href="{{ url('/data_bahasa_inggris/terhapus') }}" class="btn btn-secondary mx-3">Kembali</a>
-                        <button class="btn btn-danger mx-3" type="submit">Hapus</button>
-                    </form>
+    <div class="page-hero">
+        <h1>Hapus Permanen Data Peserta Bahasa Inggris</h1>
+        <p>Periksa kembali data peserta. Tindakan ini bersifat permanen dan tidak dapat dikembalikan.</p>
+    </div>
+
+    <div class="admin-form-card">
+        <div class="admin-form-header">
+            <h3>Konfirmasi Hapus Permanen Data Peserta</h3>
+        </div>
+        <div class="admin-form-body">
+            <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+                <i class='bx bx-error fs-4'></i>
+                <div>
+                    <strong>Peringatan:</strong> data yang dihapus secara permanen tidak bisa dipulihkan kembali.
                 </div>
-            </h4>
-        </center>
+            </div>
+
+            <p class="admin-form-section-title">Apakah anda yakin ingin menghapus permanen data peserta berikut?</p>
+
+            <div class="table-shell">
+                <table class="table detail-table align-middle mb-0">
+                    <tbody>
+                        <tr>
+                            <th>NIK</th>
+                            <td>{{ $data->nik }}</td>
+                        </tr>
+                        <tr>
+                            <th>NISN</th>
+                            <td>{{ $data->nisn }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nama Lengkap</th>
+                            <td>{{ $data->nama }}</td>
+                        </tr>
+                        <tr>
+                            <th>Tempat Lahir</th>
+                            <td>{{ $data->tempat_lahir }}</td>
+                        </tr>
+                        <tr>
+                            <th>Tanggal Lahir</th>
+                            <td>{{ $data->tanggal_lahir->isoFormat('D MMMM Y') }}</td>
+                        </tr>
+                        <tr>
+                            <th>Jenis Kelamin</th>
+                            <td>{{ $data->jk }}</td>
+                        </tr>
+                        <tr>
+                            <th>Alamat</th>
+                            <td>{{ $data->alamat }}</td>
+                        </tr>
+                        <tr>
+                            <th>Kecamatan</th>
+                            <td>{{ $data->kecamatan }}</td>
+                        </tr>
+                        <tr>
+                            <th>Kabupaten</th>
+                            <td>{{ $data->kabupaten }}</td>
+                        </tr>
+                        <tr>
+                            <th>Agama</th>
+                            <td>{{ $data->agama }}</td>
+                        </tr>
+                        <tr>
+                            <th>Status Pekerjaan</th>
+                            <td>{{ $data->status }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nama Ibu</th>
+                            <td>{{ $data->nama_ibu }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nama Ayah</th>
+                            <td>{{ $data->nama_ayah }}</td>
+                        </tr>
+                        <tr>
+                            <th>No. WA</th>
+                            <td>{{ $data->telepon }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ $data->email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Paket</th>
+                            <td>
+                                @php
+                                    $paketan = json_decode($data->paket);
+                                @endphp
+                                @if (is_array($paketan) || is_object($paketan))
+                                    @foreach ($paketan as $paket)
+                                        <span class="badge-pill">{{ $paket }}</span>
+                                    @endforeach
+                                @else
+                                    <span class="badge-pill badge-muted">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form action="{{ url('/force-delete-bahasa_inggris/' . $data->id) }}" method="POST" class="admin-form-actions mt-3">
+                @method('DELETE')
+                @csrf
+                <a href="{{ url('/data_bahasa_inggris/terhapus') }}" class="btn btn-secondary">Kembali</a>
+                <button class="btn btn-danger" type="submit">Hapus Permanen</button>
+            </form>
+        </div>
     </div>
 @endsection

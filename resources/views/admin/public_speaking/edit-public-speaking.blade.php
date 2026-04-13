@@ -1,13 +1,11 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Edit Public Speaking')
 @section('content')
-    <div class="card">
-        <div class="card-header">
-            <center>
+    <div class="card admin-form-card">
+        <div class="card-header admin-form-header">
                 <h3>Form Edit Peserta Kursus Public Speaking</h3>
-            </center>
         </div>
-        <div class="card-body">
+        <div class="card-body admin-form-body">
             @if ($errors->any())
                 <div class="alert alert-danger mx-2">
                     <ul>
@@ -20,12 +18,10 @@
             @php
                 $paket = json_decode($data->paket);
             @endphp
-            <form action="{{ url('/update-public_speaking/' . $data->id) }}" method="post">
+            <form class="admin-edit-form" action="{{ url('/update-public_speaking/' . $data->id) }}" method="post">
                 @csrf
                 @method('put')
-                <center>
-                    <h5>Identitas Peserta</h5>
-                </center>
+                <h5 class="admin-form-section-title">Identitas Peserta</h5>
                 <div class="mb-3">
                     <label for="nik" class="form-label">NIK</label>
                     <input type="text" name="nik" id="nik" class="form-control" value="{{ $data->nik }}">
@@ -139,11 +135,9 @@
                     <input type="date" class="form-control" name="tgl_selesai" id="tgl_selesai"
                         value="{{ old('tgl_selesai', $data->tgl_selesai ? $data->tgl_selesai->format('Y-m-d') : '') }}">
                 </div>
-                <div class="my-2">
-                    <center>
+                <div class="my-2 admin-form-actions">
                         <a href="{{ url('/data_pemrograman') }}" class="btn btn-secondary">Kembali</a>
                         <button type="submit" class="btn btn-success ms-2">Kirim</button>
-                    </center>
                 </div>
             </form>
         </div>
