@@ -1,9 +1,8 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Hapus Digital Marketing')
 @section('content')
-    <div class="page-hero">
+    <div class="page-hero text-center">
         <h1>Hapus Data Peserta Digital Marketing</h1>
-        <p>Pastikan data yang akan dihapus sudah benar. Proses ini akan memindahkan data ke daftar terhapus.</p>
     </div>
 
     <div class="admin-form-card">
@@ -95,7 +94,8 @@
                 </table>
             </div>
 
-            <form action="{{ url('/destroy-digital_marketing/' . $data->id) }}" method="POST" class="admin-form-actions mt-3">
+            <form action="{{ url('/destroy-digital_marketing/' . $data->id) }}" method="POST"
+                class="admin-form-actions mt-3">
                 @method('DELETE')
                 @csrf
                 <a href="{{ url('/data_digital_marketing') }}" class="btn btn-secondary">Kembali</a>

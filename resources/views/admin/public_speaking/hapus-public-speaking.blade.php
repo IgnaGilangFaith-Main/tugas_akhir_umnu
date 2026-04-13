@@ -1,9 +1,8 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Hapus Public Speaking')
 @section('content')
-    <div class="page-hero">
+    <div class="page-hero text-center">
         <h1>Hapus Data Peserta Public Speaking</h1>
-        <p>Pastikan data yang akan dihapus sudah benar. Proses ini akan memindahkan data ke daftar terhapus.</p>
     </div>
 
     <div class="admin-form-card">
@@ -95,7 +94,8 @@
                 </table>
             </div>
 
-            <form action="{{ url('/destroy-public_speaking/' . $data->id) }}" method="POST" class="admin-form-actions mt-3">
+            <form action="{{ url('/destroy-public_speaking/' . $data->id) }}" method="POST"
+                class="admin-form-actions mt-3">
                 @method('DELETE')
                 @csrf
                 <a href="{{ url('/data_public_speaking') }}" class="btn btn-secondary">Kembali</a>

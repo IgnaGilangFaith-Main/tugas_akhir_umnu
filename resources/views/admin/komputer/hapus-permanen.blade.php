@@ -1,9 +1,8 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Hapus Permanen Komputer')
 @section('content')
-    <div class="page-hero">
+    <div class="page-hero text-center">
         <h1>Hapus Permanen Data Peserta Komputer</h1>
-        <p>Periksa kembali data peserta. Tindakan ini bersifat permanen dan tidak dapat dikembalikan.</p>
     </div>
 
     <div class="admin-form-card">

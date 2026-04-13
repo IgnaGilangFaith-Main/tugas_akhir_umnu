@@ -1,9 +1,8 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Hapus Mengemudi')
 @section('content')
-    <div class="page-hero">
+    <div class="page-hero text-center">
         <h1>Hapus Data Peserta Mengemudi</h1>
-        <p>Pastikan data yang akan dihapus sudah benar. Proses ini akan memindahkan data ke daftar terhapus.</p>
     </div>
 
     <div class="admin-form-card">

@@ -1,9 +1,8 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Hapus Permanen Desain Grafis')
 @section('content')
-    <div class="page-hero">
+    <div class="page-hero text-center">
         <h1>Hapus Permanen Data Peserta Desain Grafis</h1>
-        <p>Periksa kembali data peserta. Tindakan ini bersifat permanen dan tidak dapat dikembalikan.</p>
     </div>
 
     <div class="admin-form-card">
@@ -102,7 +101,8 @@
                 </table>
             </div>
 
-            <form action="{{ url('/force-delete-desain_grafis/' . $data->id) }}" method="POST" class="admin-form-actions mt-3">
+            <form action="{{ url('/force-delete-desain_grafis/' . $data->id) }}" method="POST"
+                class="admin-form-actions mt-3">
                 @method('DELETE')
                 @csrf
                 <a href="{{ url('/data_desain_grafis/terhapus') }}" class="btn btn-secondary">Kembali</a>

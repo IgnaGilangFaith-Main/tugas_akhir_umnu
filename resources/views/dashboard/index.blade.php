@@ -182,7 +182,6 @@
 
     <section class="page-hero">
         <h1>Selamat Datang di SISPEN Kursus<br>ELMUNA KEBUMEN</h1>
-        <p>Pilih program kursus yang ingin Anda ikuti dan daftar secara langsung.</p>
     </section>
 
     <div class="course-grid">
