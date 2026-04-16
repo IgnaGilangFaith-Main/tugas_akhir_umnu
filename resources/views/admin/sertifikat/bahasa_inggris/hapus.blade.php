@@ -164,13 +164,20 @@
     </style>
 @endpush
 @section('content')
-    <center>
+    <div class="page-hero text-center">
         <h3>Hapus Data Sertifikat</h3>
-        <h4>Apakah anda yakin ingin menghapus data dibawah ini?</h4>
-        <div class="alert alert-danger col-6 col-md-6 col-sm-6" role="alert">
-            <h4><i class='bx bx-error'></i> Data yang dihapus tidak dapat dikembalikan!</h4>
+    </div>
+
+    <div class="admin-form-card">
+        <div class="admin-form-header">
+            Konfirmasi Hapus Data Sertifikat Bahasa Inggris
         </div>
-    </center>
+    </div>
+    <h4>Apakah anda yakin ingin menghapus data dibawah ini?</h4>
+    <div class="alert alert-danger col-6 col-md-6 col-sm-6" role="alert">
+        <h4><i class='bx bx-error'></i> Data yang dihapus tidak dapat dikembalikan!</h4>
+    </div>
+
     <hr>
     <div class="container-fluid background-custom d-flex justify-content-center">
         <div class="row">
@@ -438,7 +445,7 @@
                                         Kebumen, {{ now()->isoFormat('DD MMMM Y') }} <br />
                                         Bagian Akademik
                                     </p>
-                                    <img src="{{ asset('/asset/img/tanda_tangan-2.png') }}" alt="" width="50%">
+                                    <img src="{{ asset('asset/img/tanda_tangan-2.png') }}" alt="" width="50%">
                                     <p>SITI SUGIHATI</p>
                                 </center>
                             </div>

@@ -1,13 +1,13 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Data Bahasa Inggris')
 @section('content')
-    <section class="page-hero text-center" data-aos="fade-down">
+    <section class="page-hero text-center">
         <h1>Data Peserta Kursus Bahasa Inggris</h1>
     </section>
 
     <div class="mb-3">
-        <a href="{{ url('/data_bahasa_inggris/terhapus') }}" class="btn btn-secondary">
-            <i class='bx bx-history me-1'></i>Restore Data
+        <a href="{{ url('/data_bahasa_inggris/terhapus') }}" class="btn btn-secondary btn-restore">
+            <i class='bx bx-history me-1'></i> Restore Data
         </a>
     </div>
 
@@ -16,13 +16,11 @@
             <div class="action-title"><i class='bx bx-search-alt-2'></i> Cari Data</div>
             <form action="{{ url('/data_bahasa_inggris') }}" method="get">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="cari" placeholder="Kata kunci" required>
+                    <input type="text" class="form-control" name="cari" placeholder="Kata Kunci" required>
                     <button type="submit" class="btn btn-primary">
                         <i class='bx bx-search me-1'></i>Cari
                     </button>
-                    <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-danger">
-                        <i class='bx bx-x me-1'></i>Batal
-                    </a>
+                    <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-danger">Batal</a>
                 </div>
             </form>
         </div>
@@ -111,14 +109,14 @@
                             <td>{{ $datum->email }}</td>
                             <td>{{ $datum->created_at->isoFormat('D MMMM Y') }}</td>
                             <td>
-                                @if ($datum->tgl_mulai == !null)
+                                @if ($datum->tgl_mulai)
                                     {{ $datum->tgl_mulai->isoFormat('D MMMM Y') }}
                                 @else
                                     -
                                 @endif
                             </td>
                             <td>
-                                @if ($datum->tgl_selesai == !null)
+                                @if ($datum->tgl_selesai)
                                     {{ $datum->tgl_selesai->isoFormat('D MMMM Y') }}
                                 @else
                                     -
@@ -128,9 +126,11 @@
                                 @php
                                     $paketan = json_decode($datum->paket);
                                 @endphp
-                                @foreach ($paketan as $paket)
+                                @forelse ($paketan ?? [] as $paket)
                                     <span class="badge-pill">{{ $paket }}</span>
-                                @endforeach
+                                @empty
+                                    <span class="badge-pill badge-muted">-</span>
+                                @endforelse
                             </td>
                             <td>
                                 <div class="action-buttons">
@@ -138,7 +138,7 @@
                                     <a href="{{ url('/hapus_bahasa_inggris/' . $datum->id) }}"
                                         class="btn btn-delete">Hapus</a>
                                     <a href="{{ url('/sertifikat/tambah/bahasa-inggris/' . $datum->id) }}"
-                                        class="btn btn-certificate">Sertifikat</a>
+                                        class="btn btn-certificate">Buat Sertifikat</a>
                                 </div>
                             </td>
                         </tr>

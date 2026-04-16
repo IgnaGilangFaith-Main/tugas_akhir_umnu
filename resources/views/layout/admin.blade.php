@@ -422,7 +422,26 @@
                 'tanggal mulai kursus',
                 'tanggal selesai kursus',
                 'paket',
-                'email'
+                'email',
+                'mapel 1',
+                'mapel 2',
+                'mapel 3',
+                'mapel 4',
+                'mapel 5',
+                'nilai 1',
+                'nilai 2',
+                'nilai 3',
+                'nilai 4',
+                'nilai 5',
+                'keterangan 1',
+                'keterangan 2',
+                'keterangan 3',
+                'keterangan 4',
+                'keterangan 5',
+                'tanggal mulai',
+                'tanggal selesai',
+                'tempat lahir',
+                'tanggal lahir',
             ]);
 
             function setDetailColumnVisibility(table, hiddenIndexes, isShown) {
