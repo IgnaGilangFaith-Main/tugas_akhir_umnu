@@ -219,7 +219,8 @@
                         </p>
                         <div class="telah">
                             <p>Telah Menyelesaikan Pendidikan Mengemudi Program <input type="text" name="program"
-                                    id=""style="width: 300px !important;" value="{{ old('program') }}"> yang
+                                    id=""style="width: 300px !important;" value="{{ old('program', $program) }}">
+                                yang
                                 diselenggarakan oleh </p>
                             <p>LKP ELMUNA dari tanggal
                                 @if ($data->tgl_mulai == !null)
@@ -393,7 +394,7 @@
                                             Kebumen, {{ now()->isoFormat('DD MMMM Y') }} <br />
                                             Bagian Akademik
                                         </p>
-                                        <img src="{{ asset('/asset/img/tanda_tangan-2.png') }}" alt=""
+                                        <img src="{{ asset('asset/img/tanda_tangan-2.png') }}" alt=""
                                             width="50%">
                                         <p>SITI SUGIHATI</p>
                                     </center>

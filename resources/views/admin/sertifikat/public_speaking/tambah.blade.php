@@ -219,7 +219,8 @@
                         </p>
                         <div class="telah">
                             <p>Telah Menyelesaikan Pendidikan Public Speaking Program <input type="text" name="program"
-                                    id=""style="width: 300px !important;" value="{{ old('program') }}"> yang
+                                    id=""style="width: 300px !important;" value="{{ old('program', $program) }}">
+                                yang
                                 diselenggarakan oleh </p>
                             <p>LKP ELMUNA dari tanggal
                                 @if ($data->tgl_mulai == !null)

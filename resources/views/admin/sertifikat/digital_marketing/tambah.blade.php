@@ -219,7 +219,8 @@
                         </p>
                         <div class="telah">
                             <p>Telah Menyelesaikan Pendidikan Digital Marketing Program <input type="text" name="program"
-                                    id=""style="width: 300px !important;" value="{{ old('program') }}"> yang
+                                    id=""style="width: 300px !important;" value="{{ old('program', $program) }}">
+                                yang
                                 diselenggarakan oleh </p>
                             <p>LKP ELMUNA dari tanggal
                                 @if ($data->tgl_mulai == !null)
@@ -250,7 +251,7 @@
                     <center>
                         <p>Kebumen, {{ now()->isoFormat('DD MMMM Y') }} <br>
                             LKP ELMUNA</p>
-                        <img src="{{ asset('/asset/img/qr.png') }}" alt="" width="15%" class="tanda_tangan">
+                        <img src="{{ asset('asset/img/qr.png') }}" alt="" width="15%" class="tanda_tangan">
                         <p class="nama_direk"><b><u>MUHDORI, A. Md. T., S. Tr. Kom</u></b></p>
                         <p class="direk">DIREKTUR</p>
                     </center>
@@ -393,7 +394,7 @@
                                             Kebumen, {{ now()->isoFormat('DD MMMM Y') }} <br />
                                             Bagian Akademik
                                         </p>
-                                        <img src="{{ asset('/asset/img/tanda_tangan-2.png') }}" alt=""
+                                        <img src="{{ asset('asset/img/tanda_tangan-2.png') }}" alt=""
                                             width="50%">
                                         <p>SITI SUGIHATI</p>
                                     </center>
