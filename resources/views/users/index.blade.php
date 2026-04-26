@@ -6,16 +6,18 @@
         <a href="{{ url('/user/create') }}" class="btn btn-primary">Tambah User</a>
     </div>
     <hr>
-    {{-- <div class="col-12 col-sm-8 col-md-4">
-        <label for="" class="mb-2">Cari Data</label>
-        <form action="{{ url('/user') }}" method="get">
-            <div class="input-group">
-                <input type="text" class="form-control ml-2" name="cari" placeholder="Kata Kunci" required>
-                <button type="submit" class="btn btn-primary"><i class='bx bx-search-alt-2'></i> Cari</button>
-                <a href="{{ url('/user') }}" class="btn btn-danger">Batal</a>
-            </div>
-        </form>
-    </div> --}}
+    @can('admin-user')
+        <div class="col-12 col-sm-8 col-md-4 mb-3">
+            <label for="" class="mb-2">Cari Data</label>
+            <form action="{{ url('/user') }}" method="get">
+                <div class="input-group">
+                    <input type="text" class="form-control ml-2" name="cari" placeholder="Kata Kunci" required>
+                    <button type="submit" class="btn btn-primary"><i class='bx bx-search-alt-2'></i> Cari</button>
+                    <a href="{{ url('/user') }}" class="btn btn-danger">Batal</a>
+                </div>
+            </form>
+        </div>
+    @endcan
     <div class="col-12 col-md-12 text-center">
         <div class="table-responsive">
             <table class="table table-striped table-bordered table-hover">
@@ -34,10 +36,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($data as $key => $value)
+                    @foreach ($data as $value)
                         <tr>
                             @can('admin-user')
-                                <td>{{ $data->firstItem() + $key }}</td>
+                                <td>{{ $loop->iteration + ($data->currentPage() - 1) * $data->perPage() }}</td>
                             @endcan
                             <td>
                                 {{ $value->name }}
@@ -85,6 +87,9 @@
                     @endforeach
                 </tbody>
             </table>
+            @can('admin-user')
+                {{ $data->appends(request()->query())->links() }}
+            @endcan
         </div>
     </div>
 @endsection

@@ -13,11 +13,22 @@ use Spatie\Permission\Models\Permission;
 class UserController extends Controller
 {
     // Menampilkan daftar user
-    public function index()
+    public function index(Request $request)
     {
+        $cari = $request->cari;
+
+        $kolomCari = ['name', 'email'];
         $user = Auth::user();
         if ($user->can('admin-user')) {
-            $data = User::latest()->paginate(10);
+            if (! empty($cari)) {
+                $data = User::where(function ($query) use ($kolomCari, $cari) {
+                    foreach ($kolomCari as $kolom) {
+                        $query->orWhere($kolom, 'LIKE', '%'.$cari.'%');
+                    }
+                })->latest()->paginate(10);
+            } else {
+                $data = User::latest()->paginate(10);
+            }
         } else {
             $data = User::where('id', $user->id)->latest()->paginate(1);
         }
