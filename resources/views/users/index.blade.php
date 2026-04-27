@@ -1,95 +1,109 @@
 @extends('layout.admin')
 @section('title', 'Elmuna - Data User')
 @section('content')
-    <h1 class="text-center">Data User</h1>
-    <div class="my-3">
-        <a href="{{ url('/user/create') }}" class="btn btn-primary">Tambah User</a>
-    </div>
-    <hr>
-    @can('admin-user')
-        <div class="col-12 col-sm-8 col-md-4 mb-3">
-            <label for="" class="mb-2">Cari Data</label>
-            <form action="{{ url('/user') }}" method="get">
-                <div class="input-group">
-                    <input type="text" class="form-control ml-2" name="cari" placeholder="Kata Kunci" required>
-                    <button type="submit" class="btn btn-primary"><i class='bx bx-search-alt-2'></i> Cari</button>
-                    <a href="{{ url('/user') }}" class="btn btn-danger">Batal</a>
-                </div>
-            </form>
+    <section class="page-hero text-center">
+        <h1>Data User</h1>
+        <p>Kelola data pengguna sistem</p>
+    </section>
+
+    <div class="action-grid">
+        <div class="action-card">
+            <div class="action-title"><i class='bx bx-user-plus'></i> Tambah User</div>
+            <a href="{{ url('/user/create') }}" class="btn btn-success w-100">
+                <i class='bx bx-plus me-1'></i> Tambah User Baru
+            </a>
         </div>
-    @endcan
-    <div class="col-12 col-md-12 text-center">
-        <div class="table-responsive">
-            <table class="table table-striped table-bordered table-hover">
-                <thead>
-                    <tr>
-                        @can('admin-user')
-                            <th>No</th>
-                        @endcan
-                        <th>Nama</th>
-                        <th>Waktu Daftar</th>
-                        <th>Verifikasi Email</th>
-                        @can('admin-user')
-                            <th>Block</th>
-                        @endcan
-                        <th>Pengaturan</th>
-                    </tr>
-                </thead>
-                <tbody>
+
+        @can('admin-user')
+            <div class="action-card">
+                <div class="action-title"><i class='bx bx-search-alt-2'></i> Cari Data</div>
+                <form action="{{ url('/user') }}" method="get">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="cari" placeholder="Kata Kunci" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class='bx bx-search me-1'></i>Cari
+                        </button>
+                        <a href="{{ url('/user') }}" class="btn btn-danger">
+                            <i class='bx bx-x me-1'></i>Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        @endcan
+    </div>
+
+    <div class="table-shell table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr class="text-center">
+                    @can('admin-user')
+                        <th>No</th>
+                    @endcan
+                    <th>Nama</th>
+                    <th>Waktu Daftar</th>
+                    <th>Verifikasi Email</th>
+                    @can('admin-user')
+                        <th>Block</th>
+                    @endcan
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (count($data) > 0)
                     @foreach ($data as $value)
                         <tr>
                             @can('admin-user')
                                 <td>{{ $loop->iteration + ($data->currentPage() - 1) * $data->perPage() }}</td>
                             @endcan
                             <td>
-                                {{ $value->name }}
-                                <div class="small">
-                                    Email : {{ $value->email }}
-                                </div>
+                                <strong>{{ $value->name }}</strong>
+                                <div class="small text-muted">{{ $value->email }}</div>
                             </td>
                             <td>{{ $value->created_at->isoFormat('dddd, D MMMM Y') }}</td>
-                            <td>
+                            <td class="text-center">
                                 @if ($value->email_verified_at)
-                                    <h4>
-                                        <span class="badge bg-success">Terverifikasi</span>
-                                    </h4>
+                                    <span class="badge-pill" style="background: #dcfce7; color: #166534;">Terverifikasi</span>
                                 @else
-                                    <h4>
-                                        <span class="badge bg-warning">Belum Terverifikasi</span>
-                                    </h4>
+                                    <span class="badge-pill" style="background: #fef3c7; color: #92400e;">Belum Terverifikasi</span>
                                 @endif
                             </td>
                             @can('admin-user')
-                                <td>
+                                <td class="text-center">
                                     <form action="{{ url('/user/' . $value->id . '/toggle-block') }}" method="POST"
                                         style="display: inline;">
                                         @csrf
-                                        <button type="submit"
-                                            style="background: none; border: none; padding: 0; cursor: pointer;">
+                                        <button type="submit" class="p-0 border-0 bg-transparent">
                                             @if ($value->blocked_at != null)
-                                                <h4>
-                                                    <span class="badge bg-danger">IYA</span>
-                                                </h4>
+                                                <span class="badge-pill" style="background: #fee2e2; color: #991b1b;">IYA</span>
                                             @else
-                                                <h4>
-                                                    <span class="badge bg-success">TIDAK</span>
-                                                </h4>
+                                                <span class="badge-pill" style="background: #dcfce7; color: #166534;">TIDAK</span>
                                             @endif
                                         </button>
                                     </form>
                                 </td>
                             @endcan
                             <td>
-                                <a href="{{ url('/user/' . $value->id . '/edit') }}" class="btn btn-warning">Edit</a>
-                                <a href="{{ url('/user/' . $value->id . '/delete') }}" class="btn btn-danger">Hapus</a>
+                                <div class="action-buttons">
+                                    <a href="{{ url('/user/' . $value->id . '/edit') }}" class="btn btn-edit">Edit</a>
+                                    <a href="{{ url('/user/' . $value->id . '/delete') }}" class="btn btn-delete">Hapus</a>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
-                </tbody>
-            </table>
-            @can('admin-user')
-                {{ $data->appends(request()->query())->links() }}
-            @endcan
-        </div>
+                @else
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <h3>Data Kosong</h3>
+                                <p>Belum ada data user.</p>
+                            </div>
+                        </td>
+                    </tr>
+                @endif
+            </tbody>
+        </table>
+        @can('admin-user')
+            {{ $data->appends(request()->query())->links() }}
+        @endcan
     </div>
 @endsection
