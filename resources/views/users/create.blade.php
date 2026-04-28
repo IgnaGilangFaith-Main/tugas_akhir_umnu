@@ -77,13 +77,16 @@
                 <p class="text-muted small mb-3">Tentukan Permission yang akan diberikan kepada user, biarkan tetap kosong
                     jika user hanya sebagai pengguna biasa.</p>
 
-                <div class="mb-3">
+                <div class="row row-cols-1 row-cols-md-2 g-2 mb-3">
                     @foreach ($permission as $key => $value)
-                        <div class="form-check mb-2">
-                            <input type="checkbox" name="permission[]" id="{{ $value->name }}" value="{{ $value->name }}"
-                                class="form-check-input"
-                                {{ old('permission') && in_array($value->name, old('permission')) ? 'checked' : '' }}>
-                            <label for="{{ $value->name }}" class="form-check-label">{{ $value->name }}</label>
+                        <div class="col">
+                            <label for="{{ $value->name }}"
+                                class="form-check border rounded-3 p-3 h-100 bg-light d-flex align-items-start gap-2">
+                                <input type="checkbox" name="permission[]" id="{{ $value->name }}"
+                                    value="{{ $value->name }}" class="form-check-input mt-1"
+                                    {{ old('permission') && in_array($value->name, old('permission')) ? 'checked' : '' }}>
+                                <span class="form-check-label fw-semibold">{{ $value->name }}</span>
+                            </label>
                         </div>
                     @endforeach
                 </div>

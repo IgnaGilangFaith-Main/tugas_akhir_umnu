@@ -16,12 +16,57 @@
         href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <style>
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(15, 118, 110, 0.06), transparent 26%),
+                radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.06), transparent 28%),
+                #eef3f9;
+            color: #0f172a;
+        }
+
+        #layoutSidenav_content main {
+            min-height: calc(100vh - 150px);
+        }
+
+        .sb-topnav {
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .sb-sidenav {
+            border-right: 1px solid #dbe2ea;
+            box-shadow: 8px 0 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .sb-sidenav .nav-link {
+            border-radius: 12px;
+            margin: 2px 10px;
+            padding: 0.75rem 0.9rem;
+            font-weight: 600;
+        }
+
+        .sb-sidenav .nav-link:hover,
+        .sb-sidenav .nav-link:focus {
+            background: rgba(15, 118, 110, 0.08);
+            color: #0f766e;
+        }
+
+        .sb-sidenav-menu-heading {
+            letter-spacing: 0.12em;
+            color: #64748b;
+            font-size: 0.72rem;
+        }
+
+        .sb-sidenav-footer {
+            border-top: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
         .page-hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-            border: 1px solid #e3e8ef;
-            border-radius: 18px;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-            padding: 22px 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+            border: 1px solid #dbe2ea;
+            border-radius: 20px;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+            padding: 24px 26px;
             margin-bottom: 22px;
         }
 
@@ -48,9 +93,9 @@
 
         .action-card {
             background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            box-shadow: 0 10px 24px rgba(2, 8, 23, 0.05);
+            border: 1px solid #dbe2ea;
+            border-radius: 18px;
+            box-shadow: 0 12px 28px rgba(2, 8, 23, 0.06);
             padding: 16px;
         }
 
@@ -106,11 +151,11 @@
 
         .table-shell {
             background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
+            border: 1px solid #dbe2ea;
+            border-radius: 20px;
             overflow: auto;
             max-height: 72vh;
-            box-shadow: 0 12px 28px rgba(2, 8, 23, 0.06);
+            box-shadow: 0 14px 34px rgba(2, 8, 23, 0.07);
         }
 
         .table-shell.table-responsive {
@@ -123,7 +168,7 @@
         }
 
         .table-shell thead th {
-            background: #f5f8fc;
+            background: #f6f9fc;
             color: #0f172a;
             font-size: 0.78rem;
             text-transform: uppercase;
@@ -179,11 +224,20 @@
             color: #fff;
         }
 
+        .btn-edit:hover,
+        .btn-delete:hover,
+        .btn-certificate:hover,
+        .btn-restore:hover,
+        .btn-permanent:hover {
+            color: #fff;
+            filter: brightness(1.05);
+        }
+
         .admin-form-card {
             border: 1px solid #e2e8f0;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 14px 30px rgba(2, 8, 23, 0.08);
+            box-shadow: 0 16px 36px rgba(2, 8, 23, 0.08);
             background: #fff;
         }
 
@@ -284,6 +338,17 @@
             margin: 0;
             padding: 18px 16px 20px;
             justify-content: center;
+        }
+
+        .pagination .page-link {
+            border-radius: 10px;
+            margin: 0 3px;
+            color: #0f766e;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #0f766e 0%, #155e75 100%);
+            border-color: #0f766e;
         }
 
         @media (max-width: 992px) {

@@ -7,7 +7,7 @@
     </section>
 
     <div class="card admin-form-card">
-        <div class="card-header admin-form-header" style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);">
+        <div class="card-header admin-form-header bg-white border-bottom border-danger">
             <h3><i class='bx bx-trash text-danger me-2'></i>Konfirmasi Hapus User</h3>
         </div>
         <div class="card-body admin-form-body">

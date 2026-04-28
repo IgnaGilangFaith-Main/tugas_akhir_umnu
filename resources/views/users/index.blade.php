@@ -3,7 +3,6 @@
 @section('content')
     <section class="page-hero text-center">
         <h1>Data User</h1>
-        <p>Kelola data pengguna sistem</p>
     </section>
 
     <div class="action-grid">
@@ -23,9 +22,7 @@
                         <button type="submit" class="btn btn-primary">
                             <i class='bx bx-search me-1'></i>Cari
                         </button>
-                        <a href="{{ url('/user') }}" class="btn btn-danger">
-                            <i class='bx bx-x me-1'></i>Batal
-                        </a>
+                        <a href="{{ url('/user') }}" class="btn btn-danger">Batal</a>
                     </div>
                 </form>
             </div>
@@ -33,7 +30,7 @@
     </div>
 
     <div class="table-shell table-responsive">
-        <table class="table table-hover align-middle">
+        <table class="table table-hover align-middle mb-0">
             <thead>
                 <tr class="text-center">
                     @can('admin-user')
@@ -51,7 +48,7 @@
             <tbody>
                 @if (count($data) > 0)
                     @foreach ($data as $value)
-                        <tr>
+                        <tr class="text-center">
                             @can('admin-user')
                                 <td>{{ $loop->iteration + ($data->currentPage() - 1) * $data->perPage() }}</td>
                             @endcan
@@ -62,9 +59,9 @@
                             <td>{{ $value->created_at->isoFormat('dddd, D MMMM Y') }}</td>
                             <td class="text-center">
                                 @if ($value->email_verified_at)
-                                    <span class="badge-pill" style="background: #dcfce7; color: #166534;">Terverifikasi</span>
+                                    <span class="badge rounded-pill bg-success">Terverifikasi</span>
                                 @else
-                                    <span class="badge-pill" style="background: #fef3c7; color: #92400e;">Belum Terverifikasi</span>
+                                    <span class="badge rounded-pill bg-warning text-dark">Belum Terverifikasi</span>
                                 @endif
                             </td>
                             @can('admin-user')
@@ -74,9 +71,9 @@
                                         @csrf
                                         <button type="submit" class="p-0 border-0 bg-transparent">
                                             @if ($value->blocked_at != null)
-                                                <span class="badge-pill" style="background: #fee2e2; color: #991b1b;">IYA</span>
+                                                <span class="badge rounded-pill bg-danger">IYA</span>
                                             @else
-                                                <span class="badge-pill" style="background: #dcfce7; color: #166534;">TIDAK</span>
+                                                <span class="badge rounded-pill bg-success">TIDAK</span>
                                             @endif
                                         </button>
                                     </form>
@@ -103,7 +100,9 @@
             </tbody>
         </table>
         @can('admin-user')
-            {{ $data->appends(request()->query())->links() }}
+            <div class="border-top">
+                {{ $data->appends(request()->query())->links() }}
+            </div>
         @endcan
     </div>
 @endsection

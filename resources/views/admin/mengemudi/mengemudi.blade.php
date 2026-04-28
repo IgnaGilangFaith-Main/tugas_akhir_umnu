@@ -89,7 +89,7 @@
             <tbody>
                 @if (count($data) > 0)
                     @foreach ($data as $datum)
-                        <tr>
+                        <tr class="text-center">
                             <td>{{ $loop->iteration + ($data->currentPage() - 1) * $data->perPage() }}</td>
                             <td>{{ $datum->nik }}</td>
                             <td>{{ $datum->nisn }}</td>

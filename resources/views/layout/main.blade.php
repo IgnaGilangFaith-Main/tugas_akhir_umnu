@@ -7,11 +7,38 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title')</title>
     <link rel="shortcut icon" href="{{ asset('asset/img/icon1.png') }}" type="image/x-icon">
-    <link rel="stylesheet" href="{{ url('/bootstrap-5.1.3-dist/css/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('bootstrap-5.1.3-dist/css/bootstrap.min.css') }}" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
     <style>
+        body {
+            min-height: 100vh;
+            color: #0f172a;
+            background:
+                radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.08), transparent 30%),
+                #f5f7fb;
+        }
+
+        .navbar {
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .navbar .nav-link {
+            font-weight: 600;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            color: #d1fae5;
+        }
+
+        .content-shell {
+            position: relative;
+            z-index: 1;
+        }
+
         .registration-card {
             border: 1px solid #e2e8f0;
             border-radius: 16px;
@@ -36,6 +63,25 @@
 
         .registration-body {
             padding: 20px;
+        }
+
+        .registration-card .form-control,
+        .registration-card .form-select,
+        .registration-card .form-check-input {
+            border-color: #d6dee8;
+        }
+
+        .registration-card .form-control:focus,
+        .registration-card .form-select:focus,
+        .registration-card .form-check-input:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.16);
+        }
+
+        .registration-card .btn {
+            border-radius: 10px;
+            font-weight: 700;
+            padding: 0.7rem 1.1rem;
         }
 
         .registration-form .form-label {
@@ -78,12 +124,27 @@
             font-weight: 700;
             padding: 8px 16px;
         }
+
+        .registration-actions .btn-primary {
+            background: linear-gradient(135deg, #0f766e 0%, #155e75 100%);
+            border: 0;
+        }
+
+        .registration-actions .btn-success {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            border: 0;
+        }
+
+        .registration-actions .btn-danger,
+        .registration-actions .btn-secondary {
+            border: 0;
+        }
     </style>
     @stack('css')
 </head>
 
 <body>
-    <div class="min-vh-100 justify-content-between">
+    <div class="min-vh-100 d-flex flex-column justify-content-between">
         {{-- Navbar  --}}
         <nav class="navbar navbar-dark navbar-expand-lg bg-dark sticky-top">
             <div class="container-fluid">
@@ -114,12 +175,14 @@
             </div>
         </nav>
 
-        <div class="container my-3">
-            @yield('content')
-        </div>
+        <main class="content-shell flex-grow-1 py-4">
+            <div class="container my-3">
+                @yield('content')
+            </div>
+        </main>
 
         {{-- Footer  --}}
-        <footer class="py-5 bg-dark">
+        <footer class="py-4 bg-dark border-top border-dark">
             <div>
                 <p class="m-0 text-center text-white">Copyright &copy; Elmuna Kebumen {{ date('Y') }}</p>
             </div>

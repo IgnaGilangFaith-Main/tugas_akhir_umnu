@@ -86,7 +86,7 @@
             </thead>
             <tbody>
                 @forelse ($data as $datum)
-                    <tr>
+                    <tr class="text-center">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $datum->nama }}</td>
                         <td>{{ $datum->no_sertifikat }}</td>
@@ -113,14 +113,16 @@
                         <td>{{ $predikat($datum->nilai5) }}</td>
                         <td>
                             <div class="action-buttons">
-                                <a href="{{ url('/sertifikat/mengemudi/edit/' . $datum->id) }}" class="btn btn-edit">Edit</a>
-                                <a href="{{ url('/sertifikat/mengemudi/cetak/' . $datum->id . '/sertifikat') }}" target="_blank"
-                                    class="btn btn-certificate">Print PDF</a>
-                                <a href="{{ url('/sertifikat/mengemudi/cetak/' . $datum->id . '/print-depan') }}" target="_blank"
-                                    class="btn btn-secondary">Print Sertifikat</a>
+                                <a href="{{ url('/sertifikat/mengemudi/edit/' . $datum->id) }}"
+                                    class="btn btn-edit">Edit</a>
+                                <a href="{{ url('/sertifikat/mengemudi/cetak/' . $datum->id . '/sertifikat') }}"
+                                    target="_blank" class="btn btn-certificate">Print PDF</a>
+                                <a href="{{ url('/sertifikat/mengemudi/cetak/' . $datum->id . '/print-depan') }}"
+                                    target="_blank" class="btn btn-secondary">Print Sertifikat</a>
                                 <a href="{{ url('/sertifikat/mengemudi/cetak/' . $datum->id . '/nilai') }}" target="_blank"
                                     class="btn btn-info">Print Nilai</a>
-                                <a href="{{ url('/sertifikat/mengemudi/hapus/' . $datum->id) }}" class="btn btn-delete">Hapus</a>
+                                <a href="{{ url('/sertifikat/mengemudi/hapus/' . $datum->id) }}"
+                                    class="btn btn-delete">Hapus</a>
                             </div>
                         </td>
                     </tr>
