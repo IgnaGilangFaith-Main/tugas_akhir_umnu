@@ -134,11 +134,14 @@
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="{{ url('/edit_pemrograman/' . $datum->id) }}" class="btn btn-edit">Edit</a>
-                                    <a href="{{ url('/hapus_pemrograman/' . $datum->id) }}"
-                                        class="btn btn-delete">Hapus</a>
+                                    <a href="{{ url('/edit_pemrograman/' . $datum->id) }}" class="btn btn-edit"><i
+                                            class='bx bx-edit me-1'></i>Edit</a>
+                                    <a href="{{ url('/hapus_pemrograman/' . $datum->id) }}" class="btn btn-delete"><i
+                                            class='bx bx-trash me-1'></i>Hapus</a>
                                     <a href="{{ url('/sertifikat/tambah/pemrograman/' . $datum->id) }}"
-                                        class="btn btn-certificate">Buat Sertifikat</a>
+                                        class="btn btn-certificate">
+                                        <i class='bx bxs-file-plus me-1'></i>Buat Sertifikat
+                                    </a>
                                 </div>
                             </td>
                         </tr>

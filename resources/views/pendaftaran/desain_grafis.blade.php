@@ -3,7 +3,7 @@
 @section('content')
     <div class="card registration-card">
         <div class="card-header registration-header">
-                <h3>Form Pendaftaran Kursus Desain Grafis</h3>
+            <h3>Form Pendaftaran Kursus Desain Grafis</h3>
         </div>
         <div class="card-body registration-body">
             <form class="registration-form" action="{{ url('/tambah-desain_grafis') }}" method="post">
@@ -202,9 +202,10 @@
                 </div>
 
                 <div class="my-2 registration-actions">
-                    <a href="{{ url('/') }}" class="btn btn-secondary">Kembali</a>
-                        <button type="reset" class="btn btn-danger mx-2">Batal</button>
-                        <button type="submit" class="btn btn-success">Daftar</button>
+                    <a href="{{ url('/') }}" class="btn btn-secondary"><i
+                            class='bx bx-arrow-back me-1'></i>Kembali</a>
+                    <button type="reset" class="btn btn-danger mx-2"><i class='bx bx-x me-1'></i>Batal</button>
+                    <button type="submit" class="btn btn-success"><i class='bx bx-plus me-1'></i>Daftar</button>
                 </div>
             </form>
         </div>

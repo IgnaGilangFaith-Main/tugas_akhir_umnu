@@ -89,10 +89,10 @@
                                 @endforeach
                             </td>
                             <td>
-                                <a href="{{ url('/restore-bahasa_inggris/' . $datum->id) }}"
-                                    class="btn btn-success">Restore</a>
+                                <a href="{{ url('/restore-bahasa_inggris/' . $datum->id) }}" class="btn btn-success"><i
+                                        class='bx bx-history me-1'></i>Restore</a>
                                 <a href="{{ url('/hapus_permanen_bahasa_inggris/' . $datum->id) }}"
-                                    class="btn btn-danger my-2">Hapus
+                                    class="btn btn-danger my-2"><i class='bx bxs-trash me-1'></i>Hapus
                                     Permanen</a>
                             </td>
                         </tr>

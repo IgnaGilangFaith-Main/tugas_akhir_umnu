@@ -3,7 +3,7 @@
 @section('content')
     <div class="card admin-form-card">
         <div class="card-header admin-form-header">
-                <h3>Form Edit Peserta Kursus Bahasa Inggris</h3>
+            <h3>Form Edit Peserta Kursus Bahasa Inggris</h3>
         </div>
         <div class="card-body admin-form-body">
             @if ($errors->any())
@@ -146,8 +146,9 @@
                         value="{{ old('tgl_selesai', $data->tgl_selesai ? $data->tgl_selesai->format('Y-m-d') : '') }}">
                 </div>
                 <div class="my-2 admin-form-actions">
-                        <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-secondary">Kembali</a>
-                        <button type="submit" class="btn btn-success ms-2">Kirim</button>
+                    <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-secondary"><i
+                            class='bx bx-arrow-back me-1'></i>Kembali</a>
+                    <button type="submit" class="btn btn-success ms-2"><i class='bx bx-save me-1'></i>Simpan</button>
                 </div>
             </form>
         </div>

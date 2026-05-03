@@ -22,7 +22,9 @@
                         <button type="submit" class="btn btn-primary">
                             <i class='bx bx-search me-1'></i>Cari
                         </button>
-                        <a href="{{ url('/user') }}" class="btn btn-danger">Batal</a>
+                        <a href="{{ url('/user') }}" class="btn btn-danger">
+                            <i class='bx bx-x me-1'></i>Batal
+                        </a>
                     </div>
                 </form>
             </div>
@@ -81,8 +83,12 @@
                             @endcan
                             <td>
                                 <div class="action-buttons">
-                                    <a href="{{ url('/user/' . $value->id . '/edit') }}" class="btn btn-edit">Edit</a>
-                                    <a href="{{ url('/user/' . $value->id . '/delete') }}" class="btn btn-delete">Hapus</a>
+                                    <a href="{{ url('/user/' . $value->id . '/edit') }}" class="btn btn-edit">
+                                        <i class='bx bx-edit me-1'></i>Edit
+                                    </a>
+                                    <a href="{{ url('/user/' . $value->id . '/delete') }}" class="btn btn-delete">
+                                        <i class='bx bx-trash me-1'></i>Hapus
+                                    </a>
                                 </div>
                             </td>
                         </tr>

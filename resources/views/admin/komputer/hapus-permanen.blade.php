@@ -104,8 +104,9 @@
             <form action="{{ url('/force-delete-komputer/' . $data->id) }}" method="POST" class="admin-form-actions mt-3">
                 @method('DELETE')
                 @csrf
-                <a href="{{ url('/data_komputer/terhapus') }}" class="btn btn-secondary">Kembali</a>
-                <button class="btn btn-danger" type="submit">Hapus Permanen</button>
+                <a href="{{ url('/data_komputer/terhapus') }}" class="btn btn-secondary"><i
+                        class='bx bx-arrow-back me-1'></i>Kembali</a>
+                <button class="btn btn-danger" type="submit"><i class='bx bxs-trash me-1'></i>Hapus Permanen</button>
             </form>
         </div>
     </div>

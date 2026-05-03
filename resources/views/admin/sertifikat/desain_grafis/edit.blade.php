@@ -406,8 +406,9 @@
         <hr>
         <div class="my-2">
             <center>
-                <a href="{{ url('/sertifikat/desain-grafis') }}" class="btn btn-secondary">Kembali</a>
-                <button type="submit" class="btn btn-success">Simpan</button>
+                <a href="{{ url('/sertifikat/desain-grafis') }}" class="btn btn-secondary"><i
+                        class='bx bx-arrow-back me-1'></i>Kembali</a>
+                <button type="submit" class="btn btn-success"><i class='bx bx-save me-1'></i>Simpan</button>
             </center>
         </div>
     </form>

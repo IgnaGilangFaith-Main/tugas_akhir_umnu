@@ -423,8 +423,9 @@
         <hr>
         <div class="my-2">
             <center>
-                <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-secondary">Kembali</a>
-                <button type="submit" class="btn btn-success">Kirim</button>
+                <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-secondary"><i
+                        class='bx bx-arrow-back me-1'></i>Kembali</a>
+                <button type="submit" class="btn btn-success"><i class='bx bx-send me-1'></i>Kirim</button>
             </center>
         </div>
     </form>

@@ -89,7 +89,8 @@
                                 @endforeach
                             </td>
                             <td>
-                                <a href="{{ url('/restore-mengemudi/' . $datum->id) }}" class="btn btn-success">Restore</a>
+                                <a href="{{ url('/restore-mengemudi/' . $datum->id) }}" class="btn btn-success"><i
+                                        class='bx bx-history me-1'></i>Restore</a>
                                 <a href="{{ url('/hapus_permanen_mengemudi/' . $datum->id) }}"
                                     class="btn btn-danger my-2">Hapus
                                     Permanen</a>

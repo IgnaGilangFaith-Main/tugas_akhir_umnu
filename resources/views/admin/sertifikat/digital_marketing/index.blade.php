@@ -114,15 +114,18 @@
                         <td>
                             <div class="action-buttons">
                                 <a href="{{ url('/sertifikat/digital-marketing/edit/' . $datum->id) }}"
-                                    class="btn btn-edit">Edit</a>
+                                    class="btn btn-edit"><i class='bx bx-edit me-1'></i>Edit</a>
                                 <a href="{{ url('/sertifikat/digital-marketing/cetak/' . $datum->id . '/sertifikat') }}"
-                                    target="_blank" class="btn btn-certificate">Print PDF</a>
+                                    target="_blank" class="btn btn-certificate"><i class='bx bx-printer me-1'></i>Print
+                                    PDF</a>
                                 <a href="{{ url('/sertifikat/digital-marketing/cetak/' . $datum->id . '/print-depan') }}"
-                                    target="_blank" class="btn btn-secondary">Print Sertifikat</a>
+                                    target="_blank" class="btn btn-secondary"><i class='bx bx-printer me-1'></i>Print
+                                    Sertifikat</a>
                                 <a href="{{ url('/sertifikat/digital-marketing/cetak/' . $datum->id . '/nilai') }}"
-                                    target="_blank" class="btn btn-info">Print Nilai</a>
+                                    target="_blank" class="btn btn-info"><i class='bx bx-printer me-1'></i>Print
+                                    Nilai</a>
                                 <a href="{{ url('/sertifikat/digital-marketing/hapus/' . $datum->id) }}"
-                                    class="btn btn-delete">Hapus</a>
+                                    class="btn btn-delete"><i class='bx bx-trash me-1'></i>Hapus</a>
                             </div>
                         </td>
                     </tr>

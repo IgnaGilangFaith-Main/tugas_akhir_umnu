@@ -9,7 +9,7 @@
     @endif
     <div class="card admin-form-card">
         <div class="card-header admin-form-header">
-                <h3>Form Edit Peserta Kursus Komputer</h3>
+            <h3>Form Edit Peserta Kursus Komputer</h3>
         </div>
         <div class="card-body admin-form-body">
             @if ($errors->any())
@@ -79,7 +79,8 @@
                 </div>
                 <div class="mb-3">
                     <label for="agama" class="form-label">Agama</label>
-                    <input type="text" class="form-control" name="agama" id="agama" value="{{ $data->agama }}">
+                    <input type="text" class="form-control" name="agama" id="agama"
+                        value="{{ $data->agama }}">
                 </div>
                 <div class="mb-3">
                     <label for="status" class="form-label">Status Pekerjaan</label>
@@ -170,8 +171,9 @@
                         value="{{ old('tgl_selesai', $data->tgl_selesai ? $data->tgl_selesai->format('Y-m-d') : '') }}">
                 </div>
                 <div class="my-2 admin-form-actions">
-                        <a href="{{ url('/data_komputer') }}" class="btn btn-secondary">Kembali</a>
-                        <button type="submit" class="btn btn-success ms-2">Kirim</button>
+                    <a href="{{ url('/data_komputer') }}" class="btn btn-secondary"><i
+                            class='bx bx-arrow-back me-1'></i>Kembali</a>
+                    <button type="submit" class="btn btn-success ms-2"><i class='bx bx-send me-1'></i>Kirim</button>
                 </div>
             </form>
         </div>

@@ -20,7 +20,9 @@
                     <button type="submit" class="btn btn-primary">
                         <i class='bx bx-search me-1'></i>Cari
                     </button>
-                    <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-danger">Batal</a>
+                    <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-danger">
+                        <i class='bx bx-x me-1'></i>Batal
+                    </a>
                 </div>
             </form>
         </div>
@@ -33,7 +35,9 @@
                     <input type="date" class="form-control" name="tgl_awal" required>
                     <span class="input-group-text">Sampai</span>
                     <input type="date" name="tgl_akhir" class="form-control" required>
-                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class='bx bx-filter-alt me-1'></i>Filter
+                    </button>
                 </div>
             </form>
         </div>
@@ -47,7 +51,9 @@
                     <input type="date" class="form-control" name="tgl_awal" required>
                     <span class="input-group-text">Sampai</span>
                     <input type="date" name="tgl_akhir" class="form-control" required>
-                    <button type="submit" class="btn btn-success">Export</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class='bx bxs-file-export me-1'></i>Export
+                    </button>
                 </div>
             </form>
         </div>
@@ -134,11 +140,16 @@
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="{{ url('/edit_bahasa_inggris/' . $datum->id) }}" class="btn btn-edit">Edit</a>
-                                    <a href="{{ url('/hapus_bahasa_inggris/' . $datum->id) }}"
-                                        class="btn btn-delete">Hapus</a>
+                                    <a href="{{ url('/edit_bahasa_inggris/' . $datum->id) }}" class="btn btn-edit">
+                                        <i class='bx bx-edit me-1'></i>Edit
+                                    </a>
+                                    <a href="{{ url('/hapus_bahasa_inggris/' . $datum->id) }}" class="btn btn-delete">
+                                        <i class='bx bx-trash me-1'></i>Hapus
+                                    </a>
                                     <a href="{{ url('/sertifikat/tambah/bahasa-inggris/' . $datum->id) }}"
-                                        class="btn btn-certificate">Buat Sertifikat</a>
+                                        class="btn btn-certificate">
+                                        <i class='bx bxs-file-plus me-1'></i>Buat Sertifikat
+                                    </a>
                                 </div>
                             </td>
                         </tr>

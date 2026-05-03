@@ -93,7 +93,7 @@
                             <td>
                                 <div class="action-buttons">
                                     <a href="{{ url('/restore-desain_grafis/' . $datum->id) }}"
-                                        class="btn btn-restore">Restore</a>
+                                        class="btn btn-restore\"><i class='bx bx-history me-1'></i>Restore</a>
                                     <a href="{{ url('/hapus_permanen_desain_grafis/' . $datum->id) }}"
                                         class="btn btn-permanent">Hapus Permanen</a>
                                 </div>

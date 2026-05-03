@@ -455,8 +455,9 @@
             <form action="{{ url('/destroy-sertifikat/video-editing-fotografi/' . $data->id) }}" method="post">
                 @method('DELETE')
                 @csrf
-                <a href="{{ url()->previous() }}" class="btn btn-secondary">Kembali</a>
-                <button type="submit" class="btn btn-danger">Hapus</button>
+                <a href="{{ url()->previous() }}" class="btn btn-secondary"><i
+                        class='bx bx-arrow-back me-1'></i>Kembali</a>
+                <button type="submit" class="btn btn-danger"><i class='bx bx-trash me-1'></i>Hapus</button>
             </form>
         </center>
     </div>
