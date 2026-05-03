@@ -410,7 +410,7 @@
             <center>
                 <a href="{{ url('/data_video_editing_fotografi') }}" class="btn btn-secondary"><i
                         class='bx bx-arrow-back me-1'></i>Kembali</a>
-                <button type="submit" class="btn btn-success"><i class='bx bx-send me-1'></i>Kirim</button>
+                <button type="submit" class="btn btn-success"><i class='bx bx-save me-1'></i>Simpan</button>
             </center>
         </div>
     </form>
