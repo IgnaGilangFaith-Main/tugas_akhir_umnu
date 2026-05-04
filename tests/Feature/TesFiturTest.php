@@ -13,7 +13,7 @@ use App\Models\User;
 use App\Models\VideoFoto;
 use Tests\TestCase;
 
-class ControllersSmokeTest extends TestCase
+class TesFiturTest extends TestCase
 {
     protected User $user;
 
