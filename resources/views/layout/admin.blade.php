@@ -444,10 +444,14 @@
                             <div class="sb-nav-link-icon"><i class='bx bxs-home'></i></div>
                             Halaman Awal
                         </a>
-                        <a href="{{ url('/logout') }}" class="nav-link">
-                            <div class="sb-nav-link-icon"><i class='bx bx-log-out bx-flip-horizontal'></i></div>
-                            Keluar
-                        </a>
+                        <form action="{{ url('/logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="nav-link"
+                                style="background: none; border: none; cursor: pointer;">
+                                <div class="sb-nav-link-icon"><i class='bx bx-log-out bx-flip-horizontal'></i></div>
+                                Keluar
+                            </button>
+                        </form>
                     </div>
                 </div>
                 <div class="sb-sidenav-footer">

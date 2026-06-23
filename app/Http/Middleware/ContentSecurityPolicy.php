@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class ContentSecurityPolicy
+{
+    /**
+     * Handle an incoming request.
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = $next($request);
+
+        $csp = "default-src 'self'; ".
+               "script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://ajax.googleapis.com; ".
+               "style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://fonts.googleapis.com; ".
+               "img-src 'self' data:; ".
+               "font-src 'self' https://unpkg.com https://fonts.gstatic.com; ".
+               "connect-src 'self'; ".
+               "frame-src 'none'; ".
+               "object-src 'none'; ".
+               "base-uri 'self'; ".
+               "form-action 'self';";
+
+        $response->headers->set('Content-Security-Policy', $csp);
+
+        return $response;
+    }
+}

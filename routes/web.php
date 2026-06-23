@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,7 +21,7 @@ Route::get('/dashboard', [HomeController::class, 'adminDashboard'])->middleware(
 
 Route::get('/login', [AuthController::class, 'login'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'authenticating'])->middleware('throttle:login');
-Route::get('/logout', [AuthController::class, 'logout'])->middleware(['auth', 'verified', 'blocked']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware(['auth', 'verified', 'blocked']);
 
 // ==================== MODUL KURSUS ====================
 require __DIR__.'/bahasa_inggris.php';
@@ -38,12 +37,6 @@ require __DIR__.'/video_foto.php';
 require __DIR__.'/pemasukan.php';
 require __DIR__.'/pengeluaran.php';
 require __DIR__.'/kuitansi.php';
-
-// ==================== MODUL LAPORAN ====================
-Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
-    Route::get('/laporan', [LaporanController::class, 'index']);
-    Route::post('/laporan/export', [LaporanController::class, 'export']);
-});
 
 // ==================== MODUL SERTIFIKAT ====================
 require __DIR__.'/sertifikat_bahasa_inggris.php';

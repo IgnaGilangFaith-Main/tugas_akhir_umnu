@@ -134,6 +134,7 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+        Gate::authorize('delete', $user);
         $user->delete();
         sweetalert()->success('Data User berhasil dihapus!');
 
@@ -144,6 +145,7 @@ class UserController extends Controller
     public function toggleBlock($id)
     {
         $user = User::findOrFail($id);
+        Gate::authorize('delete', $user);
 
         if ($user->blocked_at == null) {
             $data = [
