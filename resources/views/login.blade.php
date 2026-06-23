@@ -301,7 +301,7 @@
                                             SISPEN Kursus
                                         </div>
                                         <a href="{{ url('/') }}" class="d-inline-block text-decoration-none">
-                                            <img src="{{ asset('asset/img/elmuna.png') }}" alt="Logo Elmuna">
+                                            <img src="{{ asset('asset/img/elmuna.webp') }}" alt="Logo Elmuna">
                                         </a>
                                         <h1>Masuk ke Sistem Pengelolaan Kursus
                                         </h1>

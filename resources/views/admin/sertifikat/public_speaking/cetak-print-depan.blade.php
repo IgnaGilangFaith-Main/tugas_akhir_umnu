@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="icon" href="{{ asset('/asset/img/icon1.png') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('asset/img/icon1.png') }}" type="image/x-icon">
     <title>Elmuna | Cetak Sertifikat Public Speaking</title>
     <link rel="stylesheet" href="{{ url('/bootstrap-5.1.3-dist/css/bootstrap.min.css') }}" />
     <style>
         /* CSS untuk background gambar */
         .background-custom {
-            /* background-image: url("{{ asset('asset/img/sertifikat.jpg') }}"); */
+            /* background-image: url("{{ asset('asset/img/sertifikat.webp') }}"); */
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -144,7 +144,7 @@
                 <center>
                     <p>Kebumen, {{ now()->isoFormat('dddd, DD MMMM Y') }}</p>
                     <p>LKP ELMUNA</p>
-                    <img src="{{ asset('/asset/img/qr.png') }}" alt="" class="tanda_tangan">
+                    <img src="{{ asset('asset/img/qr.webp') }}" alt="" class="tanda_tangan">
                     <p class="nama_direk"><b><u>MUHDORI, A. Md. T., S. Tr. Kom</u></b></p>
                     <p class="direk">DIREKTUR</p>
                 </center>

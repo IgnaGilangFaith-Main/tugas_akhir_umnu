@@ -139,42 +139,42 @@
         $kursus = [
             [
                 'nama' => 'Kursus Bahasa Inggris',
-                'img' => 'bahasainggris.png',
+                'img' => 'bahasainggris.webp',
                 'url' => '/daftar_bahasa_inggris',
             ],
             [
                 'nama' => 'Kursus Desain Grafis',
-                'img' => 'desaingrafis.jpg',
+                'img' => 'desaingrafis.webp',
                 'url' => '/daftar_desain_grafis',
             ],
             [
                 'nama' => 'Kursus Digital Marketing',
-                'img' => 'digitalmarketing.png',
+                'img' => 'digitalmarketing.webp',
                 'url' => '/daftar_digital_marketing',
             ],
             [
                 'nama' => 'Kursus Komputer',
-                'img' => 'programkomputer.png',
+                'img' => 'programkomputer.webp',
                 'url' => '/daftar_komputer',
             ],
             [
                 'nama' => 'Kursus Mengemudi',
-                'img' => 'mobil.png',
+                'img' => 'mobil.webp',
                 'url' => '/daftar_mengemudi',
             ],
             [
                 'nama' => 'Kursus Pemrograman',
-                'img' => 'koding.png',
+                'img' => 'koding.webp',
                 'url' => '/daftar_pemrograman',
             ],
             [
                 'nama' => 'Kursus Public Speaking',
-                'img' => 'public-speaking.jpg',
+                'img' => 'public-speaking.webp',
                 'url' => '/daftar_public_speaking',
             ],
             [
                 'nama' => 'Kursus Video Editing & Fotografi',
-                'img' => 'video-editing.jpg',
+                'img' => 'video-editing.webp',
                 'url' => '/daftar_video_editing_fotografi',
             ],
         ];
