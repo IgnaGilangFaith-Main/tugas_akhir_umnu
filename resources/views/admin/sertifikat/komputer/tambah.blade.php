@@ -171,6 +171,21 @@
                 </ul>
             </div>
         @endif
+        @php
+            $program = $data->paket ?? '';
+
+            $decodedProgram = json_decode($program, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decodedProgram)) {
+                $program = collect($decodedProgram)
+                    ->filter(fn($item) => filled($item))
+                    ->map(fn($item) => ucwords(strtolower(trim($item))))
+                    ->implode(', ');
+            } elseif (!empty($program)) {
+                $program = ucwords(strtolower(trim($program)));
+            }
+
+            $program = old('program', $program);
+        @endphp
         <div class="container-fluid background-custom d-flex justify-content-center">
             <div class="row">
                 <div class="col-md-12 my-0">
