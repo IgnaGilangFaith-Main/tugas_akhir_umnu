@@ -93,22 +93,22 @@
                             <td>
                                 <div class="action-buttons">
                                     <a href="{{ url('/restore-video_editing_fotografi/' . $datum->id) }}"
-                                        class="btn btn-restore\"><i class='bx bx-history me-1'></i>Restore</a>
+                                        class="btn btn-restore"><i class='bx bx-history me-1'></i>Restore</a>
                                     <a href="{{ url('/hapus_permanen_video_editing_fotografi/' . $datum->id) }}"
-                                        class="btn btn-permanent\"><i class='bx bx-trash me-1'></i>Hapus Permanen</a>
+                                        class="btn btn-permanent"><i class='bx bx-trash me-1'></i>Hapus Permanen</a>
                                 </div>
                             </td>
                         </tr>
-@endforeach
-@else
-<tr>
+                    @endforeach
+                @else
+                    <tr>
                         <td colspan="22">
-                                        <div class="empty-state">
-                                            <h3>Data Kosong</h3>
-                                        </div>
-                            </td>
-                        </tr>
-                    @endif
+                            <div class="empty-state">
+                                <h3>Data Kosong</h3>
+                            </div>
+                        </td>
+                    </tr>
+                @endif
             </tbody>
         </table>
     </div>
