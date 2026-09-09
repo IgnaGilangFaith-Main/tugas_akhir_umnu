@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\ContentSecurityPolicy;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\IsBlockedUser;
 use App\Http\Middleware\IsEmailVerified;
 use App\Http\Middleware\IsLoggedIn;
@@ -25,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             ContentSecurityPolicy::class,
+            SecurityHeaders::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
