@@ -33,11 +33,6 @@ require __DIR__.'/public_speaking.php';
 require __DIR__.'/pemrograman.php';
 require __DIR__.'/video_foto.php';
 
-// ==================== MODUL KEUANGAN ====================
-require __DIR__.'/pemasukan.php';
-require __DIR__.'/pengeluaran.php';
-require __DIR__.'/kuitansi.php';
-
 // ==================== MODUL SERTIFIKAT ====================
 require __DIR__.'/sertifikat_bahasa_inggris.php';
 require __DIR__.'/sertifikat_komputer.php';
@@ -47,10 +42,6 @@ require __DIR__.'/sertifikat_mengemudi.php';
 require __DIR__.'/sertifikat_pemrograman.php';
 require __DIR__.'/sertifikat_public_speaking.php';
 require __DIR__.'/sertifikat_video_foto.php';
-
-// ==================== MODUL SDM ====================
-require __DIR__.'/karyawan.php';
-require __DIR__.'/presensi.php';
 
 // ==================== MODUL USER ====================
 require __DIR__.'/user.php';
