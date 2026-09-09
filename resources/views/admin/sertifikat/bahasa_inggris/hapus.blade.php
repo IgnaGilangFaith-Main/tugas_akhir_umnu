@@ -167,17 +167,12 @@
     <div class="page-hero text-center">
         <h3>Hapus Data Sertifikat</h3>
     </div>
-
-    <div class="admin-form-card">
-        <div class="admin-form-header">
-            Konfirmasi Hapus Data Sertifikat Bahasa Inggris
+    <center>
+        <h4 class="text-center">Apakah anda yakin ingin menghapus data dibawah ini?</h4>
+        <div class="alert alert-danger col-6 col-md-6 col-sm-6" role="alert">
+            <h4><i class='bx bx-error'></i> Data yang dihapus tidak dapat dikembalikan!</h4>
         </div>
-    </div>
-    <h4>Apakah anda yakin ingin menghapus data dibawah ini?</h4>
-    <div class="alert alert-danger col-6 col-md-6 col-sm-6" role="alert">
-        <h4><i class='bx bx-error'></i> Data yang dihapus tidak dapat dikembalikan!</h4>
-    </div>
-
+    </center>
     <hr>
     <div class="container-fluid background-custom d-flex justify-content-center">
         <div class="row">

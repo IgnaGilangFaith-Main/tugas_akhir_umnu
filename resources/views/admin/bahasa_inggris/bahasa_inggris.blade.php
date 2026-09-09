@@ -159,7 +159,6 @@
                         <td colspan="22">
                             <div class="empty-state">
                                 <h3>Data Kosong</h3>
-                                <p>Belum ada peserta yang terdaftar.</p>
                             </div>
                         </td>
                     </tr>
