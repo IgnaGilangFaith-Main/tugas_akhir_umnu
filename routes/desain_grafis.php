@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_desain_grafis/terhapus', [DesainGrafisController::class, 'deletedDesainGrafis']);
-    Route::get('/restore-desain_grafis/{id}', [DesainGrafisController::class, 'restoreData']);
+    Route::post('/restore-desain_grafis/{id}', [DesainGrafisController::class, 'restoreData']);
     Route::get('/hapus_permanen_desain_grafis/{id}', [DesainGrafisController::class, 'deletePermanen']);
     Route::delete('/force-delete-desain_grafis/{id}', [DesainGrafisController::class, 'forceDelete']);
 });

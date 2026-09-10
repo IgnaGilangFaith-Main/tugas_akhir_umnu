@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_digital_marketing/terhapus', [DigitalMarketingController::class, 'deletedDigitalMarketing']);
-    Route::get('/restore-digital_marketing/{id}', [DigitalMarketingController::class, 'restoreData']);
+    Route::post('/restore-digital_marketing/{id}', [DigitalMarketingController::class, 'restoreData']);
     Route::get('/hapus_permanen_digital_marketing/{id}', [DigitalMarketingController::class, 'deletePermanen']);
     Route::delete('/force-delete-digital_marketing/{id}', [DigitalMarketingController::class, 'forceDelete']);
 });

@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_komputer/terhapus', [KomputerController::class, 'deletedKomputer']);
-    Route::get('/restore-komputer/{id}', [KomputerController::class, 'restoreData']);
+    Route::post('/restore-komputer/{id}', [KomputerController::class, 'restoreData']);
     Route::get('/hapus_permanen_komputer/{id}', [KomputerController::class, 'deletePermanen']);
     Route::delete('/force-delete-komputer/{id}', [KomputerController::class, 'forceDelete']);
 });

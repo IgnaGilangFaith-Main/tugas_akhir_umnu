@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_bahasa_inggris/terhapus', [BahasaInggrisController::class, 'deletedBahasaInggris']);
-    Route::get('/restore-bahasa_inggris/{id}', [BahasaInggrisController::class, 'restoreData']);
+    Route::post('/restore-bahasa_inggris/{id}', [BahasaInggrisController::class, 'restoreData']);
     Route::get('/hapus_permanen_bahasa_inggris/{id}', [BahasaInggrisController::class, 'deletePermanen']);
     Route::delete('/force-delete-bahasa_inggris/{id}', [BahasaInggrisController::class, 'forceDelete']);
 });

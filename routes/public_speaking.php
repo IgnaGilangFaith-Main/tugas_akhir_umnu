@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_public_speaking/terhapus', [PublicSpeakingController::class, 'deletedPublicSpeaking']);
-    Route::get('/restore-public_speaking/{id}', [PublicSpeakingController::class, 'restoreData']);
+    Route::post('/restore-public_speaking/{id}', [PublicSpeakingController::class, 'restoreData']);
     Route::get('/hapus_permanen_public_speaking/{id}', [PublicSpeakingController::class, 'deletePermanen']);
     Route::delete('/force-delete-public_speaking/{id}', [PublicSpeakingController::class, 'forceDelete']);
 });

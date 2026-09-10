@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_video_editing_fotografi/terhapus', [VideoFotoController::class, 'deletedVideoFoto']);
-    Route::get('/restore-video_editing_fotografi/{id}', [VideoFotoController::class, 'restoreData']);
+    Route::post('/restore-video_editing_fotografi/{id}', [VideoFotoController::class, 'restoreData']);
     Route::get('/hapus_permanen_video_editing_fotografi/{id}', [VideoFotoController::class, 'deletePermanen']);
     Route::delete('/force-delete-video_editing_fotografi/{id}', [VideoFotoController::class, 'forceDelete']);
 });

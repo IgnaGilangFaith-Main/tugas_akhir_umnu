@@ -92,8 +92,8 @@
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="{{ url('/restore-video_editing_fotografi/' . $datum->id) }}"
-                                        class="btn btn-restore"><i class='bx bx-history me-1'></i>Restore</a>
+                                    <form action="{{ url('/restore-video_editing_fotografi/' . $datum->id) }}" method="POST" class="d-inline">@csrf<button type="submit"
+                                        class="btn btn-restore"><i class='bx bx-history me-1'></i>Restore</button></form>
                                     <a href="{{ url('/hapus_permanen_video_editing_fotografi/' . $datum->id) }}"
                                         class="btn btn-permanent"><i class='bx bx-trash me-1'></i>Hapus Permanen</a>
                                 </div>

@@ -89,8 +89,8 @@
                                 @endforeach
                             </td>
                             <td>
-                                <a href="{{ url('/restore-bahasa_inggris/' . $datum->id) }}" class="btn btn-success"><i
-                                        class='bx bx-history me-1'></i>Restore</a>
+                                <form action="{{ url('/restore-bahasa_inggris/' . $datum->id) }}" method="POST" class="d-inline">@csrf<button type="submit" class="btn btn-success"><i
+                                        class='bx bx-history me-1'></i>Restore</button></form>
                                 <a href="{{ url('/hapus_permanen_bahasa_inggris/' . $datum->id) }}"
                                     class="btn btn-danger my-2"><i class='bx bxs-trash me-1'></i>Hapus
                                     Permanen</a>

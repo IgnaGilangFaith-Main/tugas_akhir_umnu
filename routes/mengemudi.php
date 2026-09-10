@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_mengemudi/terhapus', [MengemudiController::class, 'deletedMengemudi']);
-    Route::get('/restore-mengemudi/{id}', [MengemudiController::class, 'restoreData']);
+    Route::post('/restore-mengemudi/{id}', [MengemudiController::class, 'restoreData']);
     Route::get('/hapus_permanen_mengemudi/{id}', [MengemudiController::class, 'deletePermanen']);
     Route::delete('/force-delete-mengemudi/{id}', [MengemudiController::class, 'forceDelete']);
 });

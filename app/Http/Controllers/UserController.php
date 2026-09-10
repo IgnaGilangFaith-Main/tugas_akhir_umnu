@@ -43,6 +43,7 @@ class UserController extends Controller
     // Menampilkan form tambah user
     public function create()
     {
+        Gate::authorize('create', User::class);
         $permission = Permission::get();
 
         return view('users.create', ['permission' => $permission]);
@@ -51,6 +52,7 @@ class UserController extends Controller
     // Menyimpan user baru
     public function store(UserStoreRequest $request)
     {
+        Gate::authorize('create', User::class);
         $request->validated();
 
         $email_verified_at = $request->email_verified_at ? Carbon::now() : null;
@@ -88,6 +90,7 @@ class UserController extends Controller
     // Mengupdate data user
     public function update(Request $request, $id)
     {
+        Gate::authorize('edit', User::findOrFail($id));
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$id,

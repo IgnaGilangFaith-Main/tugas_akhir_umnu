@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
 
     // Soft delete & restore
     Route::get('/data_pemrograman/terhapus', [PemrogramanController::class, 'deletedPemrograman']);
-    Route::get('/restore-pemrograman/{id}', [PemrogramanController::class, 'restoreData']);
+    Route::post('/restore-pemrograman/{id}', [PemrogramanController::class, 'restoreData']);
     Route::get('/hapus_permanen_pemrograman/{id}', [PemrogramanController::class, 'deletePermanen']);
     Route::delete('/force-delete-pemrograman/{id}', [PemrogramanController::class, 'forceDelete']);
 });
