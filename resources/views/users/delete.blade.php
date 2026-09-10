@@ -12,7 +12,7 @@
         </div>
         <div class="card-body admin-form-body">
             <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
-                <i class='bx bx-error-circle fs-4'></i>
+                <i class='bx bx-error fs-4'></i>
                 <div>
                     <strong>Peringatan:</strong> Data yang dihapus tidak dapat dikembalikan!
                 </div>

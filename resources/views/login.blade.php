@@ -327,7 +327,7 @@
                                         @if ($errors->any())
                                             <div class="login-alert">
                                                 <div class="d-flex align-items-start gap-2">
-                                                    <i class='bx bx-error-circle fs-5 mt-1'></i>
+                                                    <i class='bx bx-error fs-5 mt-1'></i>
                                                     <div>
                                                         <strong>Login gagal.</strong>
                                                         <div class="mt-1">Periksa kembali email dan password yang Anda

@@ -20,7 +20,7 @@
                     <button type="submit" class="btn btn-primary">
                         <i class='bx bx-search me-1'></i>Cari
                     </button>
-                    <a href="{{ url('/data_komputer') }}" class="btn btn-danger">Batal</a>
+                    <a href="{{ url('/data_komputer') }}" class="btn btn-danger"><i class='bx bx-x me-1'></i>Batal</a>
                 </div>
             </form>
         </div>
@@ -33,7 +33,7 @@
                     <input type="date" class="form-control" name="tgl_awal" required>
                     <span class="input-group-text">Sampai</span>
                     <input type="date" name="tgl_akhir" class="form-control" required>
-                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <button type="submit" class="btn btn-primary"><i class='bx bx-filter-alt me-1'></i>Filter</button>
                 </div>
             </form>
         </div>
@@ -47,7 +47,7 @@
                     <input type="date" class="form-control" name="tgl_awal" required>
                     <span class="input-group-text">Sampai</span>
                     <input type="date" name="tgl_akhir" class="form-control" required>
-                    <button type="submit" class="btn btn-success">Export</button>
+                    <button type="submit" class="btn btn-success"><i class='bx bxs-download me-1'></i>Export</button>
                 </div>
             </form>
         </div>

@@ -99,7 +99,7 @@
                 @csrf
                 <a href="{{ url('/data_bahasa_inggris') }}" class="btn btn-secondary"><i
                         class='bx bx-arrow-back me-1'></i>Kembali</a>
-                <button class="btn btn-danger" type="submit"><i class='bx bxs-file-export me-1'></i>Hapus</button>
+                <button class="btn btn-danger" type="submit"><i class='bx bx-trash me-1'></i>Hapus</button>
             </form>
         </div>
     </div>

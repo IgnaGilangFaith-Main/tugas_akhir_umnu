@@ -52,7 +52,7 @@
                     <span class="input-group-text">Sampai</span>
                     <input type="date" name="tgl_akhir" class="form-control" required>
                     <button type="submit" class="btn btn-success">
-                        <i class='bx bxs-file-export me-1'></i>Export
+                        <i class='bx bxs-download me-1'></i>Export
                     </button>
                 </div>
             </form>

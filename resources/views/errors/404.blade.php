@@ -111,7 +111,7 @@
 <body class="error-page">
     <div class="error-container d-flex align-items-center justify-content-center min-vh-100">
         <div class="error-card">
-            <i class='bx bx-search-alt error-icon'></i>
+            <i class='bx bx-search-alt-2 error-icon'></i>
             <h1 class="error-code">404</h1>
             <h4 class="error-title">Halaman Tidak Ditemukan</h4>
             <p class="error-message">

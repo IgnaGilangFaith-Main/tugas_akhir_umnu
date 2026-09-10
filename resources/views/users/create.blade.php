@@ -13,7 +13,7 @@
         <div class="card-body admin-form-body">
             @if ($errors->any())
                 <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
-                    <i class='bx bx-error-circle fs-4'></i>
+                    <i class='bx bx-error fs-4'></i>
                     <div>
                         <strong>Terjadi kesalahan:</strong>
                         <ul class="mb-0 mt-1">

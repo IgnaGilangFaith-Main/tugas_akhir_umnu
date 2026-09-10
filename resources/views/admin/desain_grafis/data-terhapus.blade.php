@@ -95,7 +95,7 @@
                                     <form action="{{ url('/restore-desain_grafis/' . $datum->id) }}" method="POST" class="d-inline">@csrf<button type="submit" class="btn btn-restore"><i
                                             class='bx bx-history me-1'></i>Restore</button></form>
                                     <a href="{{ url('/hapus_permanen_desain_grafis/' . $datum->id) }}"
-                                        class="btn btn-permanent">Hapus Permanen</a>
+                                        class="btn btn-permanent"><i class='bx bxs-trash me-1'></i>Hapus Permanen</a>
                                 </div>
                             </td>
                         </tr>

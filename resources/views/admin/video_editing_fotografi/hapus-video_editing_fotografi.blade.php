@@ -98,8 +98,8 @@
                 class="admin-form-actions mt-3">
                 @method('DELETE')
                 @csrf
-                <a href="{{ url('/data_video_editing_fotografi') }}" class="btn btn-secondary">Kembali</a>
-                <button class="btn btn-danger" type="submit">Hapus</button>
+                <a href="{{ url('/data_video_editing_fotografi') }}" class="btn btn-secondary"><i class='bx bx-arrow-back me-1'></i>Kembali</a>
+                <button class="btn btn-danger" type="submit"><i class='bx bx-trash me-1'></i>Hapus</button>
             </form>
         </div>
     </div>
