@@ -50,6 +50,21 @@
             color: #0f766e;
         }
 
+        /* Fokus menu: SAM sidebar (start simple-layout) */
+        .sb-sidenav-light .sb-sidenav-menu .nav-link.active,
+        .sb-sidenav .sb-sidenav-menu .nav .nav-link.active {
+            background: linear-gradient(135deg, #0f766e 0%, #155e75 100%);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+        }
+
+        .sb-sidenav-light .sb-sidenav-menu .nav-link.active .sb-nav-link-icon,
+        .sb-sidenav-light .sb-sidenav-menu .nav-link.active .sb-sidenav-collapse-arrow,
+        .sb-sidenav .sb-sidenav-menu .nav .nav-link.active .sb-nav-link-icon,
+        .sb-sidenav .sb-sidenav-menu .nav .nav-link.active .sb-sidenav-collapse-arrow {
+            color: #fff;
+        }
+
         .sb-sidenav-menu-heading {
             letter-spacing: 0.12em;
             color: #64748b;
@@ -377,70 +392,190 @@
                 <div class="sb-sidenav-menu">
                     <div class="nav">
                         <div class="sb-sidenav-menu-heading">Menu</div>
-                        <a class="nav-link" href="{{ url('/dashboard') }}">
+                        @php
+                            $on = fn(...$paths) => request()->is(...$paths);
+                            // [url, label, [pattern,...]] — pattern Dicegah agar tetap aktif di halaman detail modul
+                            $kursus = [
+                                [
+                                    '/data_bahasa_inggris',
+                                    'Kursus Bahasa Inggris',
+                                    [
+                                        'data_bahasa_inggris*',
+                                        'tambah-bahasa_inggris',
+                                        'edit_bahasa_inggris*',
+                                        'hapus_bahasa_inggris*',
+                                        'hapus_permanen_bahasa_inggris*',
+                                        'daftar_bahasa_inggris',
+                                        'restore-bahasa_inggris*',
+                                    ],
+                                ],
+                                [
+                                    '/data_desain_grafis',
+                                    'Kursus Desain Grafis',
+                                    [
+                                        'data_desain_grafis*',
+                                        'tambah-desain_grafis',
+                                        'edit_desain_grafis*',
+                                        'hapus_desain_grafis*',
+                                        'hapus_permanen_desain_grafis*',
+                                        'daftar_desain_grafis',
+                                        'restore-desain_grafis*',
+                                    ],
+                                ],
+                                [
+                                    '/data_digital_marketing',
+                                    'Kursus Digital Marketing',
+                                    [
+                                        'data_digital_marketing*',
+                                        'tambah-digital_marketing',
+                                        'edit_digital_marketing*',
+                                        'hapus_digital_marketing*',
+                                        'hapus_permanen_digital_marketing*',
+                                        'daftar_digital_marketing',
+                                        'restore-digital_marketing*',
+                                    ],
+                                ],
+                                [
+                                    '/data_komputer',
+                                    'Kursus Komputer',
+                                    [
+                                        'data_komputer*',
+                                        'tambah-komputer',
+                                        'edit_komputer*',
+                                        'hapus_komputer*',
+                                        'hapus_permanen_komputer*',
+                                        'daftar_komputer',
+                                        'restore-komputer*',
+                                    ],
+                                ],
+                                [
+                                    '/data_mengemudi',
+                                    'Kursus Mengemudi',
+                                    [
+                                        'data_mengemudi*',
+                                        'tambah-mengemudi',
+                                        'edit_mengemudi*',
+                                        'hapus_mengemudi*',
+                                        'hapus_permanen_mengemudi*',
+                                        'daftar_mengemudi',
+                                        'restore-mengemudi*',
+                                    ],
+                                ],
+                                [
+                                    '/data_pemrograman',
+                                    'Kursus Pemrograman',
+                                    [
+                                        'data_pemrograman*',
+                                        'tambah-pemrograman',
+                                        'edit_pemrograman*',
+                                        'hapus_pemrograman*',
+                                        'hapus_permanen_pemrograman*',
+                                        'daftar_pemrograman',
+                                        'restore-pemrograman*',
+                                    ],
+                                ],
+                                [
+                                    '/data_public_speaking',
+                                    'Kursus Public Speaking',
+                                    [
+                                        'data_public_speaking*',
+                                        'tambah-public-speaking',
+                                        'edit_public_speaking*',
+                                        'hapus_public_speaking*',
+                                        'hapus_permanen_public_speaking*',
+                                        'daftar_public_speaking',
+                                        'restore-public_speaking*',
+                                    ],
+                                ],
+                                [
+                                    '/data_video_editing_fotografi',
+                                    'Kursus Video Editing & Fotografi',
+                                    [
+                                        'data_video_editing_fotografi*',
+                                        'tambah-video_editing_fotografi',
+                                        'edit_video_editing_fotografi*',
+                                        'hapus_video_editing_fotografi*',
+                                        'hapus_permanen_video_editing_fotografi*',
+                                        'daftar_video_editing_fotografi',
+                                        'restore-video_editing_fotografi*',
+                                    ],
+                                ],
+                            ];
+                            $sertifikat = [
+                                ['/sertifikat/bahasa-inggris', 'Sertifikat Bahasa Inggris', 'bahasa-inggris'],
+                                ['/sertifikat/desain-grafis', 'Sertifikat Desain Grafis', 'desain-grafis'],
+                                ['/sertifikat/digital-marketing', 'Sertifikat Digital Marketing', 'digital-marketing'],
+                                ['/sertifikat/komputer', 'Sertifikat Komputer', 'komputer'],
+                                ['/sertifikat/mengemudi', 'Sertifikat Mengemudi', 'mengemudi'],
+                                ['/sertifikat/pemrograman', 'Sertifikat Pemrograman', 'pemrograman'],
+                                ['/sertifikat/public-speaking', 'Sertifikat Public Speaking', 'public-speaking'],
+                                [
+                                    '/sertifikat/video-editing-fotografi',
+                                    'Sertifikat Video Editing & Fotografi',
+                                    'video-editing-fotografi',
+                                ],
+                            ];
+                            $onKursus = $on(
+                                'data_*',
+                                'tambah-*',
+                                'edit_*',
+                                'hapus_*',
+                                'hapus_permanen_*',
+                                'daftar_*',
+                                'restore-*',
+                            );
+                            $onSertifikat = $on('sertifikat/*');
+                        @endphp
+                        <a class="nav-link {{ $on('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}">
                             <div class="sb-nav-link-icon">
                                 <i class='bx bxs-dashboard'></i>
                             </div>
                             Dashboard
                         </a>
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
-                            data-bs-target="#dataPeserta" aria-expanded="false" aria-controls="dataPeserta">
+                        <a class="nav-link {{ $onKursus ? 'active' : '' }} {{ $onKursus ? '' : 'collapsed' }}"
+                            href="#" data-bs-toggle="collapse" data-bs-target="#dataPeserta"
+                            aria-expanded="{{ $onKursus ? 'true' : 'false' }}" aria-controls="dataPeserta">
                             <div class="sb-nav-link-icon"><i class='bx bxs-folder'></i></div>
                             Data Peserta Kursus
                             <div class="sb-sidenav-collapse-arrow">
                                 <i class='bx bxs-chevron-down'></i>
                             </div>
                         </a>
-                        <div class="collapse" id="dataPeserta" aria-labelledby="headingOne"
+                        <div class="collapse {{ $onKursus ? 'show' : '' }}" id="dataPeserta"
                             data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
-                                <a href="{{ url('/data_bahasa_inggris') }}" class="nav-link">Kursus Bahasa Inggris</a>
-                                <a href="{{ url('/data_desain_grafis') }}" class="nav-link">Kursus Desain Grafis</a>
-                                <a class="nav-link" href="{{ url('/data_digital_marketing') }}">
-                                    Kursus Digital Marketing
-                                </a>
-                                <a class="nav-link" href="{{ url('/data_komputer') }}">Kursus Komputer</a>
-                                <a class="nav-link" href="{{ url('/data_mengemudi') }}">Kursus Mengemudi</a>
-                                <a href="{{ url('/data_pemrograman') }}" class="nav-link">Kursus Pemrograman</a>
-                                <a href="{{ url('/data_public_speaking') }}" class="nav-link">Kursus Public
-                                    Speaking</a>
-                                <a href="{{ url('/data_video_editing_fotografi') }}" class="nav-link">
-                                    Kursus Video Editing & Fotografi
-                                </a>
+                                @foreach ($kursus as [$href, $label, $patterns])
+                                    <a href="{{ url($href) }}"
+                                        class="nav-link {{ $on(...$patterns) ? 'active' : '' }}">{{ $label }}</a>
+                                @endforeach
                             </nav>
                         </div>
 
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
-                            data-bs-target="#dataSertifikat" aria-expanded="false" aria-controls="dataSertifikat">
+                        <a class="nav-link {{ $onSertifikat ? 'active' : '' }} {{ $onSertifikat ? '' : 'collapsed' }}"
+                            href="#" data-bs-toggle="collapse" data-bs-target="#dataSertifikat"
+                            aria-expanded="{{ $onSertifikat ? 'true' : 'false' }}" aria-controls="dataSertifikat">
                             <div class="sb-nav-link-icon"><i class='bx bxs-folder'></i></div>
                             Sertifikat
                             <div class="sb-sidenav-collapse-arrow">
                                 <i class='bx bxs-chevron-down'></i>
                             </div>
                         </a>
-                        <div class="collapse" id="dataSertifikat" aria-labelledby="headingOne"
+                        <div class="collapse {{ $onSertifikat ? 'show' : '' }}" id="dataSertifikat"
                             data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ url('/sertifikat/bahasa-inggris') }}">Bahasa Inggris</a>
-                                <a class="nav-link" href="{{ url('/sertifikat/desain-grafis') }}">Desain Grafis</a>
-                                <a class="nav-link" href="{{ url('/sertifikat/digital-marketing') }}">Digital
-                                    Marketing</a>
-                                <a class="nav-link" href="{{ url('/sertifikat/komputer') }}">Komputer</a>
-                                <a class="nav-link" href="{{ url('/sertifikat/mengemudi') }}">Mengemudi</a>
-                                <a class="nav-link" href="{{ url('/sertifikat/pemrograman') }}">Pemrograman</a>
-                                <a href="{{ url('/sertifikat/public-speaking') }}" class="nav-link">Public
-                                    Speaking</a>
-                                <a class="nav-link" href="{{ url('/sertifikat/video-editing-fotografi') }}">Video
-                                    Editing &
-                                    Fotografi</a>
+                                @foreach ($sertifikat as [$href, $label, $slug])
+                                    <a href="{{ url($href) }}"
+                                        class="nav-link {{ $on("sertifikat/$slug", "sertifikat/$slug/*", "sertifikat/tambah/$slug/*", "tambah-sertifikat/$slug") ? 'active' : '' }}">{{ $label }}</a>
+                                @endforeach
                             </nav>
                         </div>
 
-                        <a href="{{ url('/user') }}" class="nav-link">
+                        <a href="{{ url('/user') }}" class="nav-link {{ $on('user', 'user/*') ? 'active' : '' }}">
                             <div class="sb-nav-link-icon"><i class='bx bxs-user'></i></div>
                             Data User
                         </a>
-                        <a href="{{ url('/') }}" class="nav-link">
+                        <a href="{{ url('/') }}"
+                            class="nav-link {{ request()->path() === '/' ? 'active' : '' }}">
                             <div class="sb-nav-link-icon"><i class='bx bxs-home'></i></div>
                             Halaman Awal
                         </a>
@@ -475,10 +610,10 @@
             </footer>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.0/dist/jquery.slim.min.js"></script>
+    {{-- jQuery full (bukan slim): Select2 butuh ajax/effects. Muat SEBELUM plugin, satu kali saja --}}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="{{ url('/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             var autoHiddenHeaders = new Set([

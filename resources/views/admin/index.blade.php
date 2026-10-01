@@ -144,7 +144,7 @@
     @endphp
 
     <section class="admin-hero">
-        <h1>Selamat Datang di Sistem Informasi Manajemen<br>ELMUNA KEBUMEN</h1>
+        <h1>Sistem Informasi Manajemen Siswa Kursus<br>ELMUNA KEBUMEN</h1>
     </section>
 
     <div class="row mt-4">

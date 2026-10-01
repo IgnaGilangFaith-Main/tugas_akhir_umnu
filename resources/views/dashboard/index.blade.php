@@ -181,7 +181,7 @@
     @endphp
 
     <section class="page-hero">
-        <h1>Selamat Datang di SISPEN Kursus<br>ELMUNA KEBUMEN</h1>
+        <h1>Selamat Datang di Website Pendaftaran Kursus<br>ELMUNA KEBUMEN</h1>
     </section>
 
     <div class="course-grid">
