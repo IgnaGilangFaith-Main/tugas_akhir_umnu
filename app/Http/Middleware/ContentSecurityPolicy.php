@@ -28,6 +28,11 @@ class ContentSecurityPolicy
 
         $response->headers->set('Content-Security-Policy', $csp);
 
+        // HSTS hanya efektif di HTTPS; jangan set saat pengembangan lokal.
+        if ($request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        }
+
         return $response;
     }
 }

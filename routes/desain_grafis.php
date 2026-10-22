@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 // ==================== DESAIN GRAFIS ====================
 Route::get('/daftar_desain_grafis', [DesainGrafisController::class, 'create']);
-Route::post('/tambah-desain_grafis', [DesainGrafisController::class, 'store']);
+Route::post('/tambah-desain_grafis', [DesainGrafisController::class, 'store'])->middleware('throttle:pendaftaran');
 
-Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
+Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama
     Route::get('/data_desain_grafis', [DesainGrafisController::class, 'index']);
     Route::get('/data_desain_grafis/filter', [DesainGrafisController::class, 'filterData']);

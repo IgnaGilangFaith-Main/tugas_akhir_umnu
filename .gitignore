@@ -6,6 +6,7 @@
 .phpactor.json
 .phpunit.result.cache
 /.fleet
+/cj*.txt
 /.idea
 /.nova
 /.phpunit.cache

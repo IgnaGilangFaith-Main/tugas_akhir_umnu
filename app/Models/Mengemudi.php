@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -38,5 +39,4 @@ class Mengemudi extends Model
         'tgl_mulai' => 'date',
         'tgl_selesai' => 'date',
     ];
-
 }

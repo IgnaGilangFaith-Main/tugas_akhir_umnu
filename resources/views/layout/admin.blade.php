@@ -532,6 +532,7 @@
                             </div>
                             Dashboard
                         </a>
+                        @can('admin-user')
                         <a class="nav-link {{ $onKursus ? 'active' : '' }} {{ $onKursus ? '' : 'collapsed' }}"
                             href="#" data-bs-toggle="collapse" data-bs-target="#dataPeserta"
                             aria-expanded="{{ $onKursus ? 'true' : 'false' }}" aria-controls="dataPeserta">
@@ -569,6 +570,7 @@
                                 @endforeach
                             </nav>
                         </div>
+                        @endcan
 
                         <a href="{{ url('/user') }}" class="nav-link {{ $on('user', 'user/*') ? 'active' : '' }}">
                             <div class="sb-nav-link-icon"><i class='bx bxs-user'></i></div>

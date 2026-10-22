@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 // ==================== PUBLIC SPEAKING ====================
 Route::get('/daftar_public_speaking', [PublicSpeakingController::class, 'create']);
-Route::post('/tambah-public-speaking', [PublicSpeakingController::class, 'store']);
+Route::post('/tambah-public-speaking', [PublicSpeakingController::class, 'store'])->middleware('throttle:pendaftaran');
 
-Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
+Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama
     Route::get('/data_public_speaking', [PublicSpeakingController::class, 'index']);
     Route::get('/data_public_speaking/filter', [PublicSpeakingController::class, 'filterData']);

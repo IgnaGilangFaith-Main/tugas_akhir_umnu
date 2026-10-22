@@ -9,7 +9,6 @@ class SertifikatBahasaInggris extends Model
 {
     use HasFactory;
 
-
     protected $table = 'sertifikat_bahasa_inggris';
 
     protected $fillable = [

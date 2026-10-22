@@ -22,15 +22,17 @@ class AuthController extends Controller
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
-            'password' => ['required']
+            'password' => ['required'],
         ]);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            sweetalert()->info('Selamat datang ' . Auth::user()->name . '!');
+            sweetalert()->info('Selamat datang '.Auth::user()->name.'!');
+
             return redirect()->intended('/dashboard');
         } else {
             sweetalert()->error('Login Gagal! Email atau Password Salah!');
+
             return redirect('/login')->withInput();
         }
     }
@@ -44,6 +46,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         sweetalert()->success('Berhasil logout!');
+
         return redirect('/login');
     }
 }

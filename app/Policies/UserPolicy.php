@@ -43,7 +43,7 @@ class UserPolicy
      */
     public function delete(User $user, User $model): bool
     {
-        return $user->can('admin-user') || $user->id === $model->id;
+        return $user->can('admin-user') && $user->id !== $model->id;
     }
 
     /**

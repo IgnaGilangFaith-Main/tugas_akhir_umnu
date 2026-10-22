@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class SertifikatVideoFoto extends Model
 {
     use HasFactory;
+
     protected $table = 'sertifikat_video_editing_fotografi';
 
     protected $fillable = [

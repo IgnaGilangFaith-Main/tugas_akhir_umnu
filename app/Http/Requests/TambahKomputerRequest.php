@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class TambahKomputerRequest extends FormRequest
@@ -17,7 +18,7 @@ class TambahKomputerRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -26,21 +27,21 @@ class TambahKomputerRequest extends FormRequest
             'nisn' => 'nullable',
             'nama' => 'required',
             'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required',
+            'tanggal_lahir' => 'required|date',
             'jk' => 'required',
             'alamat' => 'required',
             'kecamatan' => 'required',
             'kabupaten' => 'required',
-            'kode_pos' => 'required',
+            'kode_pos' => 'required|digits:5',
             'agama' => 'required',
             'status' => 'required',
             'nama_ibu' => 'required',
             'nama_ayah' => 'required',
-            'telepon' => 'required',
-            'email' => 'required',
+            'telepon' => 'required|string|max:20',
+            'email' => 'required|email|max:255',
             'paket' => 'required',
-            'tgl_mulai' => 'nullable',
-            'tgl_selesai' => 'nullable',
+            'tgl_mulai' => 'nullable|date',
+            'tgl_selesai' => 'nullable|date|after_or_equal:tgl_mulai',
 
         ];
     }

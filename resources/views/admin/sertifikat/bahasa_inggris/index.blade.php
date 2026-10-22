@@ -1,4 +1,4 @@
-﻿@extends('layout.admin')
+@extends('layout.admin')
 @section('title', 'Data Sertifikat Bahasa Inggris')
 @section('content')
     @php

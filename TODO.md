@@ -1,0 +1,34 @@
+# TODO Audit Keamanan
+
+## Selesai
+- [x] **Privilege escalation** — `UserController::update`: `permission.*` divalidasi `exists:permissions,name`, `syncPermissions` hanya untuk admin dan bukan target diri sendiri.
+- [x] **`UserController::delete` tanpa otorisasi** — sekarang `Gate::authorize('delete')`.
+- [x] **PII terbuka** — `permission:admin-user` pada 16 route group kursus/sertifikat; menu sidebar dibungkus `@can`. Pendaftaran publik tetap terbuka.
+- [x] **Self-delete** — `UserPolicy::delete` sekarang `admin && bukan diri sendiri`.
+- [x] **46 advisory composer** — `composer update`, `composer audit` bersih (framework 12.70.1, guzzle 7.16.0, phpspreadsheet 2.4.8).
+- [x] **Throttle endpoint publik** — rate limiter `pendaftaran` (10/menit, 30/jam per IP) di 8 route `POST /tambah-*`.
+- [x] **`no_sertifikat` unik** — migrasi baru + validasi `unique` di `Tambah/EditSertifikatRequest` (per tabel modul).
+- [x] **Index database** — `created_at`, `nama`, `nik` di 8 tabel `daftar_*`; `created_at`, `nama`, unique `no_sertifikat`, `pendaftaran_id` di 8 tabel `sertifikat_*`.
+- [x] **Validasi lemah** — `email|max:255`, `tanggal_lahir|date`, `tgl_*|date|after_or_equal`, `kode_pos|digits:5` di seluruh FormRequest modul.
+- [x] **FK pendaftaran → sertifikat** — `pendaftaran_id` (indexed) di model + hidden input di 8 form tambah sertifikat.
+- [x] **`IsEmailVerified`** — tambah `session()->invalidate()` + `regenerateToken()`.
+- [x] **Export melewati Response** — 8 controller pakai `response()->streamDownload()`; header keamanan ikut (diverifikasi test).
+- [x] **BOM** — dibuang dari 8 view `admin/sertifikat/*/index.blade.php`.
+- [x] **Seeder kredensial keras** — `SuperUserSeeder` baca `SUPERUSER_EMAIL`/`SUPERUSER_PASSWORD`, password acak jika kosong.
+- [x] **Konfigurasi produksi** — `SESSION_SECURE_COOKIE` ditambahkan ke `.env`/`.env.example`.
+- [x] **HSTS** — ditambahkan di `ContentSecurityPolicy` untuk request HTTPS.
+- [x] **Dependency tak terpakai** — `simple-qrcode` dihapus.
+- [x] **Pint** — seluruh codebase diformat.
+- [x] **CI** — `.github/workflows/tests.yml`: install, `composer audit`, `pint --test`, `artisan test`.
+- [x] **Test suite** — `phpunit.xml` SQLite in-memory + `RefreshDatabase`; 63 test lulus (84 assertion).
+
+## Sisa (butuh keputusan / di luar cakupan otomatis)
+- [ ] **Duplikasi masif** — 8 controller modul (~2.750 baris) + 8 controller sertifikat (~1.340 baris) + 16 FormRequest + 8 view index. Refactor ke abstract controller/trait + konfigurasi modul memangkas ~70% tanpa mengubah URL. Risiko regresi tinggi tanpa test perilaku tambahan.
+- [ ] **CSP `unsafe-inline`** — inline style/script dipakai banyak view. Perlu nonce/hash atau ekstraksi ke file sebelum `unsafe-inline` bisa dihapus.
+- [ ] **SRI untuk CDN** — jQuery/Select2/Boxicons dari `unpkg`/`jsdelivr`/`googleapis`; tambahkan integritas atau host aset lokal.
+- [ ] **Alur reset password / verifikasi email mandiri** — belum ada route; verifikasi masih manual oleh admin. Ini fitur, bukan perbaikan.
+- [ ] **`APP_DEBUG=false`** — hanya untuk `.env` produksi; jangan diubah di mesin lokal.
+- [ ] **Vite/Tailwind** — pipeline ada tetapi tidak dipakai (`@vite` tidak dipanggil). Hapus, atau migrasikan aset `public/` ke Vite.
+
+## Catatan lingkungan
+- `php` 8.5 di PATH tidak punya driver PDO. Gunakan `php-legacy` (8.3): `php-legacy artisan test`, `php-legacy /usr/bin/composer ...`.

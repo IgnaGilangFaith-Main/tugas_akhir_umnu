@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 // ==================== BAHASA INGGRIS ====================
 Route::get('/daftar_bahasa_inggris', [BahasaInggrisController::class, 'create']);
-Route::post('/tambah-bahasa_inggris', [BahasaInggrisController::class, 'store']);
+Route::post('/tambah-bahasa_inggris', [BahasaInggrisController::class, 'store'])->middleware('throttle:pendaftaran');
 
-Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
+Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama
     Route::get('/data_bahasa_inggris', [BahasaInggrisController::class, 'index']);
     Route::get('/data_bahasa_inggris/filter', [BahasaInggrisController::class, 'filterData']);

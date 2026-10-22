@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class SertifikatKomputer extends Model
 {
     use HasFactory;
+
     protected $table = 'sertifikat_komputer';
 
     protected $fillable = [

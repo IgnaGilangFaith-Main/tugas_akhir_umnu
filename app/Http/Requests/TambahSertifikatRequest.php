@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class TambahSertifikatRequest extends FormRequest
@@ -17,19 +18,22 @@ class TambahSertifikatRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
+        // Rute: /tambah-sertifikat/{slug} — tabel mengikuti slug modul.
+        $table = 'sertifikat_'.str_replace('-', '_', $this->segment(2));
+
         return [
-            'no_sertifikat' => 'required',
+            'no_sertifikat' => ['required', 'string', 'max:255', 'unique:'.$table.',no_sertifikat'],
             'nama' => 'required',
             'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required',
+            'tanggal_lahir' => 'required|date',
             'nis' => 'required',
             'program' => 'required',
-            'tgl_mulai' => 'required',
-            'tgl_selesai' => 'required',
+            'tgl_mulai' => 'required|date',
+            'tgl_selesai' => 'required|date|after_or_equal:tgl_mulai',
             'mapel1' => 'required',
             'mapel2' => 'nullable',
             'mapel3' => 'nullable',

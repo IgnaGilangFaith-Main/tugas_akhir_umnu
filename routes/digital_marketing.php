@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 // ==================== DIGITAL MARKETING ====================
 Route::get('/daftar_digital_marketing', [DigitalMarketingController::class, 'create']);
-Route::post('/tambah-digital_marketing', [DigitalMarketingController::class, 'store']);
+Route::post('/tambah-digital_marketing', [DigitalMarketingController::class, 'store'])->middleware('throttle:pendaftaran');
 
-Route::middleware(['auth', 'verified', 'blocked'])->group(function () {
+Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama
     Route::get('/data_digital_marketing', [DigitalMarketingController::class, 'index']);
     Route::get('/data_digital_marketing/filter', [DigitalMarketingController::class, 'filterData']);

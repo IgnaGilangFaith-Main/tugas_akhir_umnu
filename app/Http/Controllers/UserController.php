@@ -90,12 +90,16 @@ class UserController extends Controller
     // Mengupdate data user
     public function update(Request $request, $id)
     {
-        Gate::authorize('edit', User::findOrFail($id));
+        $user = User::findOrFail($id);
+        Gate::authorize('edit', $user);
+
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$id,
             'new_password' => 'nullable|min:6|same:new_password_confirmation|required_with:new_password_confirmation',
             'new_password_confirmation' => 'required_with:new_password',
+            'permission' => 'array',
+            'permission.*' => 'exists:permissions,name',
         ], [
             'name.required' => 'Nama wajib diisi!',
             'email.required' => 'Email wajib diisi!',
@@ -105,9 +109,8 @@ class UserController extends Controller
             'new_password.same' => 'Password harus sama dengan Konfirmasi Password!',
             'new_password.min' => 'Password harus minimal :min karakter!',
             'new_password_confirmation.required_with' => 'Konfirmasi Password harus diisi!',
+            'permission.*.exists' => 'Permission tidak dikenal!',
         ]);
-
-        $user = User::findOrFail($id);
 
         $email_verified = $user->email_verified_at ? $user->email_verified_at : Carbon::now();
 
@@ -119,7 +122,11 @@ class UserController extends Controller
         ];
 
         $user->update($data);
-        $user->syncPermissions($request->permission ?? []);
+
+        // Hanya admin yang boleh mengubah permission, dan admin tidak boleh mengubah permission dirinya sendiri (anti self-lockout).
+        if ($request->user()->can('admin-user') && $request->user()->id !== $user->id) {
+            $user->syncPermissions($request->permission ?? []);
+        }
         sweetalert()->success('Data User berhasil diupdate!');
 
         return redirect('/user');
@@ -129,6 +136,7 @@ class UserController extends Controller
     public function delete($id)
     {
         $data = User::findOrFail($id);
+        Gate::authorize('delete', $data);
 
         return view('users.delete', ['data' => $data]);
     }

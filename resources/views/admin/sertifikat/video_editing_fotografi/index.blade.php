@@ -1,4 +1,4 @@
-﻿@extends('layout.admin')
+@extends('layout.admin')
 @section('title', 'Data Sertifikat Video Editing & Fotografi')
 @section('content')
     @php

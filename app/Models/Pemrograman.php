@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,7 +34,6 @@ class Pemrograman extends Model
         'tgl_selesai',
 
     ];
-
 
     protected $casts = [
         'tanggal_lahir' => 'date',

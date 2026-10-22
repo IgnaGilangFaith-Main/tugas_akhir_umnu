@@ -11,6 +11,7 @@ use App\Models\Pemrograman;
 use App\Models\PublicSpeaking;
 use App\Models\User;
 use App\Models\VideoFoto;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class TesFiturTest extends TestCase
@@ -21,8 +22,12 @@ class TesFiturTest extends TestCase
     {
         parent::setUp();
 
+        Permission::firstOrCreate(['name' => 'admin-user']);
+
         /** @var User $user */
-        $user = User::query()->first() ?? User::factory()->make();
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $user->givePermissionTo('admin-user');
+
         $this->user = $user;
     }
 
