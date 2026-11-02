@@ -216,6 +216,8 @@ class PemrogramanController extends Controller
     {
         Pemrograman::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-pemrograman', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_pemrograman');
@@ -237,6 +239,8 @@ class PemrogramanController extends Controller
     public function forceDelete($id)
     {
         Pemrograman::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-pemrograman', ['target_id' => $id]);
 
         sweetalert()->success('Berhasil Hapus Data Secara Permanen!');
 
@@ -329,7 +333,7 @@ class PemrogramanController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $val);
+                $sheet->setCellValue($col.$rows, $this->safeCell($val));
             }
             $rows++;
         }
@@ -337,6 +341,8 @@ class PemrogramanController extends Controller
         // Set jumlah berdasarkan gender
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-pemrograman', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

@@ -27,10 +27,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            $this->audit('login-sukses', ['email' => Auth::user()->email]);
             sweetalert()->info('Selamat datang '.Auth::user()->name.'!');
 
             return redirect()->intended('/dashboard');
         } else {
+            $this->audit('login-gagal', ['email' => $credentials['email']]);
             sweetalert()->error('Login Gagal! Email atau Password Salah!');
 
             return redirect('/login')->withInput();
@@ -42,6 +44,8 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
+        // Simpan identitas sebelum logout, karena auth()->id() menjadi null setelahnya.
+        $this->audit('logout', ['user_id' => Auth::id()]);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

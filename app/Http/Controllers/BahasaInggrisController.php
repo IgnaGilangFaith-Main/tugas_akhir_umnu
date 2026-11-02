@@ -211,6 +211,8 @@ class BahasaInggrisController extends Controller
     {
         BahasaInggris::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-bahasa-inggris', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_bahasa_inggris');
@@ -232,6 +234,8 @@ class BahasaInggrisController extends Controller
     public function forceDelete($id)
     {
         BahasaInggris::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-bahasa-inggris', ['target_id' => $id]);
 
         sweetalert()->success('Berhasil Menghapus Data Secara Permanen!');
 
@@ -324,7 +328,7 @@ class BahasaInggrisController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $val);
+                $sheet->setCellValue($col.$rows, $this->safeCell($val));
             }
             $rows++;
         }
@@ -332,6 +336,8 @@ class BahasaInggrisController extends Controller
         // Set jumlah berdasarkan gender
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-bahasa-inggris', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

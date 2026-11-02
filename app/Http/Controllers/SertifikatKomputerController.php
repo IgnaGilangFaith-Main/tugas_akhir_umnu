@@ -131,6 +131,8 @@ class SertifikatKomputerController extends Controller
         $sertifikat = SertifikatKomputer::findOrFail($id);
         $sertifikat->delete();
 
+        $this->audit('hapus-sertifikat-komputer', ['target_id' => $id]);
+
         sweetalert()->success('Hapus Data Berhasil!');
 
         return redirect('/sertifikat/komputer');

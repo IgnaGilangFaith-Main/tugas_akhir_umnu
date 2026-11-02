@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class UserStoreRequest extends FormRequest
 {
@@ -25,7 +26,7 @@ class UserStoreRequest extends FormRequest
         return [
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|same:password_confirmation|required_with:password_confirmation',
+            'password' => ['required', Password::defaults(), 'same:password_confirmation', 'required_with:password_confirmation'],
             'password_confirmation' => 'required_with:password',
         ];
     }

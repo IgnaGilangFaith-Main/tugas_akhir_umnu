@@ -18,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Tanpa ini $request->isSecure() selalu false di belakang reverse proxy TLS,
+        // sehingga HSTS di ContentSecurityPolicy tidak pernah terkirim.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'auth' => IsLoggedIn::class,
             'verified' => IsEmailVerified::class,

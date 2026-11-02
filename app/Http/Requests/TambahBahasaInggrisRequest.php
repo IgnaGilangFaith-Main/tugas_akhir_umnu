@@ -39,7 +39,7 @@ class TambahBahasaInggrisRequest extends FormRequest
             'nama_ayah' => 'required',
             'telepon' => 'required|string|max:20',
             'email' => 'required|email|max:255',
-            'paket' => 'required',
+            'paket' => 'required|array',
             'tgl_mulai' => 'nullable|date',
             'tgl_selesai' => 'nullable|date|after_or_equal:tgl_mulai',
         ];

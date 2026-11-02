@@ -344,7 +344,7 @@
                                                     <span class="login-field-icon"><i class='bx bx-envelope'></i></span>
                                                     <input type="email" class="form-control" id="email"
                                                         placeholder="Email" name="email" value="{{ old('email') }}"
-                                                        required>
+                                                        autocomplete="username" required>
                                                     <label for="email">Email</label>
                                                 </div>
                                             </div>
@@ -353,7 +353,8 @@
                                                 <div class="form-floating">
                                                     <span class="login-field-icon"><i class='bx bx-lock-alt'></i></span>
                                                     <input type="password" class="form-control" id="pw"
-                                                        placeholder="Password" name="password" required>
+                                                        placeholder="Password" name="password"
+                                                        autocomplete="current-password" required>
                                                     <label for="pw">Password</label>
                                                 </div>
                                             </div>

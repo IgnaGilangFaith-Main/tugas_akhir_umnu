@@ -8,6 +8,8 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 use Spatie\Permission\Models\Permission;
 
 class UserController extends Controller
@@ -60,12 +62,17 @@ class UserController extends Controller
         $data = [
             'name' => $request->name,
             'email' => $request->email,
-            'password' => bcrypt($request->password),
+            'password' => Hash::make($request->password),
             'email_verified_at' => $email_verified_at,
         ];
 
         $newUser = User::create($data);
         $newUser->syncPermissions($request->permission ?? []);
+        $this->audit('user-dibuat', [
+            'target_id' => $newUser->id,
+            'target_email' => $newUser->email,
+            'permission' => $request->permission ?? [],
+        ]);
         sweetalert()->success('User berhasil ditambahkan!');
 
         return redirect('/user');
@@ -96,7 +103,7 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$id,
-            'new_password' => 'nullable|min:6|same:new_password_confirmation|required_with:new_password_confirmation',
+            'new_password' => ['nullable', Password::defaults(), 'same:new_password_confirmation', 'required_with:new_password_confirmation'],
             'new_password_confirmation' => 'required_with:new_password',
             'permission' => 'array',
             'permission.*' => 'exists:permissions,name',
@@ -107,7 +114,6 @@ class UserController extends Controller
             'email.unique' => 'Email sudah terdaftar, silahkan gunakan email lain!',
             'new_password.required_with' => 'Password harus diisi!',
             'new_password.same' => 'Password harus sama dengan Konfirmasi Password!',
-            'new_password.min' => 'Password harus minimal :min karakter!',
             'new_password_confirmation.required_with' => 'Konfirmasi Password harus diisi!',
             'permission.*.exists' => 'Permission tidak dikenal!',
         ]);
@@ -118,7 +124,7 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'email_verified_at' => $email_verified,
-            'password' => $request->new_password ? bcrypt($request->new_password) : $user->password,
+            'password' => $request->new_password ? Hash::make($request->new_password) : $user->password,
         ];
 
         $user->update($data);
@@ -126,6 +132,10 @@ class UserController extends Controller
         // Hanya admin yang boleh mengubah permission, dan admin tidak boleh mengubah permission dirinya sendiri (anti self-lockout).
         if ($request->user()->can('admin-user') && $request->user()->id !== $user->id) {
             $user->syncPermissions($request->permission ?? []);
+            $this->audit('user-permission-diubah', [
+                'target_id' => $user->id,
+                'permission' => $request->permission ?? [],
+            ]);
         }
         sweetalert()->success('Data User berhasil diupdate!');
 
@@ -147,6 +157,7 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         Gate::authorize('delete', $user);
         $user->delete();
+        $this->audit('user-dihapus', ['target_id' => $user->id, 'target_email' => $user->email]);
         sweetalert()->success('Data User berhasil dihapus!');
 
         return redirect('/user');
@@ -173,6 +184,10 @@ class UserController extends Controller
         }
 
         $user->update($data);
+        $this->audit($user->blocked_at ? 'user-diblokir' : 'user-diunblokir', [
+            'target_id' => $user->id,
+            'target_email' => $user->email,
+        ]);
         sweetalert()->success($message);
 
         return redirect()->back();

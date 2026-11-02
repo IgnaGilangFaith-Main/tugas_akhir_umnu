@@ -131,6 +131,8 @@ class SertifikatPublicSpeakingController extends Controller
         $sertifikat = SertifikatPublicSpeaking::findOrFail($id);
         $sertifikat->delete();
 
+        $this->audit('hapus-sertifikat-public-speaking', ['target_id' => $id]);
+
         sweetalert()->success('Hapus Data Berhasil!');
 
         return redirect('/sertifikat/public-speaking');

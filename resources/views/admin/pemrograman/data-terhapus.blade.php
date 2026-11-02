@@ -82,7 +82,7 @@
                             </td>
                             <td>
                                 @php
-                                    $paketan = json_decode($datum->paket);
+                                    $paketan = (array) json_decode($datum->paket, true);
                                 @endphp
                                 @foreach ($paketan as $paket)
                                     {{ $paket }},

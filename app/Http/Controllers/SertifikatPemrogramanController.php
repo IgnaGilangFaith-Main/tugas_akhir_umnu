@@ -131,6 +131,8 @@ class SertifikatPemrogramanController extends Controller
         $sertifikat = SertifikatPemrograman::findOrFail($id);
         $sertifikat->delete();
 
+        $this->audit('hapus-sertifikat-pemrograman', ['target_id' => $id]);
+
         sweetalert()->success('Hapus Data Berhasil!');
 
         return redirect('/sertifikat/pemrograman');

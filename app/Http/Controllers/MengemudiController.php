@@ -216,6 +216,8 @@ class MengemudiController extends Controller
     {
         Mengemudi::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-mengemudi', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_mengemudi');
@@ -235,6 +237,8 @@ class MengemudiController extends Controller
     public function forceDelete($id)
     {
         Mengemudi::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-mengemudi', ['target_id' => $id]);
 
         sweetalert()->success('Data Berhasil Dihapus!');
 
@@ -327,7 +331,7 @@ class MengemudiController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $val);
+                $sheet->setCellValue($col.$rows, $this->safeCell($val));
             }
             $rows++;
         }
@@ -335,6 +339,8 @@ class MengemudiController extends Controller
         // Set jumlah berdasarkan gender
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-mengemudi', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

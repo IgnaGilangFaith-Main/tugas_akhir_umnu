@@ -22,7 +22,7 @@
                 </div>
             @endif
             @php
-                $paket = json_decode($data->paket);
+                $paket = (array) json_decode($data->paket, true);
             @endphp
             <form class="admin-edit-form" action="{{ url('/update-digital_marketing/' . $data->id) }}" method="post">
                 @csrf

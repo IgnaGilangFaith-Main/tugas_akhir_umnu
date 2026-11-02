@@ -198,6 +198,8 @@ class VideoFotoController extends Controller
     {
         VideoFoto::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-video-foto', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_video_editing_fotografi');
@@ -215,6 +217,8 @@ class VideoFotoController extends Controller
     public function forceDelete($id)
     {
         VideoFoto::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-video-foto', ['target_id' => $id]);
 
         sweetalert()->success('Berhasil Hapus Data Secara Permanen!');
 
@@ -305,7 +309,7 @@ class VideoFotoController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $val);
+                $sheet->setCellValue($col.$rows, $this->safeCell($val));
             }
             $rows++;
         }
@@ -313,6 +317,8 @@ class VideoFotoController extends Controller
         // Set jumlah berdasarkan gender
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-video-foto', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

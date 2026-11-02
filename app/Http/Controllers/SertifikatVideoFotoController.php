@@ -131,6 +131,8 @@ class SertifikatVideoFotoController extends Controller
         $sertifikat = SertifikatVideoFoto::findOrFail($id);
         $sertifikat->delete();
 
+        $this->audit('hapus-sertifikat-video-foto', ['target_id' => $id]);
+
         sweetalert()->success('Hapus Data Berhasil!');
 
         return redirect('/sertifikat/video-editing-fotografi');

@@ -209,6 +209,8 @@ class DigitalMarketingController extends Controller
     {
         DigitalMarketing::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-digital-marketing', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_digital_marketing');
@@ -230,6 +232,8 @@ class DigitalMarketingController extends Controller
     public function forceDelete($id)
     {
         DigitalMarketing::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-digital-marketing', ['target_id' => $id]);
 
         sweetalert()->success('Berhasil Hapus Data Secara Permanen!');
 
@@ -322,7 +326,7 @@ class DigitalMarketingController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $val);
+                $sheet->setCellValue($col.$rows, $this->safeCell($val));
             }
             $rows++;
         }
@@ -330,6 +334,8 @@ class DigitalMarketingController extends Controller
         /** Set jumlah berdasarkan gender */
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-digital-marketing', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

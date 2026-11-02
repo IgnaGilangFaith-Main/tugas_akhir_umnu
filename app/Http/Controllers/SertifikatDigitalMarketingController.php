@@ -131,6 +131,8 @@ class SertifikatDigitalMarketingController extends Controller
         $sertifikat = SertifikatDigitalMarketing::findOrFail($id);
         $sertifikat->delete();
 
+        $this->audit('hapus-sertifikat-digital-marketing', ['target_id' => $id]);
+
         sweetalert()->success('Hapus Data Berhasil!');
 
         return redirect('/sertifikat/digital-marketing');

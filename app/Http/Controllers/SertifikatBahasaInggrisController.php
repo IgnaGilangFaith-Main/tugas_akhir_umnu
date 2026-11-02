@@ -131,6 +131,8 @@ class SertifikatBahasaInggrisController extends Controller
         $sertifikat = SertifikatBahasaInggris::findOrFail($id);
         $sertifikat->delete();
 
+        $this->audit('hapus-sertifikat-bahasa-inggris', ['target_id' => $id]);
+
         sweetalert()->success('Hapus Data Berhasil!');
 
         return redirect('/sertifikat/bahasa-inggris');

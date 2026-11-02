@@ -216,6 +216,8 @@ class KomputerController extends Controller
     {
         Komputer::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-komputer', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_komputer');
@@ -237,6 +239,8 @@ class KomputerController extends Controller
     public function forceDelete($id)
     {
         Komputer::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-komputer', ['target_id' => $id]);
 
         sweetalert()->success('Data Berhasil Dihapus Secara Permanen!');
 
@@ -329,7 +333,7 @@ class KomputerController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $val);
+                $sheet->setCellValue($col.$rows, $this->safeCell($val));
             }
             $rows++;
         }
@@ -337,6 +341,8 @@ class KomputerController extends Controller
         // Set jumlah berdasarkan gender
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-komputer', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

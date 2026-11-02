@@ -82,7 +82,7 @@
                             </td>
                             <td>
                                 @php
-                                    $paketan = json_decode($datum->paket);
+                                    $paketan = (array) json_decode($datum->paket, true);
                                 @endphp
                                 @forelse ($paketan ?? [] as $paket)
                                     <span class="badge-pill">{{ $paket }}</span>

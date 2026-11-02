@@ -220,6 +220,8 @@ class DesainGrafisController extends Controller
     {
         DesainGrafis::withTrashed()->where('id', $id)->restore();
 
+        $this->audit('restore-desain-grafis', ['target_id' => $id]);
+
         sweetalert()->success('Restore Data Berhasil!');
 
         return redirect('/data_desain_grafis');
@@ -241,6 +243,8 @@ class DesainGrafisController extends Controller
     public function forceDelete($id)
     {
         DesainGrafis::withTrashed()->findOrFail($id)->forceDelete();
+
+        $this->audit('hapus-permanen-desain-grafis', ['target_id' => $id]);
 
         sweetalert()->success('Berhasil Hapus Data Secara Permanen!');
 
@@ -309,26 +313,26 @@ class DesainGrafisController extends Controller
         // Mengisi data ke Excel
         foreach ($data as $item) {
             $sheet->setCellValue('A'.$rows, $no++);
-            $sheet->setCellValue('B'.$rows, "'".($item->nik ?? ''));
-            $sheet->setCellValue('C'.$rows, "'".($item->nisn ?? ''));
-            $sheet->setCellValue('D'.$rows, $item->nama ?? '');
-            $sheet->setCellValue('E'.$rows, $item->tempat_lahir ?? '');
+            $sheet->setCellValue('B'.$rows, $this->safeCell("'".($item->nik ?? '')));
+            $sheet->setCellValue('C'.$rows, $this->safeCell("'".($item->nisn ?? '')));
+            $sheet->setCellValue('D'.$rows, $this->safeCell($item->nama ?? ''));
+            $sheet->setCellValue('E'.$rows, $this->safeCell($item->tempat_lahir ?? ''));
             $sheet->setCellValue('F'.$rows, $this->formatTanggal($item->tanggal_lahir));
-            $sheet->setCellValue('G'.$rows, $item->jk ?? '');
-            $sheet->setCellValue('H'.$rows, $item->alamat ?? '');
-            $sheet->setCellValue('I'.$rows, $item->kecamatan ?? '');
-            $sheet->setCellValue('J'.$rows, $item->kabupaten ?? '');
-            $sheet->setCellValue('K'.$rows, $item->kode_pos ?? '');
-            $sheet->setCellValue('L'.$rows, $item->agama ?? '');
-            $sheet->setCellValue('M'.$rows, $item->status ?? '');
-            $sheet->setCellValue('N'.$rows, $item->nama_ibu ?? '');
-            $sheet->setCellValue('O'.$rows, $item->nama_ayah ?? '');
-            $sheet->setCellValue('P'.$rows, "'".($item->telepon ?? ''));
-            $sheet->setCellValue('Q'.$rows, $item->email ?? '');
+            $sheet->setCellValue('G'.$rows, $this->safeCell($item->jk ?? ''));
+            $sheet->setCellValue('H'.$rows, $this->safeCell($item->alamat ?? ''));
+            $sheet->setCellValue('I'.$rows, $this->safeCell($item->kecamatan ?? ''));
+            $sheet->setCellValue('J'.$rows, $this->safeCell($item->kabupaten ?? ''));
+            $sheet->setCellValue('K'.$rows, $this->safeCell($item->kode_pos ?? ''));
+            $sheet->setCellValue('L'.$rows, $this->safeCell($item->agama ?? ''));
+            $sheet->setCellValue('M'.$rows, $this->safeCell($item->status ?? ''));
+            $sheet->setCellValue('N'.$rows, $this->safeCell($item->nama_ibu ?? ''));
+            $sheet->setCellValue('O'.$rows, $this->safeCell($item->nama_ayah ?? ''));
+            $sheet->setCellValue('P'.$rows, $this->safeCell("'".($item->telepon ?? '')));
+            $sheet->setCellValue('Q'.$rows, $this->safeCell($item->email ?? ''));
             $sheet->setCellValue('R'.$rows, $item->created_at ? $item->created_at->format('d/m/Y') : '-');
             $sheet->setCellValue('S'.$rows, $this->formatTanggal($item->tgl_mulai ?? ''));
             $sheet->setCellValue('T'.$rows, $this->formatTanggal($item->tgl_selesai ?? ''));
-            $sheet->setCellValue('U'.$rows, $this->prosessPaket($item->paket));
+            $sheet->setCellValue('U'.$rows, $this->safeCell($this->prosessPaket($item->paket)));
 
             $rows++;
         }
@@ -336,6 +340,8 @@ class DesainGrafisController extends Controller
         // Set jumlah berdasarkan gender
         $sheet->setCellValue('V2', $laki_laki);
         $sheet->setCellValue('W2', $perempuan);
+
+        $this->audit('export-desain-grafis', ['jumlah' => $data->count(), 'dari' => $start_date, 'sampai' => $end_date]);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
 

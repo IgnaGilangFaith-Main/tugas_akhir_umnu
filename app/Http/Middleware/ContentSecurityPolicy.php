@@ -15,6 +15,8 @@ class ContentSecurityPolicy
     {
         $response = $next($request);
 
+        // ponytail: 'unsafe-inline' masih perlu selama 41 view punya <script> inline dan
+        // 202 atribut style=. Hapus setelah inline diekstraksi ke file + nonce. Lihat TODO.md.
         $csp = "default-src 'self'; ".
                "script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://ajax.googleapis.com; ".
                "style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://fonts.googleapis.com; ".
@@ -22,6 +24,7 @@ class ContentSecurityPolicy
                "font-src 'self' https://unpkg.com https://fonts.gstatic.com; ".
                "connect-src 'self'; ".
                "frame-src 'none'; ".
+               "frame-ancestors 'none'; ".
                "object-src 'none'; ".
                "base-uri 'self'; ".
                "form-action 'self';";
