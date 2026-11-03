@@ -9,7 +9,6 @@ use DateTime;
 use Exception;
 use Illuminate\Http\Request;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
 
 class BahasaInggrisController extends Controller
 {
@@ -262,7 +261,7 @@ class BahasaInggrisController extends Controller
         $perempuan = (clone $baseQuery)->where('jk', 'Perempuan')->count();
 
         // Membuat spreadsheet baru
-        $spreadsheet = new Spreadsheet;
+        $spreadsheet = $this->newSpreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
         // Header kolom Excel
@@ -305,8 +304,8 @@ class BahasaInggrisController extends Controller
         foreach ($data as $row) {
             $rowData = [
                 'A' => $no++,
-                'B' => "'".($row->nik ?? ''),
-                'C' => "'".($row->nisn ?? ''),
+                'B' => $row->nik ?? '',
+                'C' => $row->nisn ?? '',
                 'D' => $row->nama ?? '',
                 'E' => $row->tempat_lahir ?? '',
                 'F' => $this->formatTanggal($row->tanggal_lahir ?? null),
@@ -319,7 +318,7 @@ class BahasaInggrisController extends Controller
                 'M' => $row->status ?? '',
                 'N' => $row->nama_ibu ?? '',
                 'O' => $row->nama_ayah ?? '',
-                'P' => "'".($row->telepon ?? ''),
+                'P' => $row->telepon ?? '',
                 'Q' => $row->email ?? '',
                 'R' => ! empty($row->created_at) ? $row->created_at->format('d/m/Y') : '-',
                 'S' => $this->formatTanggal($row->tgl_mulai ?? null),
@@ -328,7 +327,7 @@ class BahasaInggrisController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $this->safeCell($val));
+                $sheet->setCellValue($col.$rows, $val);
             }
             $rows++;
         }

@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Log;
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
+use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
 
 abstract class Controller
 {
@@ -26,16 +29,18 @@ abstract class Controller
     }
 
     /**
-     * Menetralkan nilai sel Excel agar tidak dieksekusi sebagai formula
-     * (CSV/Excel formula injection). Nilai berawalan = + - @ atau karakter
-     * kontrol diberi prefix apostrof sehingga dibaca sebagai teks.
+     * Membuat spreadsheet untuk ekspor dengan nilai teks dipaksa bertipe teks.
+     *
+     * Ini menggantikan trik prefix apostrof yang justru ikut tampil di sel.
+     * Dengan binder ini nilai berawalan = + - @ dibaca Excel sebagai teks
+     * (formula injection mati), NIK 16 digit tidak berubah jadi notasi
+     * ilmiah, dan nol depan No. WA tidak hilang. Angka asli (int/float)
+     * tetap numerik supaya kolom No dan rekap bisa dijumlah.
      */
-    protected function safeCell(mixed $value): mixed
+    protected function newSpreadsheet(): Spreadsheet
     {
-        if (! is_string($value) || $value === '') {
-            return $value;
-        }
+        Cell::setValueBinder((new StringValueBinder)->setNumericConversion(false));
 
-        return preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value;
+        return new Spreadsheet;
     }
 }

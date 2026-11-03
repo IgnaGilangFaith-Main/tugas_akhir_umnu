@@ -9,7 +9,6 @@ use DateTime;
 use Exception;
 use Illuminate\Http\Request;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
 
 class PemrogramanController extends Controller
 {
@@ -267,7 +266,7 @@ class PemrogramanController extends Controller
         $perempuan = (clone $baseQuery)->where('jk', 'Perempuan')->count();
 
         // Membuat spreadsheet baru
-        $spreadsheet = new Spreadsheet;
+        $spreadsheet = $this->newSpreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
         // Header kolom Excel
@@ -333,7 +332,7 @@ class PemrogramanController extends Controller
             ];
 
             foreach ($rowData as $col => $val) {
-                $sheet->setCellValue($col.$rows, $this->safeCell($val));
+                $sheet->setCellValue($col.$rows, $val);
             }
             $rows++;
         }

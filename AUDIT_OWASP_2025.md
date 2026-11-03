@@ -124,7 +124,7 @@ _Rekomendasi:_ ~~verifikasi runtime~~ **Sudah diverifikasi — false positive.**
 
 _Rekomendasi:_ beri prefix `'` (atau paksa tipe teks) pada seluruh nilai pengguna sebelum `setCellValue`, termasuk `nama`, `tempat_lahir`, `alamat`, `kecamatan`, `kabupaten`, `agama`, `status`, `nama_ibu`, `nama_ayah`, `email`.
 
-_**Status: diterapkan.** `Controller::safeCell()` memberi prefix `'` pada nilai berawalan `= + - @ \t \r`; dipakai di seluruh `setCellValue` pada 8 controller `export()`._
+_**Status: diterapkan.** `Controller::newSpreadsheet()` memasang `StringValueBinder` dengan `setNumericConversion(false)`, sehingga seluruh nilai ditulis sebagai `TYPE_STRING` dan formula tidak pernah dieksekusi. Sekaligus menghapus trik prefix apostrof yang ikut tampil di sel. Dipakai di 8 controller `export()`._
 
 **A05-3 [Medium]** `tgl_awal`/`tgl_akhir` tidak divalidasi lalu masuk `Content-Disposition` melalui nama berkas. Karakter kontrol/baris baru berpotensi header injection.
 
@@ -268,7 +268,7 @@ Catatan: tidak ada `package-lock.json` sehingga dependensi sisi JS tidak terkunc
 | A02-1  | `.env.example`: `LOG_STACK=daily`, `SESSION_ENCRYPT=true`. `APP_DEBUG` sengaja dibiarkan (hanya untuk `.env` produksi).                                                                                                 |
 | A04-1  | `Password::defaults()` → `min(8)`, wajib huruf dan angka; dipakai di `UserStoreRequest`, `UserController::update`, dan password baru.                                                                                   |
 | A04-3  | `bcrypt()` → `Hash::make()` di `UserController`.                                                                                                                                                                        |
-| A05-2  | `Controller::safeCell()` menetralkan sel Excel; dipakai di 8 controller `export()`.                                                                                                                                     |
+| A05-2  | `Controller::newSpreadsheet()` → `StringValueBinder` (`setNumericConversion(false)`): semua nilai sel `TYPE_STRING`, anti formula injection tanpa apostrof; dipakai di 8 controller `export()`.                         |
 | A07-1  | Rate limiter `login` ganda: per-IP **dan** per-akun (5/menit).                                                                                                                                                          |
 | A08-1  | 16 view: `json_decode(...)` → `(array) json_decode(..., true)` — aman terhadap `null`.                                                                                                                                  |
 | A08-2  | 16 FormRequest: `'paket' => 'required                                                                                                                                                                                   | array'`. |
