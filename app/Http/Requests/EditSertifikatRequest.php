@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class EditSertifikatRequest extends FormRequest
 {
@@ -23,18 +22,12 @@ class EditSertifikatRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Rute: /edit-sertifikat/{slug}/{id}
-        $table = 'sertifikat_'.str_replace('-', '_', $this->segment(2));
-
         return [
-            'no_sertifikat' => [
-                'required', 'string', 'max:255',
-                Rule::unique($table, 'no_sertifikat')->ignore($this->route('id')),
-            ],
+            'no_sertifikat' => ['required', 'string', 'max:255'],
             'nama' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required|date',
-            'nis' => 'required',
+            'nis' => 'required|digits_between:1,20',
             'program' => 'required',
             'tgl_mulai' => 'required|date',
             'tgl_selesai' => 'required|date|after_or_equal:tgl_mulai',
@@ -59,6 +52,7 @@ class EditSertifikatRequest extends FormRequest
             'tempat_lahir.required' => 'Tempat Lahir wajib diisi',
             'tanggal_lahir.required' => 'Tanggal Lahir wajib diisi',
             'nis.required' => 'NIS wajib diisi',
+            'nis.digits_between' => 'NIS harus berupa angka',
             'program.required' => 'Program wajib diisi',
             'tgl_mulai.required' => 'Tanggal Mulai wajib diisi',
             'tgl_selesai.required' => 'Tanggal Selesai wajib diisi',
