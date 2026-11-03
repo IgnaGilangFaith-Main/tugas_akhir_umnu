@@ -104,6 +104,24 @@
             box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.18);
         }
 
+        /* Error harus selalu merah, termasuk saat fokus. Tanpa ini aturan teal di
+           atas menang dan border kembali hijau. */
+        .registration-form .form-control.is-invalid,
+        .registration-form .form-select.is-invalid,
+        .registration-form .form-control.is-invalid:focus,
+        .registration-form .form-select.is-invalid:focus,
+        .registration-card .form-control.is-invalid,
+        .registration-card .form-select.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.18);
+        }
+
+        /* Select2 menggambar bordernya di span pengganti, bukan di <select>. */
+        .registration-form .is-invalid+.select2-container .select2-selection,
+        .registration-form .is-invalid+.select2-container.select2-container--focus .select2-selection {
+            border-color: #dc3545;
+        }
+
         .registration-section-title {
             margin-bottom: 16px;
             text-align: center;

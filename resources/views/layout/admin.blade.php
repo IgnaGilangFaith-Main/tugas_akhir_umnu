@@ -293,6 +293,22 @@
             box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.18);
         }
 
+        /* Error harus selalu merah, termasuk saat fokus. Tanpa ini aturan teal di
+           atas menang dan border kembali hijau. */
+        .admin-edit-form .form-control.is-invalid,
+        .admin-edit-form .form-select.is-invalid,
+        .admin-edit-form .form-control.is-invalid:focus,
+        .admin-edit-form .form-select.is-invalid:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.18);
+        }
+
+        /* Select2 menggambar bordernya di span pengganti, bukan di <select>. */
+        .admin-edit-form .is-invalid+.select2-container .select2-selection,
+        .admin-edit-form .is-invalid+.select2-container.select2-container--focus .select2-selection {
+            border-color: #dc3545;
+        }
+
         .admin-form-section-title {
             margin-bottom: 16px;
             text-align: center;
@@ -533,43 +549,43 @@
                             Dashboard
                         </a>
                         @can('admin-user')
-                        <a class="nav-link {{ $onKursus ? 'active' : '' }} {{ $onKursus ? '' : 'collapsed' }}"
-                            href="#" data-bs-toggle="collapse" data-bs-target="#dataPeserta"
-                            aria-expanded="{{ $onKursus ? 'true' : 'false' }}" aria-controls="dataPeserta">
-                            <div class="sb-nav-link-icon"><i class='bx bxs-folder'></i></div>
-                            Data Peserta Kursus
-                            <div class="sb-sidenav-collapse-arrow">
-                                <i class='bx bxs-chevron-down'></i>
+                            <a class="nav-link {{ $onKursus ? 'active' : '' }} {{ $onKursus ? '' : 'collapsed' }}"
+                                href="#" data-bs-toggle="collapse" data-bs-target="#dataPeserta"
+                                aria-expanded="{{ $onKursus ? 'true' : 'false' }}" aria-controls="dataPeserta">
+                                <div class="sb-nav-link-icon"><i class='bx bxs-folder'></i></div>
+                                Data Peserta Kursus
+                                <div class="sb-sidenav-collapse-arrow">
+                                    <i class='bx bxs-chevron-down'></i>
+                                </div>
+                            </a>
+                            <div class="collapse {{ $onKursus ? 'show' : '' }}" id="dataPeserta"
+                                data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    @foreach ($kursus as [$href, $label, $patterns])
+                                        <a href="{{ url($href) }}"
+                                            class="nav-link {{ $on(...$patterns) ? 'active' : '' }}">{{ $label }}</a>
+                                    @endforeach
+                                </nav>
                             </div>
-                        </a>
-                        <div class="collapse {{ $onKursus ? 'show' : '' }}" id="dataPeserta"
-                            data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                @foreach ($kursus as [$href, $label, $patterns])
-                                    <a href="{{ url($href) }}"
-                                        class="nav-link {{ $on(...$patterns) ? 'active' : '' }}">{{ $label }}</a>
-                                @endforeach
-                            </nav>
-                        </div>
 
-                        <a class="nav-link {{ $onSertifikat ? 'active' : '' }} {{ $onSertifikat ? '' : 'collapsed' }}"
-                            href="#" data-bs-toggle="collapse" data-bs-target="#dataSertifikat"
-                            aria-expanded="{{ $onSertifikat ? 'true' : 'false' }}" aria-controls="dataSertifikat">
-                            <div class="sb-nav-link-icon"><i class='bx bxs-folder'></i></div>
-                            Sertifikat
-                            <div class="sb-sidenav-collapse-arrow">
-                                <i class='bx bxs-chevron-down'></i>
+                            <a class="nav-link {{ $onSertifikat ? 'active' : '' }} {{ $onSertifikat ? '' : 'collapsed' }}"
+                                href="#" data-bs-toggle="collapse" data-bs-target="#dataSertifikat"
+                                aria-expanded="{{ $onSertifikat ? 'true' : 'false' }}" aria-controls="dataSertifikat">
+                                <div class="sb-nav-link-icon"><i class='bx bxs-folder'></i></div>
+                                Sertifikat
+                                <div class="sb-sidenav-collapse-arrow">
+                                    <i class='bx bxs-chevron-down'></i>
+                                </div>
+                            </a>
+                            <div class="collapse {{ $onSertifikat ? 'show' : '' }}" id="dataSertifikat"
+                                data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    @foreach ($sertifikat as [$href, $label, $slug])
+                                        <a href="{{ url($href) }}"
+                                            class="nav-link {{ $on("sertifikat/$slug", "sertifikat/$slug/*", "sertifikat/tambah/$slug/*", "tambah-sertifikat/$slug") ? 'active' : '' }}">{{ $label }}</a>
+                                    @endforeach
+                                </nav>
                             </div>
-                        </a>
-                        <div class="collapse {{ $onSertifikat ? 'show' : '' }}" id="dataSertifikat"
-                            data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
-                                @foreach ($sertifikat as [$href, $label, $slug])
-                                    <a href="{{ url($href) }}"
-                                        class="nav-link {{ $on("sertifikat/$slug", "sertifikat/$slug/*", "sertifikat/tambah/$slug/*", "tambah-sertifikat/$slug") ? 'active' : '' }}">{{ $label }}</a>
-                                @endforeach
-                            </nav>
-                        </div>
                         @endcan
 
                         <a href="{{ url('/user') }}" class="nav-link {{ $on('user', 'user/*') ? 'active' : '' }}">

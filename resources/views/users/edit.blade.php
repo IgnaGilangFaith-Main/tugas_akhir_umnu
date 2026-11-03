@@ -71,8 +71,11 @@
 
                 <div class="mb-3">
                     <label for="new_password_confirmation" class="form-label">Konfirmasi Password Baru</label>
-                    <input type="password" name="new_password_confirmation" id="new_password_confirmation"
-                        class="form-control">
+                    <input type="password" class="form-control @error('new_password_confirmation') is-invalid @enderror"
+                        name="new_password_confirmation" id="new_password_confirmation">
+                    @error('new_password_confirmation')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 @can('admin-user')

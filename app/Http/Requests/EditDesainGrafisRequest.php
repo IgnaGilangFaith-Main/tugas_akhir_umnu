@@ -23,8 +23,8 @@ class EditDesainGrafisRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nik' => 'required|string|size:16',
-            'nisn' => 'nullable',
+            'nik' => 'required|digits:16',
+            'nisn' => 'nullable|digits_between:1,20',
             'nama' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required|date',
@@ -37,7 +37,7 @@ class EditDesainGrafisRequest extends FormRequest
             'status' => 'required',
             'nama_ibu' => 'required',
             'nama_ayah' => 'required',
-            'telepon' => 'required|string|max:20',
+            'telepon' => 'required|digits_between:9,15',
             'email' => 'required|email|max:255',
             'paket' => 'required|array',
             'tgl_mulai' => 'nullable|date',
@@ -49,20 +49,23 @@ class EditDesainGrafisRequest extends FormRequest
     {
         return [
             'nik.required' => 'NIK wajib diisi',
-            'nik.size' => 'NIK harus 16 karakter',
+            'nik.digits' => 'NIK harus 16 digit angka',
             'nama.required' => 'Nama wajib diisi',
-            'tempat_lahir' => 'Tempat Lahir wajib diisi',
+            'nisn.digits_between' => 'NISN harus berupa angka',
+            'tempat_lahir.required' => 'Tempat Lahir wajib diisi',
             'tanggal_lahir.required' => 'Tanggal Lahir wajib diisi',
             'jk.required' => 'Jenis Kelamin wajib diisi',
             'alamat.required' => 'Alamat wajib diisi',
             'kecamatan.required' => 'Kecamatan wajib diisi',
             'kabupaten.required' => 'Kabupaten wajib diisi',
             'kode_pos.required' => 'Kode Pos wajib diisi',
+            'kode_pos.digits' => 'Kode Pos harus 5 digit angka',
             'agama.required' => 'Agama wajib diisi',
             'status.required' => 'Status wajib diisi',
             'nama_ibu.required' => 'Nama Ibu wajib diisi',
             'nama_ayah.required' => 'Nama Ayah wajib diisi',
             'telepon.required' => 'No. WA wajib diisi',
+            'telepon.digits_between' => 'No. WA harus berupa angka 9-15 digit',
             'email.required' => 'Email wajib diisi',
             'paket.required' => 'Paket wajib diisi',
         ];

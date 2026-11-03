@@ -23,92 +23,163 @@
                 @method('put')
                 <h5 class="admin-form-section-title">Identitas Peserta</h5>
                 <div class="mb-3">
-                    <label for="nik" class="form-label">NIK</label>
-                    <input type="text" name="nik" id="nik" class="form-control" value="{{ $data->nik }}">
+                    <label for="nik" class="form-label">NIK <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="nik" id="nik"
+                        class="form-control @error('nik') is-invalid @enderror" value="{{ old('nik', $data->nik) }}"
+                        placeholder="16 digit sesuai KTP" aria-describedby="nikHelp">
+                    <div id="nikHelp" class="form-text">Isi 16 digit angka sesuai KTP</div>
+                    @error('nik')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
                     <label for="nisn" class="form-label">NISN</label>
-                    <input type="text" name="nisn" id="nisn" class="form-control" value="{{ $data->nisn }}">
+                    <input type="text" name="nisn" id="nisn" class="form-control"
+                        value="{{ old('nisn', $data->nisn) }}">
                 </div>
                 <div class="mb-3">
-                    <label for="nama" class="form-label">Nama Lengkap</label>
-                    <input type="text" name="nama" id="nama" class="form-control" value="{{ $data->nama }}">
+                    <label for="nama" class="form-label">Nama Lengkap <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="nama" id="nama"
+                        class="form-control @error('nama') is-invalid @enderror" value="{{ old('nama', $data->nama) }}">
+                    @error('nama')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="tempat_lahir" class="form-label">Tempat Lahir</label>
-                    <input type="text" name="tempat_lahir" id="tempat_lahir" class="form-control"
-                        value="{{ $data->tempat_lahir }}">
+                    <label for="tempat_lahir" class="form-label">Tempat Lahir <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="tempat_lahir" id="tempat_lahir"
+                        class="form-control @error('tempat_lahir') is-invalid @enderror"
+                        value="{{ old('tempat_lahir', $data->tempat_lahir) }}">
+                    @error('tempat_lahir')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="tanggal_lahir" class="form-label">Tanggal Lahir</label>
-                    <input type="date" name="tanggal_lahir" id="tanggal_lahir" class="form-control"
-                        value="{{ $data->tanggal_lahir->format('Y-m-d') }}">
+                    <label for="tanggal_lahir" class="form-label">Tanggal Lahir <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="date" name="tanggal_lahir" id="tanggal_lahir"
+                        class="form-control @error('tanggal_lahir') is-invalid @enderror"
+                        value="{{ old('tanggal_lahir', $data->tanggal_lahir->format('Y-m-d')) }}">
+                    @error('tanggal_lahir')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="jk" class="form-label">Jenis Kelamin</label>
-                    <select name="jk" id="jk" class="form-select select2"
+                    <label for="jk" class="form-label">Jenis Kelamin <span class="text-danger" aria-hidden="true">*</span></label>
+                    <select name="jk" id="jk" class="form-select select2 @error('jk') is-invalid @enderror"
                         data-placeholder="Pilih Jenis Kelamin">
-                        <option value="Laki-laki" {{ $data->jk == 'Laki-laki' ? 'selected' : null }}>Laki-laki</option>
-                        <option value="Perempuan" {{ $data->jk == 'Perempuan' ? 'selected' : null }}>Perempuan</option>
+                        <option value="Laki-laki" {{ old('jk', $data->jk) == 'Laki-laki' ? 'selected' : null }}>Laki-laki
+                        </option>
+                        <option value="Perempuan" {{ old('jk', $data->jk) == 'Perempuan' ? 'selected' : null }}>Perempuan
+                        </option>
                     </select>
+                    @error('jk')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="alamat" class="form-label">Alamat</label>
-                    <input type="text" name="alamat" id="alamat" class="form-control" value="{{ $data->alamat }}">
+                    <label for="alamat" class="form-label">Alamat <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="alamat" id="alamat"
+                        class="form-control @error('alamat') is-invalid @enderror"
+                        value="{{ old('alamat', $data->alamat) }}">
+                    @error('alamat')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="kecamatan" class="form-label">Kecamatan</label>
-                    <input type="text" class="form-control" name="kecamatan" id="kecamatan"
-                        value="{{ $data->kecamatan }}">
+                    <label for="kecamatan" class="form-label">Kecamatan <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="kecamatan" id="kecamatan"
+                        class="form-control @error('kecamatan') is-invalid @enderror"
+                        value="{{ old('kecamatan', $data->kecamatan) }}">
+                    @error('kecamatan')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="kabupaten" class="form-label">Kabupaten</label>
-                    <input type="text" class="form-control" name="kabupaten" id="kabupaten"
-                        value="{{ $data->kabupaten }}">
+                    <label for="kabupaten" class="form-label">Kabupaten <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="kabupaten" id="kabupaten"
+                        class="form-control @error('kabupaten') is-invalid @enderror"
+                        value="{{ old('kabupaten', $data->kabupaten) }}">
+                    @error('kabupaten')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="kode_pos" class="form-label">Kode Pos</label>
-                    <input type="text" class="form-control" name="kode_pos" id="kode_pos"
-                        value="{{ $data->kode_pos }}">
+                    <label for="kode_pos" class="form-label">Kode Pos <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="kode_pos" id="kode_pos"
+                        class="form-control @error('kode_pos') is-invalid @enderror"
+                        value="{{ old('kode_pos', $data->kode_pos) }}" placeholder="5 digit"
+                        aria-describedby="kodePosHelp">
+                    <div id="kodePosHelp" class="form-text">Isi 5 digit kode pos wilayah</div>
+                    @error('kode_pos')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="agama" class="form-label">Agama</label>
-                    <input type="text" class="form-control" name="agama" id="agama" value="{{ $data->agama }}">
+                    <label for="agama" class="form-label">Agama <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="agama" id="agama"
+                        class="form-control @error('agama') is-invalid @enderror"
+                        value="{{ old('agama', $data->agama) }}">
+                    @error('agama')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="status" class="form-label">Status Pekerjaan</label>
-                    <select name="status" id="status" class="form-select select2"
-                        data-placeholder="Pilih Jenis Kelamin">
-                        <option value="Bekerja" {{ $data->status == 'Bekerja' ? 'selected' : null }}>Bekerja</option>
-                        <option value="Pelajar/Mahasiswa" {{ $data->status == 'Pelajar/Mahasiswa' ? 'selected' : null }}>
+                    <label for="status" class="form-label">Status Pekerjaan <span class="text-danger" aria-hidden="true">*</span></label>
+                    <select name="status" id="status"
+                        class="form-select select2 @error('status') is-invalid @enderror"
+                        data-placeholder="Pilih Status Pekerjaan">
+                        <option value="Bekerja" {{ old('status', $data->status) == 'Bekerja' ? 'selected' : null }}>
+                            Bekerja</option>
+                        <option value="Pelajar/Mahasiswa"
+                            {{ old('status', $data->status) == 'Pelajar/Mahasiswa' ? 'selected' : null }}>
                             Pelajar/Mahasiswa</option>
-                        <option value="Tidak Bekerja" {{ $data->status == 'Tidak Bekerja' ? 'selected' : null }}>Tidak
+                        <option value="Tidak Bekerja"
+                            {{ old('status', $data->status) == 'Tidak Bekerja' ? 'selected' : null }}>Tidak
                             Bekerja</option>
                     </select>
+                    @error('status')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="nama_ibu" class="form-label">Nama Ibu</label>
-                    <input type="text" name="nama_ibu" id="nama_ibu" class="form-control"
-                        value="{{ $data->nama_ibu }}">
+                    <label for="nama_ibu" class="form-label">Nama Ibu <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="nama_ibu" id="nama_ibu"
+                        class="form-control @error('nama_ibu') is-invalid @enderror"
+                        value="{{ old('nama_ibu', $data->nama_ibu) }}">
+                    @error('nama_ibu')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="nama_ayah" class="form-label">Nama Ayah</label>
-                    <input type="text" name="nama_ayah" id="nama_ayah" class="form-control"
-                        value="{{ $data->nama_ayah }}">
+                    <label for="nama_ayah" class="form-label">Nama Ayah <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="nama_ayah" id="nama_ayah"
+                        class="form-control @error('nama_ayah') is-invalid @enderror"
+                        value="{{ old('nama_ayah', $data->nama_ayah) }}">
+                    @error('nama_ayah')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="telepon" class="form-label">No. WA</label>
-                    <input type="text" name="telepon" id="telepon" class="form-control"
-                        aria-describedby="teleponHelp" value="{{ $data->telepon }}" placeholder="Ganti 08 menjadi 628">
-                    <div id="teleponHelp" class="form-text">Misal 08131111222 menjadi 6281311112222</div>
+                    <label for="telepon" class="form-label">No. WA <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="text" name="telepon" id="telepon"
+                        class="form-control @error('telepon') is-invalid @enderror" aria-describedby="teleponHelp"
+                        value="{{ old('telepon', $data->telepon) }}" placeholder="Contoh: 081XXXXXXXXX atau 6281XXXXXXXXX">
+                    <div id="teleponHelp" class="form-text">Contoh: 081XXXXXXXXX atau 6281XXXXXXXXX</div>
+                    @error('telepon')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" name="email" id="email" class="form-control"
-                        value="{{ $data->email }}">
+                    <label for="email" class="form-label">Email <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input type="email" name="email" id="email"
+                        class="form-control @error('email') is-invalid @enderror"
+                        value="{{ old('email', $data->email) }}">
+                    @error('email')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
-                <div class="mb-3">
-                    <label for="paket" class="form-label">Pilih Paket</label>
+                <div class="mb-3 @error('paket') border border-danger rounded p-3 @enderror">
+                    <label for="paket" class="form-label">Pilih Paket <span class="text-danger" aria-hidden="true">*</span></label>
                     <div class="form-check">
                         <input type="checkbox" name="paket[]" id="video_editing_filmora" class="form-check-input"
                             value="VIDEO EDITING FILMORA"
@@ -135,16 +206,27 @@
                             value="PAKET HEMAT" {{ in_array('PAKET HEMAT', $paket) ? 'checked' : '' }}>
                         <label for="paket_hemat" class="form-check-label">PAKET HEMAT</label>
                     </div>
+                    @error('paket')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
                     <label for="tgl_mulai" class="form-label">Tanggal Mulai Kursus</label>
-                    <input type="date" class="form-control" name="tgl_mulai" id="tgl_mulai"
+                    <input type="date" class="form-control @error('tgl_mulai') is-invalid @enderror" name="tgl_mulai"
+                        id="tgl_mulai"
                         value="{{ old('tgl_mulai', $data->tgl_mulai ? $data->tgl_mulai->format('Y-m-d') : '') }}">
+                    @error('tgl_mulai')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="mb-3">
                     <label for="tgl_selesai" class="form-label">Tanggal Selesai Kursus</label>
-                    <input type="date" class="form-control" name="tgl_selesai" id="tgl_selesai"
+                    <input type="date" class="form-control @error('tgl_selesai') is-invalid @enderror"
+                        name="tgl_selesai" id="tgl_selesai"
                         value="{{ old('tgl_selesai', $data->tgl_selesai ? $data->tgl_selesai->format('Y-m-d') : '') }}">
+                    @error('tgl_selesai')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="my-2 admin-form-actions">
                     <a href="{{ url('/data_video_editing_fotografi') }}" class="btn btn-secondary"><i

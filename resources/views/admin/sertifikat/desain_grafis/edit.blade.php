@@ -150,6 +150,13 @@
             font-family: "Times New Roman", Times, serif !important;
         }
 
+        /* Field yang gagal validasi: border merah, supaya jelas mana yang harus diperbaiki. */
+        input.is-invalid,
+        select.is-invalid {
+            border: 2px solid #dc3545 !important;
+            background-color: #fff5f5 !important;
+        }
+
         /* Aturan print untuk menjaga background muncul saat dicetak */
         @media print {
             .background-custom {
@@ -189,29 +196,35 @@
                         <br>
                         <br>
                         <p class="mt-1 nomor_serti">No : <input type="text" name="no_sertifikat" id=""
-                                style="width: 300px !important;" value="{{ $data->no_sertifikat }}"></p>
+                                class="@error('no_sertifikat') is-invalid @enderror" style="width: 300px !important;"
+                                value="{{ old('no_sertifikat', $data->no_sertifikat) }}"></p>
                         <p class="my-3 diberikan">Diberikan Kepada :</p>
                         <p>
                         <table class="sertifikat">
                             <tr>
                                 <td>Nama</td>
                                 <td> &nbsp;:&nbsp; </td>
-                                <td><input type="text" name="nama" id="" value="{{ $data->nama }}"
+                                <td><input type="text" name="nama" id=""
+                                        class="@error('nama') is-invalid @enderror" value="{{ old('nama', $data->nama) }}"
                                         style="width: 300px !important;"></td>
                             </tr>
                             <tr>
                                 <td>Tempat, Tanggal Lahir</td>
                                 <td> &nbsp;:&nbsp; </td>
-                                <td><input type="text" name="tempat_lahir" value="{{ $data->tempat_lahir }}">,
+                                <td><input type="text" name="tempat_lahir"
+                                        class="@error('tempat_lahir') is-invalid @enderror"
+                                        value="{{ old('tempat_lahir', $data->tempat_lahir) }}">,
                                     <input type="date" name="tanggal_lahir"
-                                        value="{{ $data->tanggal_lahir->format('Y-m-d') }}"
+                                        class="@error('tanggal_lahir') is-invalid @enderror"
+                                        value="{{ old('tanggal_lahir', $data->tanggal_lahir->format('Y-m-d')) }}"
                                         style="width: 135px !important;">
                                 </td>
                             </tr>
                             <tr>
                                 <td>Nomor Induk Siswa</td>
                                 <td> &nbsp;:&nbsp; </td>
-                                <td><input type="text" name="nis" id="" value="{{ $data->nis }}"
+                                <td><input type="text" name="nis" id=""
+                                        class="@error('nis') is-invalid @enderror" value="{{ old('nis', $data->nis) }}"
                                         style="width: 150px !important;">
                                 </td>
                             </tr>
@@ -219,21 +232,27 @@
                         </p>
                         <div class="telah">
                             <p>Telah Menyelesaikan Pendidikan Desain Grafis Program <input type="text" name="program"
-                                    id=""style="width: 300px !important;" value="{{ $data->program }}"> yang
+                                    class="@error('program') is-invalid @enderror"
+                                    id=""style="width: 300px !important;"
+                                    value="{{ old('program', $data->program) }}"> yang
                                 diselenggarakan oleh </p>
                             <p>LKP ELMUNA dari tanggal
                                 @if ($data->tgl_mulai == !null)
                                     <input type="date" name="tgl_mulai" id=""
                                         value="{{ $data->tgl_mulai->format('Y-m-d') }}" style="width: 135px !important;">
                                 @else
-                                    <input type="date" name="tgl_mulai" id="" style="">
+                                    <input type="date" name="tgl_mulai" id=""
+                                        class="@error('tgl_mulai') is-invalid @enderror" style=""
+                                        value="{{ old('tgl_mulai') }}">
                                 @endif
                                 sampai
                                 @if ($data->tgl_selesai == !null)
                                     <input type="date" name="tgl_selesai" id=""
                                         value="{{ $data->tgl_selesai->format('Y-m-d') }}" style="width: 135px !important;">
                                 @else
-                                    <input type="date" name="tgl_selesai" id="">
+                                    <input type="date" name="tgl_selesai" id=""
+                                        class="@error('tgl_selesai') is-invalid @enderror"
+                                        value="{{ old('tgl_selesai') }}">
                                 @endif
                             </p>
                             <p>dan dinyatakan : LULUS</p>
@@ -298,9 +317,11 @@
                                             <tr>
                                                 <td>1</td>
                                                 <td class="mapel"><input type="text" name="mapel1" id=""
-                                                        value="{{ $data->mapel1 }}"></td>
+                                                        class="@error('mapel1') is-invalid @enderror"
+                                                        value="{{ old('mapel1', $data->mapel1) }}"></td>
                                                 <td><input type="text" name="nilai1" id=""
-                                                        value="{{ $data->nilai1 }}"></td>
+                                                        class="@error('nilai1') is-invalid @enderror"
+                                                        value="{{ old('nilai1', $data->nilai1) }}"></td>
                                                 <td>Keterangan akan otomatis terisi</td>
                                             </tr>
 

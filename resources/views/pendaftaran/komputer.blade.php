@@ -11,9 +11,11 @@
                 <h5 class="registration-section-title">Identitas Peserta</h5>
 
                 <div class="mb-3">
-                    <label for="nik" class="form-label">NIK</label>
+                    <label for="nik" class="form-label">NIK <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="nik" id="nik"
-                        class="form-control @error('nik') is-invalid @enderror" value="{{ old('nik') }}">
+                        class="form-control @error('nik') is-invalid @enderror" value="{{ old('nik') }}"
+                        placeholder="16 digit sesuai KTP" aria-describedby="nikHelp">
+                    <div id="nikHelp" class="form-text">Isi 16 digit angka sesuai KTP</div>
                     @error('nik')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -25,7 +27,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="nama" class="form-label">Nama Lengkap</label>
+                    <label for="nama" class="form-label">Nama Lengkap <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="nama" id="nama"
                         class="form-control @error('nama') is-invalid @enderror" value="{{ old('nama') }}">
                     @error('nama')
@@ -34,7 +36,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="tempat_lahir" class="form-label">Tempat Lahir</label>
+                    <label for="tempat_lahir" class="form-label">Tempat Lahir <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="tempat_lahir" id="tempat_lahir"
                         class="form-control @error('tempat_lahir') is-invalid @enderror" value="{{ old('tempat_lahir') }}">
                     @error('tempat_lahir')
@@ -43,7 +45,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="tanggal_lahir" class="form-label">Tanggal Lahir</label>
+                    <label for="tanggal_lahir" class="form-label">Tanggal Lahir <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="date" name="tanggal_lahir" id="tanggal_lahir"
                         class="form-control @error('tanggal_lahir') is-invalid @enderror"
                         value="{{ old('tanggal_lahir') }}">
@@ -53,7 +55,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="jk" class="form-label">Jenis Kelamin</label>
+                    <label for="jk" class="form-label">Jenis Kelamin <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="jk" id="jk" class="form-select select2 @error('jk') is-invalid @enderror"
                         data-placeholder="Pilih Jenis Kelamin">
                         <option></option>
@@ -66,7 +68,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="alamat" class="form-label">Alamat</label>
+                    <label for="alamat" class="form-label">Alamat <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="alamat" id="alamat"
                         class="form-control @error('alamat') is-invalid @enderror" value="{{ old('alamat') }}">
                     @error('alamat')
@@ -75,7 +77,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="kecamatan" class="form-label">Kecamatan</label>
+                    <label for="kecamatan" class="form-label">Kecamatan <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="kecamatan" id="kecamatan"
                         class="form-control @error('kecamatan') is-invalid @enderror" value="{{ old('kecamatan') }}">
                     @error('kecamatan')
@@ -84,7 +86,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="kabupaten" class="form-label">Kabupaten</label>
+                    <label for="kabupaten" class="form-label">Kabupaten <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="kabupaten" id="kabupaten"
                         class="form-control @error('kabupaten') is-invalid @enderror" value="{{ old('kabupaten') }}">
                     @error('kabupaten')
@@ -93,16 +95,18 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="kode_pos" class="form-label">Kode Pos</label>
+                    <label for="kode_pos" class="form-label">Kode Pos <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="kode_pos" id="kode_pos"
-                        class="form-control @error('kode_pos') is-invalid @enderror" value="{{ old('kode_pos') }}">
+                        class="form-control @error('kode_pos') is-invalid @enderror" value="{{ old('kode_pos') }}"
+                        placeholder="5 digit" aria-describedby="kodePosHelp">
+                    <div id="kodePosHelp" class="form-text">Isi 5 digit kode pos wilayah</div>
                     @error('kode_pos')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="mb-3">
-                    <label for="agama" class="form-label">Agama</label>
+                    <label for="agama" class="form-label">Agama <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="agama" id="agama"
                         class="form-control @error('agama') is-invalid @enderror" value="{{ old('agama') }}">
                     @error('agama')
@@ -111,7 +115,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="status" class="form-label">Status Pekerjaan</label>
+                    <label for="status" class="form-label">Status Pekerjaan <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="status" id="status"
                         class="form-select select2 @error('status') is-invalid @enderror"
                         data-placeholder="Pilih Status Pekerjaan">
@@ -128,7 +132,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="nama_ibu" class="form-label">Nama Ibu</label>
+                    <label for="nama_ibu" class="form-label">Nama Ibu <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="nama_ibu" id="nama_ibu"
                         class="form-control @error('nama_ibu') is-invalid @enderror" value="{{ old('nama_ibu') }}">
                     @error('nama_ibu')
@@ -137,7 +141,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="nama_ayah" class="form-label">Nama Ayah</label>
+                    <label for="nama_ayah" class="form-label">Nama Ayah <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="nama_ayah" id="nama_ayah"
                         class="form-control @error('nama_ayah') is-invalid @enderror" value="{{ old('nama_ayah') }}">
                     @error('nama_ayah')
@@ -146,18 +150,18 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="telepon" class="form-label">No. WA</label>
+                    <label for="telepon" class="form-label">No. WA <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="text" name="telepon" id="telepon"
                         class="form-control @error('telepon') is-invalid @enderror" aria-describedby="teleponHelp"
-                        value="{{ old('telepon') }}" placeholder="Ganti 08 menjadi 628">
-                    <div id="teleponHelp" class="form-text">Misal 08131111222 menjadi 6281311112222</div>
+                        value="{{ old('telepon') }}" placeholder="Contoh: 081XXXXXXXXX atau 6281XXXXXXXXX">
+                    <div id="teleponHelp" class="form-text">Contoh: 081XXXXXXXXX atau 6281XXXXXXXXX</div>
                     @error('telepon')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
+                    <label for="email" class="form-label">Email <span class="text-danger" aria-hidden="true">*</span></label>
                     <input type="email" name="email" id="email"
                         class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}">
                     @error('email')
@@ -165,8 +169,8 @@
                     @enderror
                 </div>
 
-                <div class="mb-3">
-                    <label for="paket" class="form-label">Pilih Paket</label>
+                <div class="mb-3 @error('paket') border border-danger rounded p-3 @enderror">
+                    <label for="paket" class="form-label">Pilih Paket <span class="text-danger" aria-hidden="true">*</span></label>
                     <div class="form-check">
                         <input type="checkbox" name="paket[]" id="paket_ms_office_lengkap" class="form-check-input"
                             value="PAKET MS. OFFICE LENGKAP"

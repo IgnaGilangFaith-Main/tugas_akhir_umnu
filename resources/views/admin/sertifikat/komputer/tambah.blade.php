@@ -150,6 +150,13 @@
         }
 
 
+        /* Field yang gagal validasi: border merah, supaya jelas mana yang harus diperbaiki. */
+        input.is-invalid,
+        select.is-invalid {
+            border: 2px solid #dc3545 !important;
+            background-color: #fff5f5 !important;
+        }
+
         /* Aturan print untuk menjaga background muncul saat dicetak */
         @media print {
             .background-custom {
@@ -204,7 +211,8 @@
                         <br>
 
                         <p class="mt-1 nomor_serti">No : <input type="text" name="no_sertifikat" id=""
-                                style="width: 250px !important;" value="{{ old('no_sertifikat') }}"></p>
+                                class="@error('no_sertifikat') is-invalid @enderror" style="width: 250px !important;"
+                                value="{{ old('no_sertifikat') }}"></p>
                         <p class="my-3 diberikan">Diberikan Kepada :</p>
                         <p>
                         <table class="sertifikat">
@@ -226,7 +234,8 @@
                             <tr>
                                 <td>Nomor Induk Siswa</td>
                                 <td> &nbsp;:&nbsp; </td>
-                                <td><input type="text" name="nis" id="" style="width: 150px !important;"
+                                <td><input type="text" name="nis" id=""
+                                        class="@error('nis') is-invalid @enderror" style="width: 150px !important;"
                                         value="{{ old('nis') }}">
                                 </td>
                             </tr>
@@ -234,6 +243,7 @@
                         </p>
                         <div class="telah">
                             <p>Telah Menyelesaikan Pendidikan Komputer Program <input type="text" name="program"
+                                    class="@error('program') is-invalid @enderror"
                                     id=""style="width: 300px !important;" value="{{ old('program', $program) }}">
                                 yang
                                 diselenggarakan oleh </p>
@@ -243,7 +253,8 @@
                                         value="{{ $data->tgl_mulai->format('Y-m-d') }}" style="width: 135px !important;"
                                         readonly>
                                 @else
-                                    <input type="date" name="tgl_mulai" id="" style=""
+                                    <input type="date" name="tgl_mulai" id=""
+                                        class="@error('tgl_mulai') is-invalid @enderror" style=""
                                         value="{{ old('tgl_mulai') }}">
                                 @endif
                                 sampai
@@ -253,6 +264,7 @@
                                         readonly>
                                 @else
                                     <input type="date" name="tgl_selesai" id=""
+                                        class="@error('tgl_selesai') is-invalid @enderror"
                                         value="{{ old('tgl_selesai') }}">
                                 @endif
                             </p>
@@ -320,8 +332,10 @@
                                             <tr>
                                                 <td>1.</td>
                                                 <td class="mapel"><input type="text" name="mapel1" id=""
+                                                        class="@error('mapel1') is-invalid @enderror"
                                                         value="{{ old('mapel1') }}"></td>
                                                 <td><input type="text" name="nilai1" id=""
+                                                        class="@error('nilai1') is-invalid @enderror"
                                                         value="{{ old('nilai1') }}"></td>
                                                 <td>Keterangan akan otomatis terisi</td>
                                             </tr>

@@ -191,6 +191,13 @@
             color: rgba(226, 232, 240, 0.72);
         }
 
+        /* Field yang gagal validasi tetap merah, termasuk saat fokus. */
+        .login-field .form-floating>.form-control.is-invalid,
+        .login-field .form-floating>.form-control.is-invalid:focus {
+            border-color: #f87171;
+            box-shadow: 0 0 0 0.22rem rgba(248, 113, 113, 0.18);
+        }
+
         .login-field .form-floating>.form-control:not(:placeholder-shown)~label,
         .login-field .form-floating>.form-control:focus~label {
             color: #cbd5e1;
@@ -342,21 +349,29 @@
                                             <div class="mb-3 login-field">
                                                 <div class="form-floating">
                                                     <span class="login-field-icon"><i class='bx bx-envelope'></i></span>
-                                                    <input type="email" class="form-control" id="email"
-                                                        placeholder="Email" name="email" value="{{ old('email') }}"
-                                                        autocomplete="username" required>
+                                                    <input type="email"
+                                                        class="form-control @error('email') is-invalid @enderror"
+                                                        id="email" placeholder="Email" name="email"
+                                                        value="{{ old('email') }}" autocomplete="username" required>
                                                     <label for="email">Email</label>
                                                 </div>
+                                                @error('email')
+                                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                                @enderror
                                             </div>
 
                                             <div class="mb-4 login-field">
                                                 <div class="form-floating">
                                                     <span class="login-field-icon"><i class='bx bx-lock-alt'></i></span>
-                                                    <input type="password" class="form-control" id="pw"
-                                                        placeholder="Password" name="password"
+                                                    <input type="password"
+                                                        class="form-control @error('password') is-invalid @enderror"
+                                                        id="pw" placeholder="Password" name="password"
                                                         autocomplete="current-password" required>
                                                     <label for="pw">Password</label>
                                                 </div>
+                                                @error('password')
+                                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                                @enderror
                                             </div>
 
                                             <div class="login-actions">
