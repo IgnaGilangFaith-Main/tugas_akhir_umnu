@@ -7,8 +7,15 @@ use Illuminate\Support\Facades\Log;
 abstract class Controller
 {
     /**
-     * Catat aksi sensitif (autentikasi, hapus permanen, ekspor PII) ke log
-     * agar dapat diaudit. Tanpa ini tidak ada jejak aktivitas admin.
+     * Mencatat aksi penting ke log: login/logout, hapus data permanen, dan
+     * ekspor data pribadi (nama, email, no. HP) ke Excel.
+     *
+     * Tujuannya agar ada bukti siapa melakukan apa dan kapan, kalau suatu
+     * saat perlu diperiksa. Aksi seperti ini tidak tercatat otomatis oleh
+     * Laravel, jadi harus dipanggil manual dari controller.
+     *
+     * Contoh: $this->audit('hapus-permanen-komputer', ['target_id' => $id]);
+     * Pelaku (user_id) dan IP perangkat ditambahkan otomatis.
      */
     protected function audit(string $aksi, array $konteks = []): void
     {

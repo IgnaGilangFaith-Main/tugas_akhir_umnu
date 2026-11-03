@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserStoreRequest;
+use App\Http\Requests\UserUpdateRequest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
 use Spatie\Permission\Models\Permission;
 
 class UserController extends Controller
@@ -95,28 +95,10 @@ class UserController extends Controller
     }
 
     // Mengupdate data user
-    public function update(Request $request, $id)
+    public function update(UserUpdateRequest $request, $id)
     {
         $user = User::findOrFail($id);
         Gate::authorize('edit', $user);
-
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users,email,'.$id,
-            'new_password' => ['nullable', Password::defaults(), 'same:new_password_confirmation', 'required_with:new_password_confirmation'],
-            'new_password_confirmation' => 'required_with:new_password',
-            'permission' => 'array',
-            'permission.*' => 'exists:permissions,name',
-        ], [
-            'name.required' => 'Nama wajib diisi!',
-            'email.required' => 'Email wajib diisi!',
-            'email.email' => 'Email harus berformat email!',
-            'email.unique' => 'Email sudah terdaftar, silahkan gunakan email lain!',
-            'new_password.required_with' => 'Password harus diisi!',
-            'new_password.same' => 'Password harus sama dengan Konfirmasi Password!',
-            'new_password_confirmation.required_with' => 'Konfirmasi Password harus diisi!',
-            'permission.*.exists' => 'Permission tidak dikenal!',
-        ]);
 
         $email_verified = $user->email_verified_at ? $user->email_verified_at : Carbon::now();
 
@@ -129,7 +111,7 @@ class UserController extends Controller
 
         $user->update($data);
 
-        // Hanya admin yang boleh mengubah permission, dan admin tidak boleh mengubah permission dirinya sendiri (anti self-lockout).
+        // Hanya admin yang boleh mengubah permission, dan admin tidak boleh mengubah permission dirinya sendiri.
         if ($request->user()->can('admin-user') && $request->user()->id !== $user->id) {
             $user->syncPermissions($request->permission ?? []);
             $this->audit('user-permission-diubah', [

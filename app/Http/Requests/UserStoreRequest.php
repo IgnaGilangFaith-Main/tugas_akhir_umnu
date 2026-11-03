@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
@@ -19,7 +18,7 @@ class UserStoreRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, mixed>
      */
     public function rules(): array
     {
@@ -42,6 +41,8 @@ class UserStoreRequest extends FormRequest
             'password.required_with' => 'Password harus diisi!',
             'password.same' => 'Password harus sama dengan Konfirmasi Password!',
             'password.min' => 'Password harus minimal :min karakter!',
+            'password.numbers' => 'Password harus mengandung angka!',
+            'password.letters' => 'Password harus mengandung huruf!',
             'password_confirmation.required_with' => 'Konfirmasi Password harus diisi!',
         ];
     }
