@@ -26,6 +26,8 @@ class DigitalMarketingController extends Controller
 
             return $dateObj->format('d/m/Y');
         } catch (Exception $e) {
+            report($e);
+
             return '-';
         }
     }
@@ -244,8 +246,13 @@ class DigitalMarketingController extends Controller
      */
     public function export(Request $request)
     {
-        $start_date = $request->tgl_awal;
-        $end_date = $request->tgl_akhir;
+        // Tanggal masuk ke nama berkas (header Content-Disposition).
+        $tanggal = $request->validate([
+            'tgl_awal' => 'required|date_format:Y-m-d',
+            'tgl_akhir' => 'required|date_format:Y-m-d',
+        ]);
+        $start_date = $tanggal['tgl_awal'];
+        $end_date = $tanggal['tgl_akhir'];
 
         /** Membuat query dasar untuk filter tanggal */
         $baseQuery = DigitalMarketing::orderBy('id', 'desc')

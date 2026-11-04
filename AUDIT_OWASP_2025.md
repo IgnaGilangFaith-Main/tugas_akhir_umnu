@@ -130,6 +130,8 @@ _**Status: diterapkan.** `Controller::newSpreadsheet()` memasang `StringValueBin
 
 _Rekomendasi:_ validasi sebagai `date` dan sanitasi nama berkas.
 
+_**Status: diterapkan (2026-11-04).** `export()` di 8 controller memvalidasi kedua tanggal dengan `required|date_format:Y-m-d`; hanya nilai tervalidasi yang masuk nama berkas._
+
 **Catatan positif:** tidak ada `{!! !!}` di seluruh view (Blade otomatis escape); seluruh query Eloquent terparameterisasi tanpa `DB::raw`, `whereRaw`, atau `orderByRaw`; tidak ada unggahan berkas, `eval`, `unserialize`, atau `exec`. Tidak ditemukan SQL injection, SSTI, command injection, maupun insecure deserialization.
 
 ### A06:2025 — Insecure Design (4)
@@ -178,7 +180,7 @@ Dependensi terkait integritas: aset CDN tanpa SRI (A03-1), aset vendored tanpa c
 
 _Rekomendasi:_ catat peristiwa autentikasi dan aksi destruktif beserta konteks (user, IP, target), lalu pasang alert untuk pola mencurigakan.
 
-_**Status: diterapkan.** `Controller::audit()` menulis `Log::info('audit: <aksi>', [user_id, ip, …])`. Event: `login-sukses`, `login-gagal`, `logout`, `user-dibuat`, `user-permission-diubah`, `user-diblokir`/`user-diunblokir`, `user-dihapus`, `restore-*`, `hapus-permanen-*`, `hapus-sertifikat-*`, `export-*`. Email pada `login-gagal` belum di-hash — catatan untuk revisi berikutnya. Alert/SIEM masih manual._
+_**Status: diterapkan.** `Controller::audit()` menulis `Log::info('audit: <aksi>', [user_id, ip, …])`. Event: `login-sukses`, `login-gagal`, `logout`, `user-dibuat`, `user-permission-diubah`, `user-diblokir`/`user-diunblokir`, `user-dihapus`, `restore-*`, `hapus-permanen-*`, `hapus-sertifikat-*`, `export-*`. Email pada `login-gagal` kini disimpan sebagai `email_hash` (HMAC-SHA256 dengan `APP_KEY`) — percobaan terhadap akun yang sama tetap bisa dikorelasikan tanpa PII di log (2026-11-04). Alert/SIEM masih manual._
 
 **A09-2 [Medium]** `LOG_CHANNEL=stack` + `LOG_STACK=single` + `LOG_LEVEL=debug` → satu berkas tanpa rotasi, level debug, tanpa pengiriman ke SIEM/monitoring.
 
@@ -188,6 +190,8 @@ _**Status: sebagian.** `LOG_STACK` kini `daily` (rotasi 14 hari). `LOG_LEVEL=deb
 
 **A10-1 [Medium]** `catch (Exception $e) { return '-'; }` pada `formatTanggal()` di 8 controller menelan kegagalan tanpa log maupun sinyal, sehingga data korup tersembunyi.
 
+_**Status: diterapkan (2026-11-04).** `report($e)` dipanggil sebelum `return '-'` — tampilan tetap aman, kegagalan tercatat di log._
+
 **A10-2 [Low]** `whereDate('created_at', '>=', null)` pada `filterData()`/`export()` bila parameter kosong. Form sudah `required` di HTML; **pemilik proyek memutuskan tidak difix**. Dilaporkan sebagai kelas A10 tanpa usulan perubahan.
 
 **A10-3 [Low]** `restoreData()` memanggil `->restore()` pada hasil query tanpa memastikan record ditemukan → no-op senyap sambil melaporkan "Restore Data Berhasil!".
@@ -195,6 +199,8 @@ _**Status: sebagian.** `LOG_STACK` kini `daily` (rotasi 14 hari). `LOG_LEVEL=deb
 _**Status: diterima.** Operasi kini meninggalkan jejak audit (`restore-*`), sehingga no-op dapat terdeteksi dari log. Perubahan `where('id')->restore()` menjadi `findOrFail()` tidak dilakukan karena menambah jalur 404 yang tidak diminta._
 
 **A10-4 [Low]** Hanya tersedia view error kustom 429 dan 503; blok `withExceptions` pada `bootstrap/app.php` kosong. Tidak ada halaman 403/404/419/500 kustom dan tidak ada penanganan `ModelNotFoundException` khusus. Diperberat oleh `APP_DEBUG=true` (A02-1) yang menampilkan detail internal pada setiap 5xx.
+
+_**Status: sebagian (diverifikasi 2026-11-04).** View 403, 404, 500 sudah ada. 419 belum; `withExceptions` masih kosong._
 
 ---
 
@@ -276,6 +282,9 @@ Catatan: tidak ada `package-lock.json` sehingga dependensi sisi JS tidak terkunc
 | A09-2  | `LOG_STACK=daily` (rotasi harian).                                                                                                                                                                                      |
 | A10-3  | `restoreData()` dan `forceDelete()` kini meninggalkan jejak audit; `findOrFail` sudah menjadi jalur utama.                                                                                                              |
 | A07-3  | `autocomplete="username"` / `"current-password"` pada form login.                                                                                                                                                       |
+| A05-3  | `export()` memvalidasi `tgl_awal`/`tgl_akhir` dengan `date_format:Y-m-d` (8 controller).                                                                                                                                |
+| A10-1  | `report($e)` di `formatTanggal()` (8 controller).                                                                                                                                                                       |
+| R-4    | `login-gagal` mencatat `email_hash` (HMAC-SHA256), bukan email mentah.                                                                                                                                                  |
 
 **Tidak diterapkan (keputusan pemilik proyek)**
 
@@ -288,6 +297,19 @@ Catatan: tidak ada `package-lock.json` sehingga dependensi sisi JS tidak terkunc
 | A03-1/A03-3     | SRI & provenance aset JS di luar cakupan.                      |
 | A06-3           | CAPTCHA butuh dependensi baru.                                 |
 | A07-2           | MFA adalah fitur, bukan perbaikan.                             |
+
+---
+
+## 8. Audit Ulang — 2026-11-04
+
+Metode: review statis ulang + `php artisan test` (77 lulus, 201 assertion) + `composer audit` (bersih) + cek skema MySQL lokal.
+
+| ID  | Sev | Temuan                                                                                                                                                                                    | Status                                                  |
+| --- | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| R-1 | —   | Rule `unique` pada `no_sertifikat` dihapus (commit `43a4841`).                                                                                                                            | **Bukan temuan** — keputusan pemilik: nomor boleh sama. |
+| R-2 | Med | `TODO.md` mengklaim migrasi index/unique, kolom `pendaftaran_id`, dan `safeCell()` sudah ada; tidak ditemukan di kode maupun skema DB.                                                    | **Diperbaiki** — `TODO.md` diselaraskan.                |
+| R-3 | Low | Boxicons dari `unpkg` tanpa SRI di 5 view error. Diverifikasi: hanya CSS ikon, view tanpa form/input/token, CORS `*` tersedia. Dampak kompromi CDN terbatas pada tampilan halaman statis. | **Tidak diterapkan** — tetap bagian A03-1.              |
+| R-4 | Low | Log `login-gagal` mencatat email mentah.                                                                                                                                                  | **Diperbaiki** — `email_hash`.                          |
 
 ---
 

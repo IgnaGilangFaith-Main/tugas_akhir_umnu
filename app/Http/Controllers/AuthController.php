@@ -32,7 +32,9 @@ class AuthController extends Controller
 
             return redirect()->intended('/dashboard');
         } else {
-            $this->audit('login-gagal', ['email' => $credentials['email']]);
+            // Email disimpan dalam bentuk hash (bukan teks asli) agar log tidak berisi data pribadi
+            // pengguna, tetapi percobaan login gagal ke akun yang sama tetap bisa dilacak karena hash-nya sama.
+            $this->audit('login-gagal', ['email_hash' => hash_hmac('sha256', strtolower($credentials['email']), config('app.key'))]);
             sweetalert()->error('Login Gagal! Email atau Password Salah!');
 
             return redirect('/login')->withInput();

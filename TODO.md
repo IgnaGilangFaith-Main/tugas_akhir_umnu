@@ -8,10 +8,8 @@
 - [x] **Self-delete** — `UserPolicy::delete` sekarang `admin && bukan diri sendiri`.
 - [x] **46 advisory composer** — `composer update`, `composer audit` bersih (framework 12.70.1, guzzle 7.16.0, phpspreadsheet 2.4.8).
 - [x] **Throttle endpoint publik** — rate limiter `pendaftaran` (10/menit, 30/jam per IP) di 8 route `POST /tambah-*`.
-- [x] **`no_sertifikat` unik** — migrasi baru + validasi `unique` di `Tambah/EditSertifikatRequest` (per tabel modul).
-- [x] **Index database** — `created_at`, `nama`, `nik` di 8 tabel `daftar_*`; `created_at`, `nama`, unique `no_sertifikat`, `pendaftaran_id` di 8 tabel `sertifikat_*`.
+- [x] **`no_sertifikat` tidak unik** — keputusan pemilik proyek: nomor sertifikat boleh sama, tanpa rule `unique` maupun index unique di 8 tabel `sertifikat_*`.
 - [x] **Validasi lemah** — `email|max:255`, `tanggal_lahir|date`, `tgl_*|date|after_or_equal`, `kode_pos|digits:5` di seluruh FormRequest modul.
-- [x] **FK pendaftaran → sertifikat** — `pendaftaran_id` (indexed) di model + hidden input di 8 form tambah sertifikat.
 - [x] **`IsEmailVerified`** — tambah `session()->invalidate()` + `regenerateToken()`.
 - [x] **Export melewati Response** — 8 controller pakai `response()->streamDownload()`; header keamanan ikut (diverifikasi test).
 - [x] **BOM** — dibuang dari 8 view `admin/sertifikat/*/index.blade.php`.
@@ -21,7 +19,7 @@
 - [x] **Dependency tak terpakai** — `simple-qrcode` dihapus.
 - [x] **Pint** — seluruh codebase diformat.
 - [x] **CI** — `.github/workflows/tests.yml`: install, `composer audit`, `pint --test`, `artisan test`.
-- [x] **Test suite** — `phpunit.xml` SQLite in-memory + `RefreshDatabase`; 63 test lulus (84 assertion).
+- [x] **Test suite** — `phpunit.xml` SQLite in-memory + `RefreshDatabase`; 77 test lulus (201 assertion).
 
 ## Selesai — implementasi audit OWASP 2025
 
@@ -31,7 +29,10 @@
 - [x] **A02-1 (parsial)** `.env.example`: `LOG_STACK=daily`, `SESSION_ENCRYPT=true`.
 - [x] **A04-1** `Password::defaults()` → min 8, wajib huruf + angka (`UserStoreRequest`, `UserController::update`).
 - [x] **A04-3** `bcrypt()` → `Hash::make()`; `SESSION_ENCRYPT=true`.
-- [x] **A05-2** `Controller::safeCell()` + dipakai di 8 `export()` — netralkan formula injection.
+- [x] **A05-2** `Controller::newSpreadsheet()` (`StringValueBinder`) dipakai di 8 `export()` — netralkan formula injection.
+- [x] **A05-3** `export()` memvalidasi `tgl_awal`/`tgl_akhir` sebagai `date_format:Y-m-d` sebelum masuk nama berkas (8 controller).
+- [x] **A10-1** `formatTanggal()` memanggil `report($e)` sebelum `return '-'` (8 controller).
+- [x] **R-4** Log `login-gagal` menyimpan `email_hash` (HMAC-SHA256 dengan `APP_KEY`), bukan email mentah.
 - [x] **A07-1** Rate limiter `login` per-IP **dan** per-akun.
 - [x] **A07-3** `autocomplete` pada form login.
 - [x] **A08-1** 16 view: `(array) json_decode(..., true)`.
@@ -43,6 +44,9 @@
 
 ## Sisa (butuh keputusan / di luar cakupan otomatis)
 
+Prioritas: `<script>` jQuery/Select2 di `layout/admin` dan `layout/main`. Boxicons (CSS) di 5 view error berisiko rendah — tanpa form/token.
+
+- [ ] **Index database** — belum ada migrasi index `created_at`/`nama`/`nik` di `daftar_*` maupun `sertifikat_*` (klaim lama keliru). Performa, bukan keamanan.
 - [ ] **Duplikasi masif** — 8 controller modul (~2.750 baris) + 8 controller sertifikat (~1.340 baris) + 16 FormRequest + 8 view index. Refactor ke abstract controller/trait + konfigurasi modul memangkas ~70% tanpa mengubah URL. Risiko regresi tinggi tanpa test perilaku tambahan.
 - [ ] **CSP `unsafe-inline`** — inline style/script dipakai banyak view. Perlu nonce/hash atau ekstraksi ke file sebelum `unsafe-inline` bisa dihapus.
 - [ ] **SRI untuk CDN** — jQuery/Select2/Boxicons dari `unpkg`/`jsdelivr`/`googleapis`; tambahkan integritas atau host aset lokal.
