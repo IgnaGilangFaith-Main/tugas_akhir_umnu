@@ -24,13 +24,13 @@ class SiswaTest extends TestCase
 
     public function test_siswa_bisa_daftar_dan_profil_langsung_terverifikasi(): void
     {
-        $this->post('/siswa/daftar', $this->dataSiswa())->assertRedirect('/siswa/riwayat');
+        $this->post('/siswa/daftar', $this->dataSiswa())->assertRedirect('/siswa/profil');
 
         $this->assertAuthenticatedAs(Siswa::whereEmail('siswa@example.com')->first(), 'siswa');
         $this->assertDatabaseHas('siswas', [
             'email' => 'siswa@example.com', 'nik' => '1234567890123456',
-            'email_verified_at' => now()->toDateTimeString(),
         ]);
+        $this->assertNotNull(Siswa::whereEmail('siswa@example.com')->first()->email_verified_at);
         $this->assertTrue(Hash::check('password123', Siswa::whereEmail('siswa@example.com')->first()->password));
     }
 

@@ -18,8 +18,9 @@
                             {{ $field === 'tanggal_lahir' ? $user->$field?->format('d-m-Y') : ($user->$field ?: '—') }}</dd>
                     @endforeach
                 </dl>
-                <div class="registration-actions"><a class="btn btn-primary" href="{{ url('/siswa/profil/edit') }}">Edit
-                        Profil</a><a class="btn btn-outline-secondary" href="{{ url('/siswa/riwayat') }}">Riwayat Kursus</a>
+                <div class="registration-actions"><a class="btn btn-warning" href="{{ url('/siswa/profil/edit') }}">Edit
+                        Profil</a><a class="btn btn-primary" href="{{ url('/siswa/riwayat') }}">Riwayat
+                        Kursus</a><a class="btn btn-success" href="{{ url('/') }}">Daftar Kursus</a>
                 </div>
             </div>
         </div>

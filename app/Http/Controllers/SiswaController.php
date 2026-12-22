@@ -41,7 +41,9 @@ class SiswaController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/siswa/riwayat');
+        sweetalert()->info('Selamat datang '.Siswa::get()->first()->name.'!');
+
+        return redirect()->intended('/siswa/profil');
     }
 
     public function logout(Request $request)
@@ -49,6 +51,8 @@ class SiswaController extends Controller
         $this->guard()->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        sweetalert()->success('Berhasil logout!');
 
         return redirect('/siswa/login');
     }
@@ -88,7 +92,9 @@ class SiswaController extends Controller
         $this->guard()->login($siswa);
         $request->session()->regenerate();
 
-        return redirect('/siswa/riwayat');
+        sweetalert()->success('Pendaftaran Berhasil!! Akun berhasil dibuat. Silakan cek profil Anda.');
+
+        return redirect('/siswa/profil');
     }
 
     public function edit()
@@ -124,7 +130,9 @@ class SiswaController extends Controller
         ]);
         $user->update($data);
 
-        return back()->with('success', 'Profil berhasil diperbarui.');
+        sweetalert()->success('Profil berhasil diperbarui!.');
+
+        return redirect('/siswa/profil');
     }
 
     public function riwayat()
