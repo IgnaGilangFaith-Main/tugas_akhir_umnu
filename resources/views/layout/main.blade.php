@@ -160,6 +160,228 @@
         }
     </style>
     @stack('css')
+    <style>
+        :root {
+            --neo-paper: #eee9dc;
+            --neo-ink: #292824;
+            --neo-yellow: #e7cf83;
+            --neo-coral: #d98a78;
+            --neo-mint: #b9d2bd;
+            --neo-surface: #f8f5ed;
+        }
+
+        body {
+            color: var(--neo-ink);
+            background-color: var(--neo-paper);
+            background-image: radial-gradient(#171717 0.7px, transparent 0.7px);
+            background-size: 18px 18px;
+        }
+
+        .navbar,
+        footer {
+            color: var(--neo-ink) !important;
+            background: #e9e3d5 !important;
+            border-color: var(--neo-ink) !important;
+            box-shadow: 0 4px 0 rgba(41, 40, 36, 0.75);
+        }
+
+        .navbar {
+            border-bottom: 3px solid var(--neo-ink);
+        }
+
+        .navbar .nav-link,
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        footer .text-white {
+            color: var(--neo-ink) !important;
+        }
+
+        .navbar .nav-link {
+            display: inline-flex;
+            width: 150px;
+            flex: 0 0 150px;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 0.85rem !important;
+            color: var(--neo-ink) !important;
+            background: var(--neo-surface);
+            border: 2px solid var(--neo-ink);
+            border-radius: 0 !important;
+            box-shadow: 3px 3px 0 var(--neo-ink);
+            font-weight: 800;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus-visible {
+            color: var(--neo-ink) !important;
+            background: var(--neo-yellow);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--neo-ink);
+        }
+
+        footer.bg-dark {
+            color: var(--neo-paper) !important;
+            background: #34332f !important;
+            border-color: #34332f !important;
+            box-shadow: none;
+        }
+
+        footer.bg-dark .text-white { color: var(--neo-paper) !important; }
+
+        .content-shell {
+            padding-top: 2.5rem !important;
+            padding-bottom: 2.5rem !important;
+        }
+
+        .registration-card,
+        .content-shell .info-card,
+        .content-shell .course-card,
+        .content-shell .welcome-panel,
+        .content-shell .table-responsive,
+        .content-shell .card:not(.registration-card) {
+            color: var(--neo-ink);
+            border: 3px solid var(--neo-ink) !important;
+            border-radius: 0 !important;
+            box-shadow: 7px 7px 0 var(--neo-ink) !important;
+        }
+
+        .registration-card,
+        .content-shell .info-card,
+        .content-shell .course-card,
+        .content-shell .table-responsive,
+        .content-shell .card:not(.registration-card) {
+            background: #fffdf5 !important;
+        }
+
+        .registration-header {
+            background: var(--neo-yellow) !important;
+            border-bottom: 3px solid var(--neo-ink) !important;
+        }
+
+        .registration-header h3,
+        .registration-section-title,
+        .content-shell .info-card h3,
+        .content-shell .section-heading,
+        .content-shell .course-title {
+            color: var(--neo-ink) !important;
+            font-weight: 900;
+        }
+
+        .content-shell .welcome-panel {
+            background: var(--neo-coral) !important;
+        }
+
+        .content-shell .welcome-panel p {
+            color: var(--neo-ink) !important;
+        }
+
+        .content-shell .info-card i {
+            color: var(--neo-ink);
+            background: var(--neo-mint);
+            border: 2px solid var(--neo-ink);
+            border-radius: 0;
+        }
+
+        .content-shell .course-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--neo-ink) !important;
+            box-shadow: 10px 10px 0 var(--neo-ink) !important;
+        }
+
+        .content-shell .course-tag {
+            color: var(--neo-ink);
+            background: var(--neo-yellow);
+            border: 2px solid var(--neo-ink);
+            border-radius: 0;
+        }
+
+        .registration-form .form-label {
+            color: var(--neo-ink);
+            font-weight: 800;
+        }
+
+        .registration-form .form-control,
+        .registration-form .form-select,
+        .registration-card .form-control,
+        .registration-card .form-select,
+        .registration-card .input-group-text {
+            min-height: 44px;
+            color: var(--neo-ink);
+            background-color: #fffdf5;
+            border: 2px solid var(--neo-ink) !important;
+            border-radius: 0 !important;
+            box-shadow: 3px 3px 0 var(--neo-ink);
+        }
+
+        .registration-form .form-control:focus,
+        .registration-form .form-select:focus,
+        .registration-card .form-control:focus,
+        .registration-card .form-select:focus {
+            border-color: var(--neo-ink) !important;
+            box-shadow: 4px 4px 0 var(--neo-ink) !important;
+        }
+
+        .registration-form .form-control.is-invalid,
+        .registration-form .form-select.is-invalid,
+        .registration-form .form-control.is-invalid:focus,
+        .registration-form .form-select.is-invalid:focus,
+        .registration-card .form-control.is-invalid,
+        .registration-card .form-select.is-invalid {
+            border-color: #dc3545 !important;
+            box-shadow: 3px 3px 0 #dc3545 !important;
+        }
+
+        .content-shell .btn,
+        .registration-actions .btn {
+            min-height: 42px;
+            padding: 0.6rem 1rem;
+            color: var(--neo-ink);
+            background: var(--neo-yellow);
+            border: 2px solid var(--neo-ink) !important;
+            border-radius: 0 !important;
+            box-shadow: 3px 3px 0 var(--neo-ink);
+            font-weight: 800;
+            transition: transform 120ms ease, box-shadow 120ms ease;
+        }
+
+        .content-shell .btn:hover,
+        .content-shell .btn:focus-visible,
+        .registration-actions .btn:hover,
+        .registration-actions .btn:focus-visible {
+            color: var(--neo-ink);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--neo-ink);
+        }
+
+        .content-shell .btn-success { background: var(--neo-mint); }
+        .content-shell .btn-danger { background: var(--neo-coral); }
+        .content-shell .btn-secondary,
+        .content-shell .btn-outline-secondary,
+        .content-shell .btn-outline-primary { background: #fffdf5; }
+
+        .content-shell .table {
+            --bs-table-bg: #fffdf5;
+            --bs-table-striped-bg: #f7f0dc;
+            color: var(--neo-ink);
+            border-color: var(--neo-ink);
+        }
+
+        .content-shell .alert {
+            border: 2px solid var(--neo-ink);
+            border-radius: 0;
+            box-shadow: 3px 3px 0 var(--neo-ink);
+        }
+
+        @media (max-width: 768px) {
+            .content-shell .info-grid { grid-template-columns: 1fr; }
+            .content-shell .welcome-panel { padding: 28px 22px; }
+            .navbar .navbar-brand img { width: 150px; }
+        }
+    </style>
 </head>
 
 <body>
@@ -169,7 +391,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <a href="/" class="">
-                        <img src="{{ asset('asset/img/elmuna2.webp') }}" alt="Logo" width="40%">
+                        <img src="{{ asset('asset/img/elmuna.webp') }}" alt="Logo Elmuna" width="40%">
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"

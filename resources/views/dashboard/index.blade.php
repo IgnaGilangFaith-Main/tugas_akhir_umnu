@@ -12,17 +12,6 @@
             box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
         }
 
-        .welcome-panel::after {
-            content: '';
-            position: absolute;
-            width: 260px;
-            height: 260px;
-            right: -70px;
-            top: -90px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
         .welcome-panel h1 {
             position: relative;
             z-index: 1;
@@ -287,7 +276,7 @@
         </div>
         <div class="info-card">
             <i class="bx bx-history"></i>
-            <h3>Pantau Riwayat</h3>
+            <h3>Lihat Riwayat Kursus</h3>
             <p>Cek kembali kursus yang sudah Anda daftarkan melalui halaman riwayat.</p>
         </div>
     </div>
