@@ -67,7 +67,7 @@ class PemrogramanController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.pemrograman');
+        return view('pendaftaran.pemrograman', ['profil' => auth('siswa')->user()]);
     }
 
     /**

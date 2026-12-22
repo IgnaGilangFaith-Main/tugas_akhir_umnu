@@ -4,8 +4,10 @@ use App\Http\Controllers\BahasaInggrisController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== BAHASA INGGRIS ====================
-Route::get('/daftar_bahasa_inggris', [BahasaInggrisController::class, 'create']);
-Route::post('/tambah-bahasa_inggris', [BahasaInggrisController::class, 'store'])->middleware('throttle:pendaftaran');
+Route::middleware(['siswa.auth', 'verified', 'blocked'])->group(function () {
+    Route::get('/daftar_bahasa_inggris', [BahasaInggrisController::class, 'create']);
+    Route::post('/tambah-bahasa_inggris', [BahasaInggrisController::class, 'store'])->middleware('throttle:pendaftaran');
+});
 
 Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama

@@ -67,7 +67,7 @@ class DesainGrafisController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.desain_grafis');
+        return view('pendaftaran.desain_grafis', ['profil' => auth('siswa')->user()]);
     }
 
     /**

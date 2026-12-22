@@ -16,13 +16,14 @@ class IsEmailVerified
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user() && Auth::user()->email_verified_at === null) {
-            Auth::logout();
+        $guard = ($request->is('siswa/*') || ! auth()->check()) ? 'siswa' : 'web';
+        if (Auth::guard($guard)->user() && Auth::guard($guard)->user()->email_verified_at === null) {
+            Auth::guard($guard)->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             sweetalert()->warning('Silahkan Verifikasi email terlebih dahulu! Atau hubungi Admin!');
 
-            return redirect('login');
+            return redirect($guard === 'siswa' ? '/siswa/login' : '/login');
         }
 
         return $next($request);

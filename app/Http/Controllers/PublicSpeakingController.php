@@ -67,7 +67,7 @@ class PublicSpeakingController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.public_speaking');
+        return view('pendaftaran.public_speaking', ['profil' => auth('siswa')->user()]);
     }
 
     /**

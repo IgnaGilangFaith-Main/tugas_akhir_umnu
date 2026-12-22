@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\BahasaInggris;
 use App\Models\SertifikatBahasaInggris;
+use App\Models\Siswa;
 use App\Models\User;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
@@ -20,11 +21,26 @@ class SemuaFormErrorStyleTest extends TestCase
 {
     private function admin(): User
     {
-        Permission::firstOrCreate(['name' => 'admin-user']);
+        $permission = Permission::firstOrCreate(['name' => 'admin-user', 'guard_name' => 'web']);
         $user = User::factory()->create(['email_verified_at' => now()]);
-        $user->givePermissionTo('admin-user');
+        $user->givePermissionTo($permission);
 
         return $user;
+    }
+
+    private function siswa(): Siswa
+    {
+        static $number = 0;
+        $number++;
+
+        return Siswa::create([
+            'name' => 'Siswa', 'email' => "siswa{$number}@example.com", 'password' => bcrypt('password123'),
+            'email_verified_at' => now(), 'nik' => str_pad((string) $number, 16, '0', STR_PAD_LEFT),
+            'tempat_lahir' => 'Kebumen', 'tanggal_lahir' => '2000-01-15', 'jk' => 'Laki-laki',
+            'alamat' => 'Alamat', 'kecamatan' => 'Kebumen', 'kabupaten' => 'Kebumen', 'kode_pos' => '54311',
+            'agama' => 'Islam', 'status' => 'Bekerja', 'nama_ibu' => 'Ibu', 'nama_ayah' => 'Ayah',
+            'telepon' => '628123456789',
+        ]);
     }
 
     private function peserta(): BahasaInggris
@@ -70,7 +86,7 @@ class SemuaFormErrorStyleTest extends TestCase
 
     public function test_form_pendaftaran_publik_memerah_kan_field(): void
     {
-        $this->from('/daftar_bahasa_inggris')
+        $this->actingAs($this->siswa(), 'siswa')->from('/daftar_bahasa_inggris')
             ->post('/tambah-bahasa_inggris', [])
             ->assertSessionHasErrors([
                 'nik', 'nama', 'tempat_lahir', 'tanggal_lahir', 'jk', 'alamat',
@@ -78,7 +94,7 @@ class SemuaFormErrorStyleTest extends TestCase
                 'nama_ibu', 'nama_ayah', 'telepon', 'email', 'paket',
             ]);
 
-        $html = $this->get('/daftar_bahasa_inggris')->assertOk()->getContent();
+        $html = $this->actingAs($this->siswa(), 'siswa')->get('/daftar_bahasa_inggris')->assertOk()->getContent();
 
         $this->assertStringContainsString('is-invalid', $html);
         $this->assertStringContainsString('invalid-feedback', $html);
@@ -179,7 +195,7 @@ class SemuaFormErrorStyleTest extends TestCase
     {
         // Form pendaftaran: layout.main punya aturan form-control:focus hijau (teal),
         // jadi harus ada override .is-invalid agar border tetap merah saat fokus.
-        $pendaftaran = $this->get('/daftar_bahasa_inggris')->assertOk()->getContent();
+        $pendaftaran = $this->actingAs($this->siswa(), 'siswa')->get('/daftar_bahasa_inggris')->assertOk()->getContent();
         $this->assertStringContainsString('.registration-form .form-control.is-invalid:focus', $pendaftaran);
 
         // Form admin: layout.admin punya aturan serupa.
@@ -209,7 +225,7 @@ class SemuaFormErrorStyleTest extends TestCase
         ];
 
         // Huruf di kolom angka → ditolak.
-        $this->from('/daftar_bahasa_inggris')
+        $this->actingAs($this->siswa(), 'siswa')->from('/daftar_bahasa_inggris')
             ->post('/tambah-bahasa_inggris', $base + [
                 'nik' => 'ABCDEFGHIJKLMNOP',
                 'nisn' => 'NISN123',
@@ -219,7 +235,7 @@ class SemuaFormErrorStyleTest extends TestCase
             ->assertSessionHasErrors(['nik', 'nisn', 'kode_pos', 'telepon']);
 
         // Angka semua → lolos.
-        $this->from('/daftar_bahasa_inggris')
+        $this->actingAs($this->siswa(), 'siswa')->from('/daftar_bahasa_inggris')
             ->post('/tambah-bahasa_inggris', $base + [
                 'nik' => '1234567890123456',
                 'nisn' => '1234567890',
@@ -229,7 +245,7 @@ class SemuaFormErrorStyleTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // NISN kosong tetap boleh (nullable).
-        $this->from('/daftar_bahasa_inggris')
+        $this->actingAs($this->siswa(), 'siswa')->from('/daftar_bahasa_inggris')
             ->post('/tambah-bahasa_inggris', $base + [
                 'nik' => '1234567890123457',
                 'nisn' => '',
@@ -241,7 +257,7 @@ class SemuaFormErrorStyleTest extends TestCase
 
     public function test_pesan_error_angka_berbahasa_indonesia(): void
     {
-        $this->from('/daftar_bahasa_inggris')
+        $this->actingAs($this->siswa(), 'siswa')->from('/daftar_bahasa_inggris')
             ->post('/tambah-bahasa_inggris', [
                 'nik' => 'bukan-angka',
                 'kode_pos' => 'abc',
@@ -258,7 +274,7 @@ class SemuaFormErrorStyleTest extends TestCase
 
     public function test_label_field_wajib_punya_bintang_merah(): void
     {
-        $pendaftaran = $this->get('/daftar_bahasa_inggris')->assertOk()->getContent();
+        $pendaftaran = $this->actingAs($this->siswa(), 'siswa')->get('/daftar_bahasa_inggris')->assertOk()->getContent();
 
         // 16 field wajib → 16 bintang.
         $this->assertSame(16, substr_count($pendaftaran, 'aria-hidden="true">*</span>'));

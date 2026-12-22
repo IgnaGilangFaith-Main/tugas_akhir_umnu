@@ -4,6 +4,7 @@ use App\Http\Middleware\ContentSecurityPolicy;
 use App\Http\Middleware\IsBlockedUser;
 use App\Http\Middleware\IsEmailVerified;
 use App\Http\Middleware\IsLoggedIn;
+use App\Http\Middleware\IsLoggedInSiswa;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'auth' => IsLoggedIn::class,
+            'siswa.auth' => IsLoggedInSiswa::class,
             'verified' => IsEmailVerified::class,
             'blocked' => IsBlockedUser::class,
             'permission' => PermissionMiddleware::class,

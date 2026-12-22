@@ -66,7 +66,7 @@ class DigitalMarketingController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.digital_marketing');
+        return view('pendaftaran.digital_marketing', ['profil' => auth('siswa')->user()]);
     }
 
     /**

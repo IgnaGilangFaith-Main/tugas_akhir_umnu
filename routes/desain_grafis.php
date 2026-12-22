@@ -4,8 +4,10 @@ use App\Http\Controllers\DesainGrafisController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== DESAIN GRAFIS ====================
-Route::get('/daftar_desain_grafis', [DesainGrafisController::class, 'create']);
-Route::post('/tambah-desain_grafis', [DesainGrafisController::class, 'store'])->middleware('throttle:pendaftaran');
+Route::middleware(['siswa.auth', 'verified', 'blocked'])->group(function () {
+    Route::get('/daftar_desain_grafis', [DesainGrafisController::class, 'create']);
+    Route::post('/tambah-desain_grafis', [DesainGrafisController::class, 'store'])->middleware('throttle:pendaftaran');
+});
 
 Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama

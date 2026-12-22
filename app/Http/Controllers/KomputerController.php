@@ -67,7 +67,7 @@ class KomputerController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.komputer');
+        return view('pendaftaran.komputer', ['profil' => auth('siswa')->user()]);
     }
 
     /**

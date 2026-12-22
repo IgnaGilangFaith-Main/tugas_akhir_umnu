@@ -67,7 +67,7 @@ class VideoFotoController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.video_editing_fotografi');
+        return view('pendaftaran.video_editing_fotografi', ['profil' => auth('siswa')->user()]);
     }
 
     // Menyimpan data pendaftaran baru

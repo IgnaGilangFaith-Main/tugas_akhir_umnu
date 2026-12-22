@@ -62,8 +62,11 @@
 
                 <div class="mb-3">
                     <label for="new_password" class="form-label">Password Baru</label>
-                    <input type="password" class="form-control @error('new_password') is-invalid @enderror" value=""
-                        name="new_password" id="new_password">
+                    <div class="input-group"><input type="password"
+                            class="form-control @error('new_password') is-invalid @enderror" value=""
+                            name="new_password" id="new_password"><button type="button" class="btn btn-outline-secondary"
+                            data-password-toggle="new_password" aria-label="Tampilkan password" aria-pressed="false"><i
+                                class="bx bx-show" aria-hidden="true"></i></button></div>
                     @error('new_password')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -71,8 +74,12 @@
 
                 <div class="mb-3">
                     <label for="new_password_confirmation" class="form-label">Konfirmasi Password Baru</label>
-                    <input type="password" class="form-control @error('new_password_confirmation') is-invalid @enderror"
-                        name="new_password_confirmation" id="new_password_confirmation">
+                    <div class="input-group"><input type="password"
+                            class="form-control @error('new_password_confirmation') is-invalid @enderror"
+                            name="new_password_confirmation" id="new_password_confirmation"><button type="button"
+                            class="btn btn-outline-secondary" data-password-toggle="new_password_confirmation"
+                            aria-label="Tampilkan password" aria-pressed="false"><i class="bx bx-show"
+                                aria-hidden="true"></i></button></div>
                     @error('new_password_confirmation')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

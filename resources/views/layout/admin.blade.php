@@ -595,7 +595,7 @@
                         <a href="{{ url('/') }}"
                             class="nav-link {{ request()->path() === '/' ? 'active' : '' }}">
                             <div class="sb-nav-link-icon"><i class='bx bxs-home'></i></div>
-                            Halaman Awal
+                            Daftar Kursus
                         </a>
                         <form action="{{ url('/logout') }}" method="POST" class="d-inline">
                             @csrf

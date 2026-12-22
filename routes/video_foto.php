@@ -4,8 +4,10 @@ use App\Http\Controllers\VideoFotoController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== VIDEO EDITING & FOTOGRAFI ====================
-Route::get('/daftar_video_editing_fotografi', [VideoFotoController::class, 'create']);
-Route::post('/tambah-video_editing_fotografi', [VideoFotoController::class, 'store'])->middleware('throttle:pendaftaran');
+Route::middleware(['siswa.auth', 'verified', 'blocked'])->group(function () {
+    Route::get('/daftar_video_editing_fotografi', [VideoFotoController::class, 'create']);
+    Route::post('/tambah-video_editing_fotografi', [VideoFotoController::class, 'store'])->middleware('throttle:pendaftaran');
+});
 
 Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama

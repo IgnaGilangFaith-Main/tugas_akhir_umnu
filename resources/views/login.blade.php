@@ -344,7 +344,7 @@
                                             </div>
                                         @endif
 
-                                        <form action="" method="POST" class="login-form">
+                                        <form action="{{ url('/login') }}" method="POST" class="login-form">
                                             @csrf
                                             <div class="mb-3 login-field">
                                                 <div class="form-floating">
@@ -383,6 +383,11 @@
                                                 </button>
                                             </div>
                                         </form>
+
+                                        <div class="text-center mt-3">
+                                            Login siswa? <a href="{{ route('siswa.login') }}">Masuk di sini</a> ·
+                                            <a href="{{ route('siswa.daftar') }}">Daftar akun siswa</a>
+                                        </div>
 
                                         <div class="login-footer-note">
                                             Pastikan data login Anda benar. Jika lupa akses, hubungi pengelola sistem.

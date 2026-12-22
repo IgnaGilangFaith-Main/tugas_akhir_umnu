@@ -178,17 +178,42 @@
                     </button>
                 </div>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="{{ url('/') }}">Home</a>
-                        </li>
-                        <li class="nav-item">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 flex-lg-row align-items-lg-center gap-lg-2">
+                        @if (auth('siswa')->check())
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url('/siswa/profil') }}">Profil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url('/') }}">Daftar Kursus</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url('/siswa/riwayat') }}">Riwayat Kursus</a>
+                            </li>
+                            <li class="nav-item">
+                                <form method="POST" action="{{ url('/siswa/logout') }}" class="d-inline">@csrf
+                                    <button class="nav-link btn btn-link" type="submit">Logout</button>
+                                </form>
+                            </li>
+                        @else
                             @if (auth()->check())
-                                <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url('/') }}">Daftar Kursus</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
+                                </li>
                             @else
-                                <a class="nav-link" href="{{ url('/login') }}">Login</a>
+                                <li class="nav-item">
+                                    <a class="nav-link" aria-current="page" href="{{ url('/') }}">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('siswa.login') }}">Login Siswa</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url('/login') }}">Login Admin</a>
+                                </li>
                             @endif
-                        </li>
+                        @endif
                     </ul>
                 </div>
             </div>
@@ -212,6 +237,18 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="{{ url('/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.passwordToggle);
+                const visible = input.type === 'password';
+                input.type = visible ? 'text' : 'password';
+                button.setAttribute('aria-pressed', String(visible));
+                button.setAttribute('aria-label', visible ? 'Sembunyikan password' : 'Tampilkan password');
+                button.querySelector('i').className = visible ? 'bx bx-hide' : 'bx bx-show';
+            });
+        });
+    </script>
     @stack('js')
 </body>
 

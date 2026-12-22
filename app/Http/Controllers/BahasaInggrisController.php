@@ -66,7 +66,7 @@ class BahasaInggrisController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.bahasa_inggris');
+        return view('pendaftaran.bahasa_inggris', ['profil' => auth('siswa')->user()]);
     }
 
     /**

@@ -4,8 +4,10 @@ use App\Http\Controllers\MengemudiController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== MENGEMUDI ====================
-Route::get('/daftar_mengemudi', [MengemudiController::class, 'create']);
-Route::post('/tambah-mengemudi', [MengemudiController::class, 'store'])->middleware('throttle:pendaftaran');
+Route::middleware(['siswa.auth', 'verified', 'blocked'])->group(function () {
+    Route::get('/daftar_mengemudi', [MengemudiController::class, 'create']);
+    Route::post('/tambah-mengemudi', [MengemudiController::class, 'store'])->middleware('throttle:pendaftaran');
+});
 
 Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama

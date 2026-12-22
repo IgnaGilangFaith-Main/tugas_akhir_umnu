@@ -60,8 +60,11 @@
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control @error('password') is-invalid @enderror" name="password"
-                        id="password" required>
+                    <div class="input-group"><input type="password"
+                            class="form-control @error('password') is-invalid @enderror" name="password" id="password"
+                            required><button type="button" class="btn btn-outline-secondary"
+                            data-password-toggle="password" aria-label="Tampilkan password" aria-pressed="false"><i
+                                class="bx bx-show" aria-hidden="true"></i></button></div>
                     @error('password')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -69,8 +72,12 @@
 
                 <div class="mb-3">
                     <label for="password_confirmation" class="form-label">Konfirmasi Password</label>
-                    <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror"
-                        name="password_confirmation" id="password_confirmation" required>
+                    <div class="input-group"><input type="password"
+                            class="form-control @error('password_confirmation') is-invalid @enderror"
+                            name="password_confirmation" id="password_confirmation" required><button type="button"
+                            class="btn btn-outline-secondary" data-password-toggle="password_confirmation"
+                            aria-label="Tampilkan password" aria-pressed="false"><i class="bx bx-show"
+                                aria-hidden="true"></i></button></div>
                     @error('password_confirmation')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

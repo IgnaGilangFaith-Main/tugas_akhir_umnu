@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Models\Siswa;
 
 return [
 
@@ -42,6 +43,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'siswa' => [
+            'driver' => 'session',
+            'provider' => 'siswas',
+        ],
     ],
 
     /*
@@ -65,6 +70,10 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+        'siswas' => [
+            'driver' => 'eloquent',
+            'model' => Siswa::class,
         ],
 
         // 'users' => [

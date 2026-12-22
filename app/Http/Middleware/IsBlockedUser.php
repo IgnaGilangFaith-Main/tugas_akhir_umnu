@@ -16,15 +16,16 @@ class IsBlockedUser
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && Auth::user()->blocked_at !== null) {
-            Auth::logout();
+        $guard = ($request->is('siswa/*') || ! auth()->check()) ? 'siswa' : 'web';
+        if (Auth::guard($guard)->check() && Auth::guard($guard)->user()->blocked_at !== null) {
+            Auth::guard($guard)->logout();
 
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             sweetalert()->error('Akun Anda telah diblokir. Silakan hubungi administrator.');
 
-            return redirect('/login');
+            return redirect($guard === 'siswa' ? '/siswa/login' : '/login');
         }
 
         return $next($request);

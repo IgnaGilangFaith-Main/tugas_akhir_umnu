@@ -149,9 +149,9 @@ class UserPermissionTest extends TestCase
         $this->actingAs($user)->get('/data_bahasa_inggris/terhapus')->assertForbidden();
     }
 
-    public function test_pendaftaran_publik_tetap_terbuka(): void
+    public function test_pendaftaran_kursus_memerlukan_login(): void
     {
-        $this->get('/daftar_bahasa_inggris')->assertOk();
+        $this->get('/daftar_bahasa_inggris')->assertRedirect('/siswa/login');
     }
 
     public function test_admin_tidak_bisa_mencabut_permission_dirinya_sendiri(): void

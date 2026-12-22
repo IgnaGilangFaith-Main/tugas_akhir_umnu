@@ -67,7 +67,7 @@ class MengemudiController extends Controller
      */
     public function create()
     {
-        return view('pendaftaran.mengemudi');
+        return view('pendaftaran.mengemudi', ['profil' => auth('siswa')->user()]);
     }
 
     /**

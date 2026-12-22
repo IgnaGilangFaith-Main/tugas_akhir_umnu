@@ -4,8 +4,10 @@ use App\Http\Controllers\PemrogramanController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== PEMROGRAMAN ====================
-Route::get('/daftar_pemrograman', [PemrogramanController::class, 'create']);
-Route::post('/tambah-pemrograman', [PemrogramanController::class, 'store'])->middleware('throttle:pendaftaran');
+Route::middleware(['siswa.auth', 'verified', 'blocked'])->group(function () {
+    Route::get('/daftar_pemrograman', [PemrogramanController::class, 'create']);
+    Route::post('/tambah-pemrograman', [PemrogramanController::class, 'store'])->middleware('throttle:pendaftaran');
+});
 
 Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama

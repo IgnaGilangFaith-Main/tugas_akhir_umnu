@@ -4,8 +4,10 @@ use App\Http\Controllers\KomputerController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== KOMPUTER ====================
-Route::get('/daftar_komputer', [KomputerController::class, 'create']);
-Route::post('/tambah-komputer', [KomputerController::class, 'store'])->middleware('throttle:pendaftaran');
+Route::middleware(['siswa.auth', 'verified', 'blocked'])->group(function () {
+    Route::get('/daftar_komputer', [KomputerController::class, 'create']);
+    Route::post('/tambah-komputer', [KomputerController::class, 'store'])->middleware('throttle:pendaftaran');
+});
 
 Route::middleware(['auth', 'verified', 'blocked', 'permission:admin-user'])->group(function () {
     // Data utama
