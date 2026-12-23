@@ -230,7 +230,9 @@
             box-shadow: none;
         }
 
-        footer.bg-dark .text-white { color: var(--neo-paper) !important; }
+        footer.bg-dark .text-white {
+            color: var(--neo-paper) !important;
+        }
 
         .content-shell {
             padding-top: 2.5rem !important;
@@ -357,11 +359,19 @@
             box-shadow: 1px 1px 0 var(--neo-ink);
         }
 
-        .content-shell .btn-success { background: var(--neo-mint); }
-        .content-shell .btn-danger { background: var(--neo-coral); }
+        .content-shell .btn-success {
+            background: var(--neo-mint);
+        }
+
+        .content-shell .btn-danger {
+            background: var(--neo-coral);
+        }
+
         .content-shell .btn-secondary,
         .content-shell .btn-outline-secondary,
-        .content-shell .btn-outline-primary { background: #fffdf5; }
+        .content-shell .btn-outline-primary {
+            background: #fffdf5;
+        }
 
         .content-shell .table {
             --bs-table-bg: #fffdf5;
@@ -377,9 +387,17 @@
         }
 
         @media (max-width: 768px) {
-            .content-shell .info-grid { grid-template-columns: 1fr; }
-            .content-shell .welcome-panel { padding: 28px 22px; }
-            .navbar .navbar-brand img { width: 150px; }
+            .content-shell .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-shell .welcome-panel {
+                padding: 28px 22px;
+            }
+
+            .navbar .navbar-brand img {
+                width: 150px;
+            }
         }
     </style>
 </head>
@@ -450,7 +468,7 @@
         {{-- Footer  --}}
         <footer class="py-4 bg-dark border-top border-dark">
             <div>
-                <p class="m-0 text-center text-white">Copyright &copy; Elmuna Kebumen {{ date('Y') }}</p>
+                <p class="m-0 text-center text-white">Copyright &copy; Gilang Risky M {{ date('Y') }}</p>
             </div>
         </footer>
     </div>
